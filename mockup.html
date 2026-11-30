@@ -93,6 +93,38 @@
   @media (max-width:720px){.a-recipes{grid-template-columns:1fr}}
   .tile-meta{font-size:14px;opacity:.85;margin-bottom:4px}
   .tile-cta{margin-top:14px;align-self:flex-start;font-size:14px;font-weight:600;background:#fff;color:var(--ink);border-radius:99px;padding:8px 14px}
+  /* Recepten */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  section[id]{scroll-margin-top:60px}
+  .recipes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:900px){.recipes{grid-template-columns:1fr}}
+  .recipe{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+  .recipe .ph{aspect-ratio:16/10;display:grid;place-items:center}
+  .recipe .ph svg{width:46%}
+  .recipe .t{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .recipe .meta{font-size:14px;color:var(--muted)}
+  .recipe h3{font-size:22px}
+  .recipe p{font-size:15px;color:var(--muted)}
+  .recipe .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+  .btn-sm{font:600 14px Inter,sans-serif;border-radius:99px;padding:9px 16px;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:#fff}
+  .btn-sm.line{background:transparent;color:var(--ink)}
+  .recipe-dlg{margin:auto;border:0;border-radius:16px;padding:0;max-width:760px;width:calc(100% - 32px);max-height:calc(100vh - 48px);color:var(--ink);background:var(--ivory)}
+  .recipe-dlg::backdrop{background:#000a}
+  .rd-in{padding:28px}
+  .rd-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:6px}
+  .rd-head h2{font-size:clamp(26px,4vw,34px)}
+  .rd-close{font:600 22px Inter;background:none;border:0;cursor:pointer;color:var(--ink);line-height:1;padding:4px 8px}
+  .rd-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;margin-top:20px}
+  @media (max-width:640px){.rd-grid{grid-template-columns:1fr}.rd-in{padding:20px}}
+  .rd-grid h3{font-size:18px;margin-bottom:10px}
+  .rd-grid ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+  .rd-grid li.shop{font-weight:600}
+  .rd-grid li .tag{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;background:var(--sand);color:var(--accent);border-radius:99px;padding:2px 8px;vertical-align:middle}
+  .rd-grid ol{padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+  .rd-foot{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
   .product .row{flex-wrap:wrap;gap:8px}
   .price,.add{white-space:nowrap}
   @media (max-width:560px){.product h3{font-size:17px}.add{padding:8px 12px}}
@@ -163,22 +195,21 @@
     <div class="a-shade a-shade-film"></div>
     <button class="film-toggle" id="a-film-toggle" type="button" aria-label="Pauzeer video">❚❚</button>
     <div class="wrap" style="width:100%;display:flex;flex-direction:column;flex:1">
-      <nav class="nav"><a class="logo" href="#">RASOI</a><ul><li><a href="#">Assortiment</a></li><li><a href="#">Recepten</a></li><li><a href="#">Over ons</a></li></ul><a class="cart" href="#">Mand (0)</a></nav>
+      <nav class="nav"><a class="logo" href="#">RASOI</a><ul><li><a href="#assortiment">Assortiment</a></li><li><a href="#recepten">Recepten</a></li><li><a href="#">Over ons</a></li></ul><a class="cart" href="#" data-cart>Mand (0)</a></nav>
       <div class="a-copy">
         <h1>Welkom in onze keuken.</h1>
         <p>Alles voor de echte Indiase keuken, van basmati tot garam masala.</p>
-        <div class="btns"><a class="btn btn-sun" href="#">Ontdek het assortiment</a><a class="btn btn-ghost" href="#" style="color:#fff">Bekijk recepten</a></div>
+        <div class="btns"><a class="btn btn-sun" href="#assortiment">Ontdek het assortiment</a><a class="btn btn-ghost" href="#recepten" style="color:#fff">Bekijk recepten</a></div>
       </div>
     </div>
   </header>
   <div class="wrap"><div class="usp"><div><b>Gratis bezorging</b>vanaf € 35</div><div><b>Morgen in huis</b>besteld voor 22:00</div><div><b>Alles voor één gerecht</b>rijst, kruiden en linzen in één bestelling</div></div></div>
-  <section><div class="wrap"><p class="eyebrow">Ons assortiment</p><h2 class="sec-title">Shop per categorie</h2><div class="cats" data-cats></div></div></section>
+  <section id="assortiment"><div class="wrap"><p class="eyebrow">Ons assortiment</p><h2 class="sec-title">Shop per categorie</h2><div class="cats" data-cats></div></div></section>
   <section style="padding-top:0"><div class="wrap"><p class="eyebrow">Populair</p><h2 class="sec-title">Vaste prik in elke keuken</h2><div class="grid4" data-products="mix"></div></div></section>
-  <section style="padding-top:0"><div class="wrap"><p class="eyebrow">Inspiratie</p><h2 class="sec-title">Vanavond op tafel</h2>
-    <div class="a-recipes">
-      <a class="tile" href="#" style="background:linear-gradient(0deg,#000b,#0000 70%),#7a4a1c"><span class="tile-meta">45 min · 9 ingrediënten</span><h3>Chicken biryani</h3><span class="tile-cta">Alles in je mand</span></a>
-      <a class="tile" href="#" style="background:linear-gradient(0deg,#000b,#0000 70%),#4b5a2a"><span class="tile-meta">40 min · vegetarisch</span><h3>Dal makhani</h3><span class="tile-cta">Alles in je mand</span></a>
-    </div></div></section>
+  <section id="recepten" style="padding-top:0"><div class="wrap"><p class="eyebrow">Recepten met rijst</p><h2 class="sec-title">Vanavond op tafel</h2>
+    <div class="recipes" data-recipes></div></div></section>
+  <dialog class="recipe-dlg" id="recipe-dlg" aria-labelledby="rd-title"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer><div class="wrap">Rasoifoods · prototype</div></footer>
 </main>
 
@@ -267,6 +298,52 @@
     const list = g.dataset.products === 'mix' ? mix : items.map(i => [...i, 'bag']);
     g.innerHTML = list.map(([n,s,p,c,t]) =>
     `<article class="product"><div class="pack" role="img" aria-label="Verpakking ${n} ${s}">${shapes[t](c)}</div><div class="info"><h3>${n}</h3><span class="meta">${s}</span><div class="row"><span class="price">€ ${p}</span><button class="add">Voeg toe</button></div></div></article>`).join('');
+  });
+
+  // Mand: telt mee in de mockup, met een korte melding
+  let cartCount = 0;
+  const toast = document.getElementById('toast');
+  function addToCart(n, msg){
+    cartCount += n;
+    document.querySelectorAll('[data-cart], .cart').forEach(c => c.textContent = `Mand (${cartCount})`);
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('on'), 2200);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.add');
+    if (b) { const name = b.closest('.product').querySelector('h3').textContent; addToCart(1, `${name} staat in je mand`); }
+  });
+
+  // Recepten met rijst (shop: true = uit het Rasoifoods-assortiment)
+  const recipes = [
+    { id:'biryani', title:'Chicken biryani', meta:'60 min · 4 personen', intro:'Geurige laagjes rijst en kip, langzaam gegaard onder de deksel.', bg:'#7A4A1C', rice:'#F4ECDC', top:'#E3A33B',
+      ing:[['400 g Basmati Classic',true],['3 el biryani masala',true],['1 tl kurkuma',true],['Snufje saffraan',true],['3 el ghee',true],['600 g kippendijen',false],['250 g yoghurt',false],['2 uien',false],['Verse munt en koriander',false]],
+      steps:['Marineer de kip 30 minuten met yoghurt, biryani masala, kurkuma en zout.','Bak de uien goudbruin in de ghee. Houd de helft apart.','Bak de kip 10 minuten met de rest van de uien.','Kook de gewassen rijst 6 minuten in gezouten water en giet af.','Schep de rijst over de kip. Verdeel de saffraan (geweekt in 3 el warme melk), de gebakken ui en de kruiden erover.','Deksel erop en 25 minuten op laag vuur laten garen.'] },
+    { id:'jeera', title:'Jeera rijst', meta:'25 min · 4 personen · vegetarisch', intro:'Luchtige basmati met geroosterde komijn. Past bij elke curry.', bg:'#4B5A2A', rice:'#F4ECDC', top:'#8A6A2A',
+      ing:[['300 g Basmati Classic',true],['1,5 tl komijnzaad',true],['4 groene kardemompeulen',true],['1 el ghee',true],['1 laurierblad',false],['500 ml water',false],['Verse koriander',false]],
+      steps:['Was de rijst tot het water helder is en laat hem 20 minuten weken.','Verhit de ghee en laat komijn, laurier en kardemom 30 seconden sissen.','Bak de uitgelekte rijst 1 minuut mee.','Voeg water en zout toe, breng aan de kook en zet het vuur laag.','Deksel erop en 12 minuten garen. Laat 5 minuten rusten en strooi koriander erover.'] },
+    { id:'kheer', title:'Kheer', meta:'45 min · 4 personen · dessert', intro:'Romige rijstpudding met kardemom, saffraan en pistache.', bg:'#C8A46A', rice:'#FFF8EA', top:'#7FA35A',
+      ing:[['75 g Basmati Classic',true],['4 kardemompeulen',true],['Snufje saffraan',true],['2 el pistache en amandel',true],['1 liter volle melk',false],['80 g suiker',false],['1 el rozijnen',false]],
+      steps:['Was de rijst en laat hem 15 minuten weken.','Breng de melk aan de kook en voeg de rijst toe.','Laat 30 tot 35 minuten zacht pruttelen. Roer regelmatig.','Voeg suiker, gekneusde kardemom en saffraan toe en kook 5 minuten door.','Strooi noten en rozijnen erover. Lekker warm of koud.'] }
+  ];
+  const bowl = r => `<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="34" rx="44" ry="16" fill="${r.rice}"/><g fill="${r.top}"><circle cx="46" cy="28" r="4"/><circle cx="66" cy="24" r="3.5"/><circle cx="74" cy="32" r="4"/><circle cx="54" cy="36" r="3"/></g><path d="M12 36h96c0 22-21 38-48 38S12 58 12 36z" fill="#1E1B16"/><path d="M12 36h96" stroke="#E3A33B" stroke-width="2"/></svg>`;
+  const shopCount = r => r.ing.filter(i => i[1]).length;
+  document.querySelector('[data-recipes]').innerHTML = recipes.map(r =>
+    `<article class="recipe"><div class="ph" style="background:${r.bg}">${bowl(r)}</div><div class="t"><span class="meta">${r.meta}</span><h3>${r.title}</h3><p>${r.intro}</p>
+     <div class="acts"><button class="btn-sm" data-open="${r.id}">Bekijk recept</button><button class="btn-sm line" data-bundle="${r.id}">Alles in je mand</button></div></div></article>`).join('');
+  const dlg = document.getElementById('recipe-dlg');
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-open]'), b = e.target.closest('[data-bundle]');
+    if (o) {
+      const r = recipes.find(x => x.id === o.dataset.open);
+      dlg.innerHTML = `<div class="rd-in"><div class="rd-head"><div><span class="eyebrow">${r.meta}</span><h2 id="rd-title">${r.title}</h2></div><button class="rd-close" aria-label="Sluit recept">✕</button></div><p style="color:var(--muted)">${r.intro}</p>
+        <div class="rd-grid"><div><h3>Ingrediënten</h3><ul>${r.ing.map(([n,s]) => `<li class="${s?'shop':''}">${n}${s?'<span class="tag">Rasoi</span>':''}</li>`).join('')}</ul></div>
+        <div><h3>Bereiding</h3><ol>${r.steps.map(s => `<li>${s}</li>`).join('')}</ol></div></div>
+        <div class="rd-foot"><span class="meta" style="color:var(--muted);font-size:14px">${shopCount(r)} ingrediënten uit ons assortiment</span><button class="btn-sm" data-bundle="${r.id}">Alles in je mand</button></div></div>`;
+      dlg.showModal();
+    }
+    if (b) { const r = recipes.find(x => x.id === b.dataset.bundle); addToCart(shopCount(r), `${shopCount(r)} producten voor ${r.title.toLowerCase()} staan in je mand`); }
+    if (e.target.closest('.rd-close') || e.target === dlg) dlg.close();
   });
 
   // Categorieën met eenvoudige iconen
