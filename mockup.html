@@ -126,7 +126,7 @@
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   /* Fase 5: footer, cookies, productinfo */
-  .site-foot{background:var(--ink);color:#fffd;padding:48px 0 24px;font-size:14px}
+  .site-foot{background:var(--block);color:#fffd;padding:48px 0 24px;font-size:14px}
   .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px}
   @media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
@@ -177,6 +177,27 @@
   .dr-sum{display:flex;justify-content:space-between;font-size:17px}
   .dr-go{padding:14px;font-size:15px}
   .dr-empty{color:var(--muted)}
+  :root{--block:#17130E}
+  /* Lichte variant: donkere tekst in de blokken */
+  body.blk-light .rv-band,body.blk-light .pro-card,body.blk-light .site-foot{color:var(--ink)}
+  body.blk-light .rv-sub,body.blk-light .rv-q figcaption,body.blk-light .rv-how,body.blk-light .pro-card p,body.blk-light .site-foot,body.blk-light .foot-note{color:var(--muted)}
+  body.blk-light .rv-q{background:#fff;border-color:var(--line)}
+  body.blk-light .rv-grade,body.blk-light .rv-stars,body.blk-light .rv-eye,body.blk-light .site-foot h4,body.blk-light .rv-how a{color:var(--accent)}
+  body.blk-light .site-foot a,body.blk-light .foot-logo{color:var(--ink)}
+  body.blk-light .rv-how,body.blk-light .foot-note{border-color:var(--line)}
+  body.blk-light .rv-seal{border:1px solid var(--line)}
+  /* Kleurwisselaar (alleen prototype) */
+  .blk{position:fixed;left:16px;bottom:16px;z-index:80;font:500 13px Inter,sans-serif}
+  .blk-toggle{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:600 13px Inter;cursor:pointer;box-shadow:0 4px 16px #0002;display:flex;align-items:center;gap:8px}
+  .blk-toggle i{width:14px;height:14px;border-radius:99px;background:var(--block);border:1px solid #0003}
+  .blk-panel{position:absolute;left:0;bottom:46px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 10px 30px #0003;width:236px}
+  .blk-panel[hidden]{display:none}
+  .blk-panel p{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .blk-panel ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+  .blk-panel button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:1.5px solid transparent;border-radius:8px;padding:6px 8px;cursor:pointer;font:500 14px Inter;color:var(--ink);text-align:left}
+  .blk-panel button[aria-pressed=true]{border-color:var(--ink)}
+  .blk-panel button span{width:22px;height:22px;border-radius:6px;border:1px solid #0002;flex:none}
+  .blk-panel small{margin-left:auto;color:var(--muted);font-size:11px}
   .pro-wrap{padding:56px 0 0}
   .pro-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
   .pro-head .sec-title{margin-bottom:20px}
@@ -190,11 +211,11 @@
   @media (max-width:860px){.pro-row{grid-template-columns:1fr}}
   .pro-quote{margin:0}.pro-quote blockquote{font:500 italic clamp(19px,2.2vw,23px)/1.4 Fraunces,serif}
   .pro-quote figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
-  .pro-card{background:var(--night);color:#fff;border-radius:16px;padding:22px}
+  .pro-card{background:var(--block);color:#fff;border-radius:16px;padding:22px}
   .pro-card b{font:700 21px Fraunces,serif;display:block;margin-bottom:6px}
   .pro-card p{font-size:15px;color:#fffc;margin-bottom:16px}
   .rv-wrap{padding:0 0 72px}
-  .rv-band{background:var(--night);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center}
+  .rv-band{background:var(--block);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center}
   @media (max-width:860px){.rv-band{grid-template-columns:1fr;padding:28px 20px}}
   .rv-demo{display:inline-block;font-size:11px;font-weight:600;background:var(--saffron);color:var(--ink);border-radius:99px;padding:2px 9px;margin-bottom:10px}
   .rv-eye{color:var(--saffron)}
@@ -211,6 +232,7 @@
   .rv-how{grid-column:1/-1;font-size:13px;color:#fffc;border-top:1px solid #ffffff22;padding-top:14px}
   .rv-how a{color:var(--saffron)}
   .foot-seal{margin-top:6px}
+  .site-foot a.rv-seal{color:var(--ink);text-decoration:none}
   .product .row{flex-wrap:wrap;gap:8px}
   .price,.add{white-space:nowrap}
   @media (max-width:560px){.product h3{font-size:17px}.add{padding:8px 12px}}
@@ -395,6 +417,27 @@
   <footer><div class="wrap">Rasoifoods · prototype</div></footer>
 </main>
 
+<div class="blk" id="blk"><div class="blk-panel" id="blk-panel" hidden><p>Prototype: kleur van de donkere blokken</p><ul id="blk-list"></ul></div><button class="blk-toggle" id="blk-toggle" aria-expanded="false" aria-controls="blk-panel"><i aria-hidden="true"></i>Kleur blokken</button></div>
+<script>
+  // Kleurwisselaar voor de donkere blokken (alleen voor het prototype, niet in de echte winkel)
+  (() => {
+    const opts = [['zwart','Bijna-zwart','#17130E'],['groen','Diepgroen','#123F2B'],['koper','Koperbruin','#3E2412'],['aubergine','Aubergine','#2E1A2A'],['blauw','Nachtblauw','#1A2238'],['zand','Licht zand','#F1EBDD']];
+    let cur = 'zwart';
+    try { cur = new URLSearchParams(location.search).get('blok') || localStorage.getItem('rasoi-blok') || 'zwart'; } catch (e) {}
+    if (!opts.some(o => o[0] === cur)) cur = 'zwart';
+    const list = document.getElementById('blk-list'), panel = document.getElementById('blk-panel'), tog = document.getElementById('blk-toggle');
+    function apply() {
+      const o = opts.find(x => x[0] === cur);
+      document.documentElement.style.setProperty('--block', o[2]);
+      document.body.classList.toggle('blk-light', cur === 'zand');
+      list.innerHTML = opts.map(([k, n, c]) => `<li><button type="button" data-blk="${k}" aria-pressed="${k === cur}"><span style="background:${c}"></span>${n}<small>${c}</small></button></li>`).join('');
+    }
+    tog.onclick = () => { panel.hidden = !panel.hidden; tog.setAttribute('aria-expanded', !panel.hidden); };
+    list.onclick = e => { const b = e.target.closest('[data-blk]'); if (!b) return; cur = b.dataset.blk; try { localStorage.setItem('rasoi-blok', cur); } catch (err) {} apply(); };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; tog.setAttribute('aria-expanded', 'false'); tog.focus(); } });
+    apply();
+  })();
+</script>
 <script src="assets/shop.js"></script>
 <script>
   // Productzak als SVG (placeholder tot de echte verpakkingsfoto's er zijn)
