@@ -151,6 +151,10 @@
   .nutri{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
   .nutri td{padding:5px 8px;border-bottom:1px solid var(--line)}.nutri td:last-child{text-align:right}
   .pd-note{font-size:12px;color:var(--muted);margin-top:14px}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .lang{display:inline-flex;border:1.5px solid #fff8;border-radius:99px;padding:2px}
+  .lang button{font:600 13px Inter,sans-serif;color:#fff;background:transparent;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;min-width:38px}
+  .lang button[aria-pressed=true]{background:var(--saffron);color:var(--ink)}
   .product .row{flex-wrap:wrap;gap:8px}
   .price,.add{white-space:nowrap}
   @media (max-width:560px){.product h3{font-size:17px}.add{padding:8px 12px}}
@@ -227,31 +231,32 @@
     <div class="a-shade a-shade-film"></div>
     <button class="film-toggle" id="a-film-toggle" type="button" aria-label="Pauzeer video">❚❚</button>
     <div class="wrap" style="width:100%;display:flex;flex-direction:column;flex:1">
-      <nav class="nav"><a class="logo" href="#">RASOI</a><ul><li><a href="#assortiment">Assortiment</a></li><li><a href="#recepten">Recepten</a></li><li><a href="#">Over ons</a></li></ul><a class="cart" href="#" data-cart>Mand (0)</a></nav>
+      <nav class="nav"><a class="logo" href="#">RASOI</a><ul><li><a href="#assortiment" data-i18n="navShop">Assortiment</a></li><li><a href="#recepten" data-i18n="navRecipes">Recepten</a></li><li><a href="#" data-i18n="navAbout">Over ons</a></li></ul>
+        <div class="nav-right"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true" lang="nl" title="Nederlands">NL</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button></div><a class="cart" href="#" data-cart>Mand (0)</a></div></nav>
       <div class="a-copy">
-        <h1>Welkom in onze keuken.</h1>
-        <p>Alles voor de echte Indiase keuken, van basmati tot garam masala.</p>
-        <div class="btns"><a class="btn btn-sun" href="#assortiment">Ontdek het assortiment</a><a class="btn btn-ghost" href="#recepten" style="color:#fff">Bekijk recepten</a></div>
+        <h1 data-i18n="heroTitle">Welkom in onze keuken.</h1>
+        <p data-i18n="heroSub">Alles voor de echte Indiase keuken, van basmati tot garam masala.</p>
+        <div class="btns"><a class="btn btn-sun" href="#assortiment" data-i18n="heroCta">Ontdek het assortiment</a><a class="btn btn-ghost" href="#recepten" style="color:#fff" data-i18n="heroCta2">Bekijk recepten</a></div>
       </div>
     </div>
   </header>
-  <div class="wrap"><div class="usp"><div><b>Gratis bezorging</b>vanaf € 35</div><div><b>Morgen in huis</b>besteld voor 22:00</div><div><b>Alles voor één gerecht</b>rijst, kruiden en linzen in één bestelling</div></div></div>
-  <section id="assortiment"><div class="wrap"><p class="eyebrow">Ons assortiment</p><h2 class="sec-title">Shop per categorie</h2><div class="cats" data-cats></div></div></section>
-  <section style="padding-top:0"><div class="wrap"><p class="eyebrow">Populair</p><h2 class="sec-title">Vaste prik in elke keuken</h2><div class="grid4" data-products="mix"></div></div></section>
-  <section id="recepten" style="padding-top:0"><div class="wrap"><p class="eyebrow">Recepten met rijst</p><h2 class="sec-title">Vanavond op tafel</h2>
+  <div class="wrap"><div class="usp"><div data-i18n-html="usp1"><b>Gratis bezorging</b>vanaf € 35</div><div data-i18n-html="usp2"><b>Morgen in huis</b>besteld voor 22:00</div><div data-i18n-html="usp3"><b>Alles voor één gerecht</b>rijst, kruiden en linzen in één bestelling</div></div></div>
+  <section id="assortiment"><div class="wrap"><p class="eyebrow" data-i18n="catEyebrow">Ons assortiment</p><h2 class="sec-title" data-i18n="catTitle">Shop per categorie</h2><div class="cats" data-cats></div></div></section>
+  <section style="padding-top:0"><div class="wrap"><p class="eyebrow" data-i18n="popEyebrow">Populair</p><h2 class="sec-title" data-i18n="popTitle">Vaste prik in elke keuken</h2><div class="grid4" data-products="mix"></div></div></section>
+  <section id="recepten" style="padding-top:0"><div class="wrap"><p class="eyebrow" data-i18n="recEyebrow">Recepten met rijst</p><h2 class="sec-title" data-i18n="recTitle">Vanavond op tafel</h2>
     <div class="recipes" data-recipes></div></div></section>
   <dialog class="recipe-dlg" id="recipe-dlg" aria-labelledby="rd-title"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog class="recipe-dlg" id="product-dlg" aria-labelledby="pd-title"></dialog>
-  <section class="cookie" id="cookie" aria-label="Cookiemelding" hidden>
-    <div><b>Cookies bij Rasoi</b><p>We gebruiken noodzakelijke cookies zodat de winkel werkt. Met jouw toestemming gebruiken we ook cookies voor statistiek en advertenties. <a href="cookies.html">Meer over cookies</a></p></div>
-    <div class="cookie-btns"><button class="btn-sm line" data-cookie="noodzakelijk">Alleen noodzakelijk</button><button class="btn-sm" data-cookie="alles">Alles accepteren</button></div>
+  <section class="cookie" id="cookie" data-i18n-aria="cookieAria" aria-label="Cookiemelding" hidden>
+    <div><b data-i18n="cookieTitle">Cookies bij Rasoi</b><p data-i18n-html="cookieText">We gebruiken noodzakelijke cookies zodat de winkel werkt. Met jouw toestemming gebruiken we ook cookies voor statistiek en advertenties. <a href="cookies.html">Meer over cookies</a></p></div>
+    <div class="cookie-btns"><button class="btn-sm line" data-cookie="noodzakelijk" data-i18n="cookieNec">Alleen noodzakelijk</button><button class="btn-sm" data-cookie="alles" data-i18n="cookieAll">Alles accepteren</button></div>
   </section>
   <footer class="site-foot"><div class="wrap foot-grid">
-    <div><p class="foot-logo">RASOI</p><p>Rasoifoods<br>[Straat en huisnummer]<br>[Postcode en plaats]</p><p>KvK [KvK-nummer]<br>Btw [btw-nummer]<br><a href="contact.html">[e-mailadres]</a></p></div>
-    <div><h4>Klantenservice</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="retourneren.html#bezorgen">Verzenden en bezorgen</a></li><li><a href="retourneren.html">Retourneren</a></li><li><a href="retourneren.html#formulier">Herroepingsformulier</a></li></ul></div>
-    <div><h4>Juridisch</h4><ul><li><a href="voorwaarden.html">Algemene voorwaarden</a></li><li><a href="privacy.html">Privacyverklaring</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="#" data-cookie-open>Cookie-instellingen</a></li></ul></div>
-    <div><h4>Veilig betalen</h4><p>iDEAL, creditcard, Apple Pay en Google Pay.</p><p>Alle prijzen zijn inclusief btw.</p></div>
+    <div><p class="foot-logo">RASOI</p><p data-i18n-html="footAddr">Rasoifoods<br>[Straat en huisnummer]<br>[Postcode en plaats]</p><p data-i18n-html="footIds">KvK [KvK-nummer]<br>Btw [btw-nummer]<br><a href="contact.html">[e-mailadres]</a></p></div>
+    <div><h4 data-i18n="footService">Klantenservice</h4><ul><li><a href="contact.html" data-i18n="footContact">Contact</a></li><li><a href="retourneren.html#bezorgen" data-i18n="footShipping">Verzenden en bezorgen</a></li><li><a href="retourneren.html" data-i18n="footReturns">Retourneren</a></li><li><a href="retourneren.html#formulier" data-i18n="footWithdraw">Herroepingsformulier</a></li></ul></div>
+    <div><h4 data-i18n="footLegal">Juridisch</h4><ul><li><a href="voorwaarden.html" data-i18n="footTerms">Algemene voorwaarden</a></li><li><a href="privacy.html" data-i18n="footPrivacy">Privacyverklaring</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="#" data-cookie-open data-i18n="footCookieSet">Cookie-instellingen</a></li></ul></div>
+    <div><h4 data-i18n="footPay">Veilig betalen</h4><p data-i18n="footPayText">iDEAL, creditcard, Apple Pay en Google Pay.</p><p data-i18n="footVat">Alle prijzen zijn inclusief btw.</p></div>
   </div><div class="wrap foot-note">© 2026 Rasoifoods · prototype</div></footer>
 </main>
 
@@ -330,12 +335,72 @@
     jar: c => `<svg viewBox="0 0 100 130" aria-hidden="true"><rect x="30" y="16" width="40" height="14" rx="3" fill="#1E1B16"/><path d="M26 32h48c4 0 6 3 6 7v76c0 5-3 8-8 8H28c-5 0-8-3-8-8V39c0-4 2-7 6-7z" fill="${c}"/>${label(58)}</svg>`,
     pouch: c => `<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M20 18h60l-2 96c0 6-4 10-10 10H32c-6 0-10-4-10-10z" fill="${c}"/><path d="M20 18h60v8H20z" fill="#0002"/><circle cx="50" cy="100" r="10" fill="#0001"/>${label(48)}</svg>`
   };
+  // ===== Taal: NL / EN =====
+  const T = {
+    nl: {
+      navShop:'Assortiment', navRecipes:'Recepten', navAbout:'Over ons', cart:'Mand',
+      heroTitle:'Welkom in onze keuken.', heroSub:'Alles voor de echte Indiase keuken, van basmati tot garam masala.',
+      heroCta:'Ontdek het assortiment', heroCta2:'Bekijk recepten', pause:'Pauzeer video', play:'Speel video af',
+      usp1:'<b>Gratis bezorging</b>vanaf € 35', usp2:'<b>Morgen in huis</b>besteld voor 22:00', usp3:'<b>Alles voor één gerecht</b>rijst, kruiden en linzen in één bestelling',
+      catEyebrow:'Ons assortiment', catTitle:'Shop per categorie', popEyebrow:'Populair', popTitle:'Vaste prik in elke keuken',
+      recEyebrow:'Recepten met rijst', recTitle:'Vanavond op tafel',
+      add:'Voeg toe', allergens:'Allergenen', infoLink:'Ingrediënten en voedingswaarde', packAlt:'Verpakking Rasoi',
+      inCart:n => `${n} staat in je mand`, bundleInCart:(c,r) => `${c} producten voor ${r} staan in je mand`,
+      viewRecipe:'Bekijk recept', allInCart:'Alles in je mand', ingredients:'Ingrediënten', method:'Bereiding',
+      fromRange:c => `${c} ingrediënten uit ons assortiment`, closeRecipe:'Sluit recept', closeInfo:'Sluit productinformatie',
+      net:'Netto-inhoud', storage:'Bewaren', prep:'Bereiden', origin:'Herkomst', importer:'Importeur', importerVal:'Rasoifoods, [adres importeur]',
+      nutTitle:'Voedingswaarde per 100 g', sample:'Voorbeeldgegevens voor het prototype. Vervang ze door de gegevens van het etiket.',
+      cookieAria:'Cookiemelding', cookieTitle:'Cookies bij Rasoi',
+      cookieText:'We gebruiken noodzakelijke cookies zodat de winkel werkt. Met jouw toestemming gebruiken we ook cookies voor statistiek en advertenties. <a href="cookies.html">Meer over cookies</a>',
+      cookieNec:'Alleen noodzakelijk', cookieAll:'Alles accepteren', cookiesOn:'Alle cookies staan aan', cookiesNec:'Alleen noodzakelijke cookies',
+      footAddr:'Rasoifoods<br>[Straat en huisnummer]<br>[Postcode en plaats]', footIds:'KvK [KvK-nummer]<br>Btw [btw-nummer]<br><a href="contact.html">[e-mailadres]</a>',
+      footService:'Klantenservice', footContact:'Contact', footShipping:'Verzenden en bezorgen', footReturns:'Retourneren', footWithdraw:'Herroepingsformulier',
+      footLegal:'Juridisch', footTerms:'Algemene voorwaarden', footPrivacy:'Privacyverklaring', footCookieSet:'Cookie-instellingen',
+      footPay:'Veilig betalen', footPayText:'iDEAL, creditcard, Apple Pay en Google Pay.', footVat:'Alle prijzen zijn inclusief btw.'
+    },
+    en: {
+      navShop:'Shop', navRecipes:'Recipes', navAbout:'About us', cart:'Basket',
+      heroTitle:'Welcome to our kitchen.', heroSub:'Everything for real Indian cooking, from basmati to garam masala.',
+      heroCta:'Explore the range', heroCta2:'See recipes', pause:'Pause video', play:'Play video',
+      usp1:'<b>Free delivery</b>from € 35', usp2:'<b>Delivered tomorrow</b>order before 22:00', usp3:'<b>Everything for one dish</b>rice, spices and lentils in one order',
+      catEyebrow:'Our range', catTitle:'Shop by category', popEyebrow:'Popular', popTitle:'Staples for every kitchen',
+      recEyebrow:'Recipes with rice', recTitle:'On the table tonight',
+      add:'Add', allergens:'Allergens', infoLink:'Ingredients and nutrition', packAlt:'Rasoi pack of',
+      inCart:n => `${n} is in your basket`, bundleInCart:(c,r) => `${c} products for ${r} are in your basket`,
+      viewRecipe:'View recipe', allInCart:'Add all to basket', ingredients:'Ingredients', method:'Method',
+      fromRange:c => `${c} ingredients from our range`, closeRecipe:'Close recipe', closeInfo:'Close product information',
+      net:'Net weight', storage:'Storage', prep:'Preparation', origin:'Origin', importer:'Importer', importerVal:'Rasoifoods, [importer address]',
+      nutTitle:'Nutrition per 100 g', sample:'Sample data for the prototype. Replace it with the data from the label.',
+      cookieAria:'Cookie notice', cookieTitle:'Cookies at Rasoi',
+      cookieText:'We use essential cookies so the shop works. With your consent we also use cookies for statistics and advertising. <a href="cookies.html">More about cookies</a>',
+      cookieNec:'Essential only', cookieAll:'Accept all', cookiesOn:'All cookies are on', cookiesNec:'Essential cookies only',
+      footAddr:'Rasoifoods<br>[Street and number]<br>[Postcode and city]', footIds:'CoC [CoC number]<br>VAT [VAT number]<br><a href="contact.html">[email address]</a>',
+      footService:'Customer service', footContact:'Contact', footShipping:'Shipping and delivery', footReturns:'Returns', footWithdraw:'Withdrawal form',
+      footLegal:'Legal', footTerms:'Terms and conditions', footPrivacy:'Privacy statement', footCookieSet:'Cookie settings',
+      footPay:'Secure payment', footPayText:'iDEAL, credit card, Apple Pay and Google Pay.', footVat:'All prices include VAT.'
+    }
+  };
+  let lang = 'nl';
+  try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('rasoi-lang') || 'nl'; } catch(e) {}
+  if (!T[lang]) lang = 'nl';
+  const t = k => T[lang][k];
+  const num = v => lang === 'en' ? String(v).replace(/(\d),(\d)/g, '$1.$2') : v;
+
   // Productinformatie (EU 1169/2011). VOORBEELDGEGEVENS: vervang door de gegevens van het echte etiket.
+  const nutKeys = { nl:['Energie','Vet','waarvan verzadigd','Koolhydraten','waarvan suikers','Eiwitten','Zout'], en:['Energy','Fat','of which saturates','Carbohydrate','of which sugars','Protein','Salt'] };
   const info = {
-    "Extra Long Basmati Rice": { ing:"100% basmatirijst.", allergenKort:"geen", allergen:"Bevat geen allergenen.", bewaren:"Droog en koel bewaren, na openen goed afsluiten.", herkomst:"India", kook:"Was de rijst, week 25 minuten en kook 10 tot 12 minuten.", nut:[["Energie","1490 kJ / 351 kcal"],["Vet","0,9 g"],["waarvan verzadigd","0,2 g"],["Koolhydraten","78 g"],["waarvan suikers","0,1 g"],["Eiwitten","8,0 g"],["Zout","0 g"]] },
-    "Garam masala": { ing:"Koriander, komijn, zwarte peper, kaneel, kruidnagel, kardemom, laurier, nootmuskaat.", allergenKort:"kan sporen bevatten van <b>mosterd</b> en <b>selderij</b>", allergen:"Geproduceerd in een omgeving waar ook <b>mosterd</b> en <b>selderij</b> worden verwerkt.", bewaren:"Droog, koel en donker bewaren.", herkomst:"India", nut:[["Energie","1580 kJ / 379 kcal"],["Vet","15 g"],["waarvan verzadigd","2,5 g"],["Koolhydraten","45 g"],["waarvan suikers","3,0 g"],["Eiwitten","14 g"],["Zout","0,1 g"]] },
-    "Toor dal": { ing:"Gespleten gele erwten van de duivenerwt (toor dal).", allergenKort:"geen", allergen:"Bevat geen allergenen.", bewaren:"Droog en koel bewaren.", herkomst:"India", kook:"Spoel, week 30 minuten en kook 30 tot 40 minuten.", nut:[["Energie","1440 kJ / 343 kcal"],["Vet","1,5 g"],["waarvan verzadigd","0,3 g"],["Koolhydraten","58 g"],["waarvan suikers","2,9 g"],["Eiwitten","22 g"],["Zout","0 g"]] },
-    "Chapati atta": { ing:"Volkoren<b>tarwe</b>meel.", allergenKort:"<b>tarwe (gluten)</b>", allergen:"Bevat <b>gluten (tarwe)</b>.", bewaren:"Droog en koel bewaren, na openen goed afsluiten.", herkomst:"India", nut:[["Energie","1430 kJ / 340 kcal"],["Vet","2,0 g"],["waarvan verzadigd","0,4 g"],["Koolhydraten","64 g"],["waarvan suikers","0,4 g"],["Eiwitten","12 g"],["Zout","0 g"]] }
+    "Extra Long Basmati Rice": { nut:['1490 kJ / 351 kcal','0,9 g','0,2 g','78 g','0,1 g','8,0 g','0 g'],
+      nl:{ ing:'100% basmatirijst.', allergenKort:'geen', allergen:'Bevat geen allergenen.', bewaren:'Droog en koel bewaren, na openen goed afsluiten.', herkomst:'India', kook:'Was de rijst, week 25 minuten en kook 10 tot 12 minuten.' },
+      en:{ ing:'100% basmati rice.', allergenKort:'none', allergen:'Contains no allergens.', bewaren:'Store in a cool, dry place. Close well after opening.', herkomst:'India', kook:'Rinse the rice, soak for 25 minutes and cook for 10 to 12 minutes.' } },
+    "Garam masala": { nut:['1580 kJ / 379 kcal','15 g','2,5 g','45 g','3,0 g','14 g','0,1 g'],
+      nl:{ ing:'Koriander, komijn, zwarte peper, kaneel, kruidnagel, kardemom, laurier, nootmuskaat.', allergenKort:'kan sporen bevatten van <b>mosterd</b> en <b>selderij</b>', allergen:'Geproduceerd in een omgeving waar ook <b>mosterd</b> en <b>selderij</b> worden verwerkt.', bewaren:'Droog, koel en donker bewaren.', herkomst:'India' },
+      en:{ ing:'Coriander, cumin, black pepper, cinnamon, cloves, cardamom, bay leaf, nutmeg.', allergenKort:'may contain traces of <b>mustard</b> and <b>celery</b>', allergen:'Produced in an environment that also handles <b>mustard</b> and <b>celery</b>.', bewaren:'Store in a cool, dry and dark place.', herkomst:'India' } },
+    "Toor dal": { nut:['1440 kJ / 343 kcal','1,5 g','0,3 g','58 g','2,9 g','22 g','0 g'],
+      nl:{ ing:'Gespleten gele erwten van de duivenerwt (toor dal).', allergenKort:'geen', allergen:'Bevat geen allergenen.', bewaren:'Droog en koel bewaren.', herkomst:'India', kook:'Spoel, week 30 minuten en kook 30 tot 40 minuten.' },
+      en:{ ing:'Split pigeon peas (toor dal).', allergenKort:'none', allergen:'Contains no allergens.', bewaren:'Store in a cool, dry place.', herkomst:'India', kook:'Rinse, soak for 30 minutes and cook for 30 to 40 minutes.' } },
+    "Chapati atta": { nut:['1430 kJ / 340 kcal','2,0 g','0,4 g','64 g','0,4 g','12 g','0 g'],
+      nl:{ ing:'Volkoren<b>tarwe</b>meel.', allergenKort:'<b>tarwe (gluten)</b>', allergen:'Bevat <b>gluten (tarwe)</b>.', bewaren:'Droog en koel bewaren, na openen goed afsluiten.', herkomst:'India' },
+      en:{ ing:'Wholemeal <b>wheat</b> flour.', allergenKort:'<b>wheat (gluten)</b>', allergen:'Contains <b>gluten (wheat)</b>.', bewaren:'Store in a cool, dry place. Close well after opening.', herkomst:'India' } }
   };
   // Productfoto's: de rijst is de originele verpakkingsfoto, de rest zijn on-brand mockups
   const mix = [
@@ -344,55 +409,71 @@
     ["Toor dal","1 kg","3,49","#D9A93A","pouch","assets/products/rasoi-toor-dal.jpg"],
     ["Chapati atta","5 kg","7,99","#A8946E","bag","assets/products/rasoi-chapati-atta.jpg"]
   ];
-  document.querySelectorAll('[data-products]').forEach(g => {
-    const list = g.dataset.products === 'mix' ? mix : items.map(i => [...i, 'bag']);
-    g.innerHTML = list.map(([n,s,p,c,t,img]) =>
-    `<article class="product"><div class="pack${img?' photo':''}">${img ? `<img src="${img}" alt="Verpakking Rasoi ${n} ${s}" loading="lazy">` : `<span role="img" aria-label="Verpakking ${n} ${s}">${shapes[t](c)}</span>`}</div><div class="info"><h3>${n}</h3><span class="meta">${s}</span>${info[n] ? `<span class="allergen">Allergenen: ${info[n].allergenKort}</span><button class="info-link" data-info="${n}">Ingrediënten en voedingswaarde</button>` : ''}<div class="row"><span class="price">€ ${p}</span><button class="add">Voeg toe</button></div></div></article>`).join('');
-  });
+  function renderProducts(){
+    document.querySelectorAll('[data-products]').forEach(g => {
+      const list = g.dataset.products === 'mix' ? mix : items.map(i => [...i, 'bag']);
+      g.innerHTML = list.map(([n,s,p,c,tp,img]) => { const d = info[n] && info[n][lang];
+      return `<article class="product"><div class="pack${img?' photo':''}">${img ? `<img src="${img}" alt="${t('packAlt')} ${n} ${num(s)}" loading="lazy">` : `<span role="img" aria-label="${n} ${s}">${shapes[tp](c)}</span>`}</div><div class="info"><h3>${n}</h3><span class="meta">${num(s)}</span>${d ? `<span class="allergen">${t('allergens')}: ${d.allergenKort}</span><button class="info-link" data-info="${n}">${t('infoLink')}</button>` : ''}<div class="row"><span class="price">€ ${num(p)}</span><button class="add">${t('add')}</button></div></div></article>`; }).join('');
+    });
+  }
 
   // Mand: telt mee in de mockup, met een korte melding
   let cartCount = 0;
   const toast = document.getElementById('toast');
+  const setCart = () => document.querySelectorAll('[data-cart], .cart').forEach(c => c.textContent = `${t('cart')} (${cartCount})`);
   function addToCart(n, msg){
-    cartCount += n;
-    document.querySelectorAll('[data-cart], .cart').forEach(c => c.textContent = `Mand (${cartCount})`);
+    cartCount += n; setCart();
     toast.textContent = msg; toast.classList.add('on');
     clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('on'), 2200);
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('.add');
-    if (b) { const name = b.closest('.product').querySelector('h3').textContent; addToCart(1, `${name} staat in je mand`); }
+    if (b) { const name = b.closest('.product').querySelector('h3').textContent; addToCart(1, t('inCart')(name)); }
   });
 
-  // Recepten met rijst (shop: true = uit het Rasoifoods-assortiment)
+  // Recepten met rijst (true = uit het Rasoifoods-assortiment)
   const recipes = [
-    { id:'biryani', title:'Chicken biryani', meta:'60 min · 4 personen', intro:'Geurige laagjes rijst en kip, langzaam gegaard onder de deksel.', bg:'#7A4A1C', rice:'#F4ECDC', top:'#E3A33B',
-      ing:[['400 g Extra Long Basmati Rice',true],['3 el biryani masala',true],['1 tl kurkuma',true],['Snufje saffraan',true],['3 el ghee',true],['600 g kippendijen',false],['250 g yoghurt',false],['2 uien',false],['Verse munt en koriander',false]],
-      steps:['Marineer de kip 30 minuten met yoghurt, biryani masala, kurkuma en zout.','Bak de uien goudbruin in de ghee. Houd de helft apart.','Bak de kip 10 minuten met de rest van de uien.','Kook de gewassen rijst 6 minuten in gezouten water en giet af.','Schep de rijst over de kip. Verdeel de saffraan (geweekt in 3 el warme melk), de gebakken ui en de kruiden erover.','Deksel erop en 25 minuten op laag vuur laten garen.'] },
-    { id:'jeera', title:'Jeera rijst', meta:'25 min · 4 personen · vegetarisch', intro:'Luchtige basmati met geroosterde komijn. Past bij elke curry.', bg:'#4B5A2A', rice:'#F4ECDC', top:'#8A6A2A',
-      ing:[['300 g Extra Long Basmati Rice',true],['1,5 tl komijnzaad',true],['4 groene kardemompeulen',true],['1 el ghee',true],['1 laurierblad',false],['500 ml water',false],['Verse koriander',false]],
-      steps:['Was de rijst tot het water helder is en laat hem 20 minuten weken.','Verhit de ghee en laat komijn, laurier en kardemom 30 seconden sissen.','Bak de uitgelekte rijst 1 minuut mee.','Voeg water en zout toe, breng aan de kook en zet het vuur laag.','Deksel erop en 12 minuten garen. Laat 5 minuten rusten en strooi koriander erover.'] },
-    { id:'kheer', title:'Kheer', meta:'45 min · 4 personen · dessert', intro:'Romige rijstpudding met kardemom, saffraan en pistache.', bg:'#C8A46A', rice:'#FFF8EA', top:'#7FA35A',
-      ing:[['75 g Extra Long Basmati Rice',true],['4 kardemompeulen',true],['Snufje saffraan',true],['2 el pistache en amandel',true],['1 liter volle melk',false],['80 g suiker',false],['1 el rozijnen',false]],
-      steps:['Was de rijst en laat hem 15 minuten weken.','Breng de melk aan de kook en voeg de rijst toe.','Laat 30 tot 35 minuten zacht pruttelen. Roer regelmatig.','Voeg suiker, gekneusde kardemom en saffraan toe en kook 5 minuten door.','Strooi noten en rozijnen erover. Lekker warm of koud.'] }
+    { id:'biryani', bg:'#7A4A1C', shop:5,
+      nl:{ title:'Chicken biryani', meta:'60 min · 4 personen', intro:'Geurige laagjes rijst en kip, langzaam gegaard onder de deksel.',
+        ing:[['400 g Extra Long Basmati Rice',true],['3 el biryani masala',true],['1 tl kurkuma',true],['Snufje saffraan',true],['3 el ghee',true],['600 g kippendijen',false],['250 g yoghurt',false],['2 uien',false],['Verse munt en koriander',false]],
+        steps:['Marineer de kip 30 minuten met yoghurt, biryani masala, kurkuma en zout.','Bak de uien goudbruin in de ghee. Houd de helft apart.','Bak de kip 10 minuten met de rest van de uien.','Kook de gewassen rijst 6 minuten in gezouten water en giet af.','Schep de rijst over de kip. Verdeel de saffraan (geweekt in 3 el warme melk), de gebakken ui en de kruiden erover.','Deksel erop en 25 minuten op laag vuur laten garen.'] },
+      en:{ title:'Chicken biryani', meta:'60 min · serves 4', intro:'Fragrant layers of rice and chicken, slowly steamed under the lid.',
+        ing:[['400 g Extra Long Basmati Rice',true],['3 tbsp biryani masala',true],['1 tsp turmeric',true],['Pinch of saffron',true],['3 tbsp ghee',true],['600 g chicken thighs',false],['250 g yoghurt',false],['2 onions',false],['Fresh mint and coriander',false]],
+        steps:['Marinate the chicken for 30 minutes with yoghurt, biryani masala, turmeric and salt.','Fry the onions golden brown in the ghee. Set half aside.','Fry the chicken for 10 minutes with the rest of the onions.','Boil the rinsed rice for 6 minutes in salted water and drain.','Spoon the rice over the chicken. Top with the saffron (soaked in 3 tbsp warm milk), the fried onions and the herbs.','Cover and cook on low heat for 25 minutes.'] } },
+    { id:'jeera', bg:'#4B5A2A',
+      nl:{ title:'Jeera rijst', meta:'25 min · 4 personen · vegetarisch', intro:'Luchtige basmati met geroosterde komijn. Past bij elke curry.',
+        ing:[['300 g Extra Long Basmati Rice',true],['1,5 tl komijnzaad',true],['4 groene kardemompeulen',true],['1 el ghee',true],['1 laurierblad',false],['500 ml water',false],['Verse koriander',false]],
+        steps:['Was de rijst tot het water helder is en laat hem 20 minuten weken.','Verhit de ghee en laat komijn, laurier en kardemom 30 seconden sissen.','Bak de uitgelekte rijst 1 minuut mee.','Voeg water en zout toe, breng aan de kook en zet het vuur laag.','Deksel erop en 12 minuten garen. Laat 5 minuten rusten en strooi koriander erover.'] },
+      en:{ title:'Jeera rice', meta:'25 min · serves 4 · vegetarian', intro:'Fluffy basmati with toasted cumin. Goes with any curry.',
+        ing:[['300 g Extra Long Basmati Rice',true],['1.5 tsp cumin seeds',true],['4 green cardamom pods',true],['1 tbsp ghee',true],['1 bay leaf',false],['500 ml water',false],['Fresh coriander',false]],
+        steps:['Rinse the rice until the water runs clear and soak for 20 minutes.','Heat the ghee and let the cumin, bay leaf and cardamom sizzle for 30 seconds.','Stir in the drained rice for 1 minute.','Add water and salt, bring to the boil and turn the heat down.','Cover and cook for 12 minutes. Rest for 5 minutes and sprinkle with coriander.'] } },
+    { id:'kheer', bg:'#C8A46A',
+      nl:{ title:'Kheer', meta:'45 min · 4 personen · dessert', intro:'Romige rijstpudding met kardemom, saffraan en pistache.',
+        ing:[['75 g Extra Long Basmati Rice',true],['4 kardemompeulen',true],['Snufje saffraan',true],['2 el pistache en amandel',true],['1 liter volle melk',false],['80 g suiker',false],['1 el rozijnen',false]],
+        steps:['Was de rijst en laat hem 15 minuten weken.','Breng de melk aan de kook en voeg de rijst toe.','Laat 30 tot 35 minuten zacht pruttelen. Roer regelmatig.','Voeg suiker, gekneusde kardemom en saffraan toe en kook 5 minuten door.','Strooi noten en rozijnen erover. Lekker warm of koud.'] },
+      en:{ title:'Kheer', meta:'45 min · serves 4 · dessert', intro:'Creamy rice pudding with cardamom, saffron and pistachio.',
+        ing:[['75 g Extra Long Basmati Rice',true],['4 cardamom pods',true],['Pinch of saffron',true],['2 tbsp pistachio and almond',true],['1 litre whole milk',false],['80 g sugar',false],['1 tbsp raisins',false]],
+        steps:['Rinse the rice and soak for 15 minutes.','Bring the milk to the boil and add the rice.','Simmer gently for 30 to 35 minutes, stirring often.','Add sugar, crushed cardamom and saffron and cook for 5 more minutes.','Top with nuts and raisins. Lovely warm or cold.'] } }
   ];
-  const bowl = r => `<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="34" rx="44" ry="16" fill="${r.rice}"/><g fill="${r.top}"><circle cx="46" cy="28" r="4"/><circle cx="66" cy="24" r="3.5"/><circle cx="74" cy="32" r="4"/><circle cx="54" cy="36" r="3"/></g><path d="M12 36h96c0 22-21 38-48 38S12 58 12 36z" fill="#1E1B16"/><path d="M12 36h96" stroke="#E3A33B" stroke-width="2"/></svg>`;
-  const shopCount = r => r.ing.filter(i => i[1]).length;
-  document.querySelector('[data-recipes]').innerHTML = recipes.map(r =>
-    `<article class="recipe"><div class="ph" style="background:${r.bg}"><img src="assets/recipes/${r.id}.jpg" alt="${r.title}" loading="lazy"></div><div class="t"><span class="meta">${r.meta}</span><h3>${r.title}</h3><p>${r.intro}</p>
-     <div class="acts"><button class="btn-sm" data-open="${r.id}">Bekijk recept</button><button class="btn-sm line" data-bundle="${r.id}">Alles in je mand</button></div></div></article>`).join('');
+  const R = r => r[lang];
+  const shopCount = r => r.nl.ing.filter(i => i[1]).length;
+  function renderRecipes(){
+    document.querySelector('[data-recipes]').innerHTML = recipes.map(r => { const x = R(r);
+      return `<article class="recipe"><div class="ph" style="background:${r.bg}"><img src="assets/recipes/${r.id}.jpg" alt="${x.title}" loading="lazy"></div><div class="t"><span class="meta">${x.meta}</span><h3>${x.title}</h3><p>${x.intro}</p>
+       <div class="acts"><button class="btn-sm" data-open="${r.id}">${t('viewRecipe')}</button><button class="btn-sm line" data-bundle="${r.id}">${t('allInCart')}</button></div></div></article>`; }).join('');
+  }
   const dlg = document.getElementById('recipe-dlg');
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-open]'), b = e.target.closest('[data-bundle]');
     if (o) {
-      const r = recipes.find(x => x.id === o.dataset.open);
-      dlg.innerHTML = `<div class="rd-in"><div class="rd-head"><div><span class="eyebrow">${r.meta}</span><h2 id="rd-title">${r.title}</h2></div><button class="rd-close" aria-label="Sluit recept">✕</button></div><p style="color:var(--muted)">${r.intro}</p>
-        <div class="rd-grid"><div><h3>Ingrediënten</h3><ul>${r.ing.map(([n,s]) => `<li class="${s?'shop':''}">${n}${s?'<span class="tag">Rasoi</span>':''}</li>`).join('')}</ul></div>
-        <div><h3>Bereiding</h3><ol>${r.steps.map(s => `<li>${s}</li>`).join('')}</ol></div></div>
-        <div class="rd-foot"><span class="meta" style="color:var(--muted);font-size:14px">${shopCount(r)} ingrediënten uit ons assortiment</span><button class="btn-sm" data-bundle="${r.id}">Alles in je mand</button></div></div>`;
+      const r = recipes.find(x => x.id === o.dataset.open), x = R(r);
+      dlg.innerHTML = `<div class="rd-in"><div class="rd-head"><div><span class="eyebrow">${x.meta}</span><h2 id="rd-title">${x.title}</h2></div><button class="rd-close" aria-label="${t('closeRecipe')}">✕</button></div><p style="color:var(--muted)">${x.intro}</p>
+        <div class="rd-grid"><div><h3>${t('ingredients')}</h3><ul>${x.ing.map(([n,s]) => `<li class="${s?'shop':''}">${n}${s?'<span class="tag">Rasoi</span>':''}</li>`).join('')}</ul></div>
+        <div><h3>${t('method')}</h3><ol>${x.steps.map(s => `<li>${s}</li>`).join('')}</ol></div></div>
+        <div class="rd-foot"><span class="meta" style="color:var(--muted);font-size:14px">${t('fromRange')(shopCount(r))}</span><button class="btn-sm" data-bundle="${r.id}">${t('allInCart')}</button></div></div>`;
       dlg.showModal();
     }
-    if (b) { const r = recipes.find(x => x.id === b.dataset.bundle); addToCart(shopCount(r), `${shopCount(r)} producten voor ${r.title.toLowerCase()} staan in je mand`); }
+    if (b) { const r = recipes.find(x => x.id === b.dataset.bundle); addToCart(shopCount(r), t('bundleInCart')(shopCount(r), R(r).title.toLowerCase())); }
     if (e.target.closest('.rd-close') || e.target === dlg) dlg.close();
   });
 
@@ -401,17 +482,17 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-info]');
     if (b) {
-      const n = b.dataset.info, p = mix.find(m => m[0] === n), d = info[n];
-      pdlg.innerHTML = `<div class="rd-in"><div class="rd-head"><div><span class="eyebrow">${p[1]} · € ${p[2]}</span><h2 id="pd-title">${n}</h2></div><button class="rd-close pd-close" aria-label="Sluit productinformatie">✕</button></div>
-        <div class="pd-grid"><img src="${p[5]}" alt="Verpakking Rasoi ${n} ${p[1]}"><div><dl>
-          <dt>Ingrediënten</dt><dd>${d.ing}</dd><dt>Allergenen</dt><dd>${d.allergen}</dd><dt>Netto-inhoud</dt><dd>${p[1]}</dd><dt>Bewaren</dt><dd>${d.bewaren}</dd>${d.kook?`<dt>Bereiden</dt><dd>${d.kook}</dd>`:''}<dt>Herkomst</dt><dd>${d.herkomst}</dd><dt>Importeur</dt><dd>Rasoifoods, [adres importeur]</dd></dl>
-          <h3 style="font-size:16px;margin-top:16px">Voedingswaarde per 100 g</h3><table class="nutri">${d.nut.map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table></div></div>
-        <p class="pd-note">Voorbeeldgegevens voor het prototype. Vervang ze door de gegevens van het etiket.</p>
-        <div class="rd-foot"><span></span><button class="btn-sm" data-add-name="${n}">Voeg toe</button></div></div>`;
+      const n = b.dataset.info, p = mix.find(m => m[0] === n), d = info[n][lang];
+      pdlg.innerHTML = `<div class="rd-in"><div class="rd-head"><div><span class="eyebrow">${num(p[1])} · € ${num(p[2])}</span><h2 id="pd-title">${n}</h2></div><button class="rd-close pd-close" aria-label="${t('closeInfo')}">✕</button></div>
+        <div class="pd-grid"><img src="${p[5]}" alt="${t('packAlt')} ${n} ${num(p[1])}"><div><dl>
+          <dt>${t('ingredients')}</dt><dd>${d.ing}</dd><dt>${t('allergens')}</dt><dd>${d.allergen}</dd><dt>${t('net')}</dt><dd>${num(p[1])}</dd><dt>${t('storage')}</dt><dd>${d.bewaren}</dd>${d.kook?`<dt>${t('prep')}</dt><dd>${d.kook}</dd>`:''}<dt>${t('origin')}</dt><dd>${d.herkomst}</dd><dt>${t('importer')}</dt><dd>${t('importerVal')}</dd></dl>
+          <h3 style="font-size:16px;margin-top:16px">${t('nutTitle')}</h3><table class="nutri">${info[n].nut.map((v,i) => `<tr><td>${nutKeys[lang].at(i)}</td><td>${num(v)}</td></tr>`).join('')}</table></div></div>
+        <p class="pd-note">${t('sample')}</p>
+        <div class="rd-foot"><span></span><button class="btn-sm" data-add-name="${n}">${t('add')}</button></div></div>`;
       pdlg.showModal();
     }
     const a = e.target.closest('[data-add-name]');
-    if (a) { addToCart(1, `${a.dataset.addName} staat in je mand`); pdlg.close(); }
+    if (a) { addToCart(1, t('inCart')(a.dataset.addName)); pdlg.close(); }
     if (e.target.closest('.pd-close') || e.target === pdlg) pdlg.close();
   });
 
@@ -422,22 +503,36 @@
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-cookie]');
     if (c) { try { localStorage.setItem('rasoi-cookies', c.dataset.cookie); } catch(err) {} cookie.hidden = true;
-      toast.textContent = c.dataset.cookie === 'alles' ? 'Alle cookies staan aan' : 'Alleen noodzakelijke cookies'; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2000); }
+      toast.textContent = c.dataset.cookie === 'alles' ? t('cookiesOn') : t('cookiesNec'); toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2000); }
     if (e.target.closest('[data-cookie-open]')) { e.preventDefault(); cookie.hidden = false; }
   });
 
-  // Categorieën met eenvoudige iconen
-  const ic = {
-    rijst: '<g fill="#8A4B12"><ellipse cx="20" cy="30" rx="10" ry="4" transform="rotate(-30 20 30)"/><ellipse cx="34" cy="22" rx="10" ry="4" transform="rotate(20 34 22)"/><ellipse cx="38" cy="38" rx="10" ry="4" transform="rotate(-10 38 38)"/></g>',
-    kruiden: '<path d="M14 40c0-10 8-16 18-16s18 6 18 16z" fill="#8A4B12"/><path d="M10 40h44v4H10z" fill="#1E1B16"/><circle cx="32" cy="18" r="5" fill="#E3A33B"/>',
-    linzen: '<path d="M10 30h44c0 12-10 20-22 20S10 42 10 30z" fill="#1E1B16"/><g fill="#D9A93A"><circle cx="22" cy="27" r="4"/><circle cx="31" cy="25" r="4"/><circle cx="40" cy="27" r="4"/><circle cx="27" cy="21" r="4"/><circle cx="36" cy="20" r="4"/></g>',
-    meel: '<path d="M32 54V14" stroke="#8A4B12" stroke-width="3"/><g fill="#8A4B12"><ellipse cx="25" cy="22" rx="6" ry="3" transform="rotate(-40 25 22)"/><ellipse cx="39" cy="22" rx="6" ry="3" transform="rotate(40 39 22)"/><ellipse cx="25" cy="32" rx="6" ry="3" transform="rotate(-40 25 32)"/><ellipse cx="39" cy="32" rx="6" ry="3" transform="rotate(40 39 32)"/><ellipse cx="32" cy="12" rx="3" ry="6"/></g>',
-    pickles: '<rect x="20" y="12" width="24" height="7" rx="2" fill="#1E1B16"/><rect x="17" y="19" width="30" height="34" rx="6" fill="#8A4B12"/><circle cx="28" cy="34" r="4" fill="#E3A33B"/><circle cx="37" cy="42" r="3" fill="#E3A33B"/>',
-    thee: '<path d="M14 26h30v12c0 8-7 14-15 14s-15-6-15-14z" fill="#8A4B12"/><path d="M44 30h4a6 6 0 0 1 0 12h-5" stroke="#8A4B12" stroke-width="3" fill="none"/><path d="M24 12c-3 4 3 6 0 10M32 12c-3 4 3 6 0 10" stroke="#C9B994" stroke-width="2" fill="none"/>'
-  };
-  const cats = [["rijst","Rijst","Basmati, sona masoori"],["kruiden","Kruiden & masala's","Garam masala, kurkuma"],["linzen","Linzen & dal","Toor, chana, moong"],["meel","Meel & atta","Chapati, besan"],["pickles","Chutney & pickles","Mango, limoen"],["thee","Thee & snacks","Chai, namkeen"]];
-  document.querySelectorAll('[data-cats]').forEach(g => g.innerHTML = cats.map(([k,n,s]) =>
-    `<a class="cat" href="#"><span class="cat-ph${k==='rijst'?' pack-ph':''}"><img src="assets/categories/${k}.jpg" alt="" loading="lazy"></span><b>${n}</b><span>${s}</span></a>`).join(''));
+  // Categorieën
+  const cats = [["rijst","Rijst","Basmati, sona masoori","Rice","Basmati, sona masoori"],["kruiden","Kruiden & masala's","Garam masala, kurkuma","Spices & masalas","Garam masala, turmeric"],["linzen","Linzen & dal","Toor, chana, moong","Lentils & dal","Toor, chana, moong"],["meel","Meel & atta","Chapati, besan","Flour & atta","Chapati, besan"],["pickles","Chutney & pickles","Mango, limoen","Chutney & pickles","Mango, lime"],["thee","Thee & snacks","Chai, namkeen","Tea & snacks","Chai, namkeen"]];
+  function renderCats(){
+    document.querySelectorAll('[data-cats]').forEach(g => g.innerHTML = cats.map(([k,n,s,ne,se]) =>
+      `<a class="cat" href="#"><span class="cat-ph${k==='rijst'?' pack-ph':''}"><img src="assets/categories/${k}.jpg" alt="" loading="lazy"></span><b>${lang==='en'?ne:n}</b><span>${lang==='en'?se:s}</span></a>`).join(''));
+  }
+
+  // Taal toepassen: vaste teksten, links naar juridische pagina's en de dynamische delen
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('#v-a [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+    document.querySelectorAll('#v-a [data-i18n-html]').forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+    document.querySelectorAll('#v-a [data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    document.querySelectorAll('#v-a a[href$=".html"], #v-a a[href*=".html#"]').forEach(a => {
+      const u = a.getAttribute('href').replace(/\?lang=en/, '');
+      a.setAttribute('href', lang === 'en' ? u.replace(/\.html/, '.html?lang=en') : u);
+    });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    const fb = document.getElementById('a-film-toggle'); if (fb) fb.setAttribute('aria-label', t(document.getElementById('a-film').paused ? 'play' : 'pause'));
+    setCart(); renderProducts(); renderRecipes(); renderCats();
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-lang]');
+    if (b && b.dataset.lang !== lang) { lang = b.dataset.lang; try { localStorage.setItem('rasoi-lang', lang); } catch(err) {} applyLang(); }
+  });
+  applyLang();
   document.querySelectorAll('[data-pack]').forEach(p => {p.innerHTML = pack('#C8A46A'); p.setAttribute('role','img'); p.setAttribute('aria-label','Zak Basmati Classic');});
 
   // Vallende korrels in de video-placeholders
@@ -460,8 +555,8 @@
     setTimeout(settle, 16000); // vangnet als de video niet laadt
     v.play().catch(settle);
     btn.onclick = () => {
-      if (v.paused) { v.play(); btn.textContent = '❚❚'; btn.setAttribute('aria-label', 'Pauzeer video'); }
-      else { v.pause(); settle(); btn.textContent = '▶'; btn.setAttribute('aria-label', 'Speel video af'); }
+      if (v.paused) { v.play(); btn.textContent = '❚❚'; btn.setAttribute('aria-label', t('pause')); }
+      else { v.pause(); settle(); btn.textContent = '▶'; btn.setAttribute('aria-label', t('play')); }
     };
   })();
 

@@ -6,8 +6,13 @@
 body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
 header{background:var(--ink);color:#fff}header .in,main,footer .in{max-width:760px;margin:0 auto;padding:0 16px}
-header .in{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;flex-wrap:wrap}
 header a{color:#fff;text-decoration:none}.logo{font:700 22px Fraunces,serif}
+.hr{display:flex;align-items:center;gap:16px}
+.lang{display:inline-flex;border:1.5px solid #fff8;border-radius:99px;padding:2px}
+.lang button{font:600 13px Inter,sans-serif;color:#fff;background:transparent;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;min-width:38px}
+.lang button[aria-pressed=true]{background:var(--saffron);color:var(--ink)}
+[data-l][hidden]{display:none}
 main{padding-block:48px 72px}
 h1{font:700 clamp(30px,5vw,44px)/1.1 Fraunces,serif;margin-bottom:12px}
 h2{font:700 22px/1.2 Fraunces,serif;margin:32px 0 8px}
@@ -18,12 +23,32 @@ a{color:var(--accent)}
 .form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:12px}
 footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--muted)}
 </style></head><body>
-<header><div class="in"><a class="logo" href="mockup.html">RASOI</a><a href="mockup.html">Terug naar de winkel</a></div></header>
-<main><h1>Cookies</h1><p class="concept">Concept voor het prototype. Vul de gele velden in en laat de tekst controleren door een jurist voordat de winkel live gaat.</p>
+<header><div class="in"><a class="logo" href="mockup.html">RASOI</a><div class="hr"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true" lang="nl">NL</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div><a href="mockup.html"><span data-l="nl">Terug naar de winkel</span><span data-l="en" hidden>Back to the shop</span></a></div></div></header>
+<main>
+<div data-l="nl"><h1>Cookies</h1><p class="concept">Concept voor het prototype. Vul de gele velden in en laat de tekst controleren door een jurist voordat de winkel live gaat.</p>
 <p>We gebruiken cookies om de winkel te laten werken en, alleen met jouw toestemming, om de site te verbeteren en advertenties te meten.</p>
-<h2>Noodzakelijk</h2><p>Voor je mand, het afrekenen en je cookiekeuze. Deze staan altijd aan.</p>
+<h2>Noodzakelijk</h2><p>Voor je mand, het afrekenen, je taal en je cookiekeuze. Deze staan altijd aan.</p>
 <h2>Statistiek</h2><p>Om te zien hoe bezoekers de site gebruiken, bijvoorbeeld met Google Analytics. Alleen na toestemming.</p>
 <h2>Marketing</h2><p>Om advertenties op social media te meten, bijvoorbeeld met de Meta-pixel. Alleen na toestemming.</p>
-<h2>Je keuze wijzigen</h2><p>Kies onderaan de winkel voor <i>Cookie-instellingen</i>. Je kunt cookies ook verwijderen in je browser.</p>
-</main><footer><div class="in">Rasoifoods · KvK <span class="ph">[KvK-nummer]</span> · Btw <span class="ph">[btw-nummer]</span> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="retourneren.html">Retourneren</a> · <a href="contact.html">Contact</a></div></footer>
+<h2>Je keuze wijzigen</h2><p>Kies onderaan de winkel voor <i>Cookie-instellingen</i>. Je kunt cookies ook verwijderen in je browser.</p></div>
+<div data-l="en" lang="en" hidden><h1>Cookies</h1><p class="concept">Draft for the prototype. Fill in the yellow fields and have the text checked by a lawyer before the shop goes live. The Dutch version prevails.</p>
+<p>We use cookies to make the shop work and, only with your consent, to improve the site and measure advertising.</p>
+<h2>Essential</h2><p>For your basket, checkout, language and cookie choice. These are always on.</p>
+<h2>Statistics</h2><p>To see how visitors use the site, for example with Google Analytics. Only with consent.</p>
+<h2>Marketing</h2><p>To measure social media advertising, for example with the Meta pixel. Only with consent.</p>
+<h2>Change your choice</h2><p>Choose <i>Cookie settings</i> at the bottom of the shop. You can also delete cookies in your browser.</p></div>
+</main><footer><div class="in"><span data-l="nl">Rasoifoods · KvK <span class="ph">[KvK-nummer]</span> · Btw <span class="ph">[btw-nummer]</span> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="retourneren.html">Retourneren</a> · <a href="contact.html">Contact</a></span><span data-l="en" hidden>Rasoifoods · CoC <span class="ph">[CoC number]</span> · VAT <span class="ph">[VAT number]</span> · <a href="voorwaarden.html?lang=en">Terms</a> · <a href="privacy.html?lang=en">Privacy</a> · <a href="cookies.html?lang=en">Cookies</a> · <a href="retourneren.html?lang=en">Returns</a> · <a href="contact.html?lang=en">Contact</a></span></div></footer>
+<script>
+  const titles = {nl:"Cookies", en:"Cookies"};
+  let lang = 'nl'; try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('rasoi-lang') || 'nl'; } catch(e) {}
+  if (!titles[lang]) lang = 'nl';
+  function apply(){
+    document.documentElement.lang = lang; document.title = titles[lang] + ' · Rasoi';
+    document.querySelectorAll('[data-l]').forEach(el => el.hidden = el.dataset.l !== lang);
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    document.querySelectorAll('header a[href^="mockup.html"]').forEach(a => a.href = lang === 'en' ? 'mockup.html?lang=en' : 'mockup.html');
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) { lang = b.dataset.lang; try { localStorage.setItem('rasoi-lang', lang); } catch(err) {} apply(); } });
+  apply();
+</script>
 </body></html>

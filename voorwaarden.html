@@ -6,8 +6,13 @@
 body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
 header{background:var(--ink);color:#fff}header .in,main,footer .in{max-width:760px;margin:0 auto;padding:0 16px}
-header .in{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;flex-wrap:wrap}
 header a{color:#fff;text-decoration:none}.logo{font:700 22px Fraunces,serif}
+.hr{display:flex;align-items:center;gap:16px}
+.lang{display:inline-flex;border:1.5px solid #fff8;border-radius:99px;padding:2px}
+.lang button{font:600 13px Inter,sans-serif;color:#fff;background:transparent;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;min-width:38px}
+.lang button[aria-pressed=true]{background:var(--saffron);color:var(--ink)}
+[data-l][hidden]{display:none}
 main{padding-block:48px 72px}
 h1{font:700 clamp(30px,5vw,44px)/1.1 Fraunces,serif;margin-bottom:12px}
 h2{font:700 22px/1.2 Fraunces,serif;margin:32px 0 8px}
@@ -18,8 +23,9 @@ a{color:var(--accent)}
 .form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:12px}
 footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--muted)}
 </style></head><body>
-<header><div class="in"><a class="logo" href="mockup.html">RASOI</a><a href="mockup.html">Terug naar de winkel</a></div></header>
-<main><h1>Algemene voorwaarden</h1><p class="concept">Concept voor het prototype. Vul de gele velden in en laat de tekst controleren door een jurist voordat de winkel live gaat.</p>
+<header><div class="in"><a class="logo" href="mockup.html">RASOI</a><div class="hr"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true" lang="nl">NL</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div><a href="mockup.html"><span data-l="nl">Terug naar de winkel</span><span data-l="en" hidden>Back to the shop</span></a></div></div></header>
+<main>
+<div data-l="nl"><h1>Algemene voorwaarden</h1><p class="concept">Concept voor het prototype. Vul de gele velden in en laat de tekst controleren door een jurist voordat de winkel live gaat.</p>
 <p>Deze voorwaarden gelden voor elke bestelling bij Rasoifoods (<span class="ph">[handelsnaam]</span>, KvK <span class="ph">[KvK-nummer]</span>), gevestigd aan <span class="ph">[adres]</span>.</p>
 <h2>1. Aanbod en prijzen</h2><p>Alle prijzen zijn in euro en inclusief btw. Verzendkosten zie je voordat je afrekent. Kennelijke fouten in het aanbod binden ons niet.</p>
 <h2>2. De overeenkomst</h2><p>De overeenkomst komt tot stand zodra je de bestelling afrondt en betaalt. Je ontvangt direct een bevestiging per e-mail.</p>
@@ -28,6 +34,29 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
 <h2>5. Herroepingsrecht</h2><p>Je hebt 14 dagen bedenktijd vanaf ontvangst. Zie <a href="retourneren.html">Retourneren</a> voor de uitzonderingen en het formulier.</p>
 <h2>6. Productinformatie en allergenen</h2><p>Ingrediënten, allergenen en voedingswaarde staan bij elk product en op de verpakking. Bij twijfel geldt de informatie op de verpakking.</p>
 <h2>7. Klachten</h2><p>Meld een klacht binnen een redelijke termijn via <span class="ph">[e-mailadres]</span>. We reageren binnen 14 dagen. Kom je er met ons niet uit, dan kun je terecht bij het Europees ODR-platform.</p>
-<h2>8. Toepasselijk recht</h2><p>Op deze voorwaarden is Nederlands recht van toepassing.</p><p>Versie <span class="ph">[datum]</span></p>
-</main><footer><div class="in">Rasoifoods · KvK <span class="ph">[KvK-nummer]</span> · Btw <span class="ph">[btw-nummer]</span> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="retourneren.html">Retourneren</a> · <a href="contact.html">Contact</a></div></footer>
+<h2>8. Toepasselijk recht</h2><p>Op deze voorwaarden is Nederlands recht van toepassing.</p><p>Versie <span class="ph">[datum]</span></p></div>
+<div data-l="en" lang="en" hidden><h1>Terms and conditions</h1><p class="concept">Draft for the prototype. Fill in the yellow fields and have the text checked by a lawyer before the shop goes live. The Dutch version prevails.</p>
+<p>These terms apply to every order from Rasoifoods (<span class="ph">[trade name]</span>, CoC <span class="ph">[CoC number]</span>), located at <span class="ph">[address]</span>.</p>
+<h2>1. Offer and prices</h2><p>All prices are in euros and include VAT. You see the shipping costs before you pay. Obvious errors in the offer do not bind us.</p>
+<h2>2. The agreement</h2><p>The agreement is concluded as soon as you complete and pay for your order. You receive a confirmation by email straight away.</p>
+<h2>3. Payment</h2><p>You pay in advance with iDEAL, credit card, Apple Pay or Google Pay. Payments are processed by Shopify Payments.</p>
+<h2>4. Delivery</h2><p>We deliver in the Netherlands and Belgium. Order on a working day before 22:00 and we usually deliver the next working day. If a product is out of stock, we let you know and you may cancel free of charge.</p>
+<h2>5. Right of withdrawal</h2><p>You have 14 days to change your mind from the day you receive your order. See <a href="retourneren.html?lang=en">Returns</a> for the exceptions and the form.</p>
+<h2>6. Product information and allergens</h2><p>Ingredients, allergens and nutrition are listed with every product and on the pack. In case of doubt, the information on the pack applies.</p>
+<h2>7. Complaints</h2><p>Report a complaint within a reasonable time to <span class="ph">[email address]</span>. We reply within 14 days. If we cannot resolve it together, you can use the European ODR platform.</p>
+<h2>8. Applicable law</h2><p>Dutch law applies to these terms.</p><p>Version <span class="ph">[date]</span></p></div>
+</main><footer><div class="in"><span data-l="nl">Rasoifoods · KvK <span class="ph">[KvK-nummer]</span> · Btw <span class="ph">[btw-nummer]</span> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="retourneren.html">Retourneren</a> · <a href="contact.html">Contact</a></span><span data-l="en" hidden>Rasoifoods · CoC <span class="ph">[CoC number]</span> · VAT <span class="ph">[VAT number]</span> · <a href="voorwaarden.html?lang=en">Terms</a> · <a href="privacy.html?lang=en">Privacy</a> · <a href="cookies.html?lang=en">Cookies</a> · <a href="retourneren.html?lang=en">Returns</a> · <a href="contact.html?lang=en">Contact</a></span></div></footer>
+<script>
+  const titles = {nl:"Algemene voorwaarden", en:"Terms and conditions"};
+  let lang = 'nl'; try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('rasoi-lang') || 'nl'; } catch(e) {}
+  if (!titles[lang]) lang = 'nl';
+  function apply(){
+    document.documentElement.lang = lang; document.title = titles[lang] + ' · Rasoi';
+    document.querySelectorAll('[data-l]').forEach(el => el.hidden = el.dataset.l !== lang);
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    document.querySelectorAll('header a[href^="mockup.html"]').forEach(a => a.href = lang === 'en' ? 'mockup.html?lang=en' : 'mockup.html');
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) { lang = b.dataset.lang; try { localStorage.setItem('rasoi-lang', lang); } catch(err) {} apply(); } });
+  apply();
+</script>
 </body></html>

@@ -6,8 +6,13 @@
 body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
 header{background:var(--ink);color:#fff}header .in,main,footer .in{max-width:760px;margin:0 auto;padding:0 16px}
-header .in{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;flex-wrap:wrap}
 header a{color:#fff;text-decoration:none}.logo{font:700 22px Fraunces,serif}
+.hr{display:flex;align-items:center;gap:16px}
+.lang{display:inline-flex;border:1.5px solid #fff8;border-radius:99px;padding:2px}
+.lang button{font:600 13px Inter,sans-serif;color:#fff;background:transparent;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;min-width:38px}
+.lang button[aria-pressed=true]{background:var(--saffron);color:var(--ink)}
+[data-l][hidden]{display:none}
 main{padding-block:48px 72px}
 h1{font:700 clamp(30px,5vw,44px)/1.1 Fraunces,serif;margin-bottom:12px}
 h2{font:700 22px/1.2 Fraunces,serif;margin:32px 0 8px}
@@ -18,12 +23,32 @@ a{color:var(--accent)}
 .form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:12px}
 footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--muted)}
 </style></head><body>
-<header><div class="in"><a class="logo" href="mockup.html">RASOI</a><a href="mockup.html">Terug naar de winkel</a></div></header>
-<main><h1>Retourneren en bezorgen</h1><p class="concept">Concept voor het prototype. Vul de gele velden in en laat de tekst controleren door een jurist voordat de winkel live gaat.</p>
+<header><div class="in"><a class="logo" href="mockup.html">RASOI</a><div class="hr"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true" lang="nl">NL</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div><a href="mockup.html"><span data-l="nl">Terug naar de winkel</span><span data-l="en" hidden>Back to the shop</span></a></div></div></header>
+<main>
+<div data-l="nl"><h1>Retourneren en bezorgen</h1><p class="concept">Concept voor het prototype. Vul de gele velden in en laat de tekst controleren door een jurist voordat de winkel live gaat.</p>
 <h2 id="bezorgen">Bezorgen</h2><p>Gratis bezorging vanaf € 35, daaronder € <span class="ph">[bedrag]</span>. Besteld op een werkdag voor 22:00, dan meestal de volgende werkdag in huis.</p>
 <h2>Bedenktijd</h2><p>Je hebt 14 dagen bedenktijd vanaf het moment dat je de bestelling ontvangt. Meld binnen die tijd dat je wilt herroepen, en stuur het product daarna binnen 14 dagen terug.</p>
 <h2>Uitzonderingen</h2><ul><li>Producten die snel kunnen bederven of een korte houdbaarheid hebben</li><li>Verzegelde producten die om hygiënische redenen niet terug kunnen nadat de verpakking is geopend</li></ul><p>Ongeopende, houdbare producten zoals rijst, linzen en meel in de originele verpakking kun je wel retourneren.</p>
 <h2>Terugbetaling</h2><p>We betalen het aankoopbedrag, inclusief de standaard verzendkosten, binnen 14 dagen terug met dezelfde betaalmethode. De kosten van het terugsturen zijn voor jou.</p>
-<h2 id="formulier">Modelformulier voor herroeping</h2><div class="form"><p>Aan: Rasoifoods, <span class="ph">[adres]</span>, <span class="ph">[e-mailadres]</span></p><p>Ik deel hierbij mede dat ik onze overeenkomst betreffende de verkoop van de volgende producten herroep:</p><p>Besteld op / ontvangen op: ................<br>Naam: ................<br>Adres: ................<br>Ordernummer: ................<br>Datum: ................</p><p>Handtekening (alleen bij een papieren formulier)</p></div>
-</main><footer><div class="in">Rasoifoods · KvK <span class="ph">[KvK-nummer]</span> · Btw <span class="ph">[btw-nummer]</span> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="retourneren.html">Retourneren</a> · <a href="contact.html">Contact</a></div></footer>
+<h2 id="formulier">Modelformulier voor herroeping</h2><div class="form"><p>Aan: Rasoifoods, <span class="ph">[adres]</span>, <span class="ph">[e-mailadres]</span></p><p>Ik deel hierbij mede dat ik onze overeenkomst betreffende de verkoop van de volgende producten herroep:</p><p>Besteld op / ontvangen op: ................<br>Naam: ................<br>Adres: ................<br>Ordernummer: ................<br>Datum: ................</p><p>Handtekening (alleen bij een papieren formulier)</p></div></div>
+<div data-l="en" lang="en" hidden><h1>Returns and delivery</h1><p class="concept">Draft for the prototype. Fill in the yellow fields and have the text checked by a lawyer before the shop goes live. The Dutch version prevails.</p>
+<h2>Delivery</h2><p>Free delivery from € 35, below that € <span class="ph">[amount]</span>. Order on a working day before 22:00 and it usually arrives the next working day.</p>
+<h2>Cooling-off period</h2><p>You have 14 days to change your mind from the moment you receive your order. Let us know within that time that you want to withdraw, then return the product within 14 days.</p>
+<h2>Exceptions</h2><ul><li>Products that spoil quickly or have a short shelf life</li><li>Sealed products that cannot be returned for hygiene reasons once the pack has been opened</li></ul><p>Unopened, shelf-stable products such as rice, lentils and flour in their original pack can be returned.</p>
+<h2>Refunds</h2><p>We refund the purchase price, including standard shipping costs, within 14 days using the same payment method. The cost of returning the goods is yours.</p>
+<h2>Model withdrawal form</h2><div class="form"><p>To: Rasoifoods, <span class="ph">[address]</span>, <span class="ph">[email address]</span></p><p>I hereby give notice that I withdraw from my contract for the sale of the following goods:</p><p>Ordered on / received on: ................<br>Name: ................<br>Address: ................<br>Order number: ................<br>Date: ................</p><p>Signature (only for a paper form)</p></div></div>
+</main><footer><div class="in"><span data-l="nl">Rasoifoods · KvK <span class="ph">[KvK-nummer]</span> · Btw <span class="ph">[btw-nummer]</span> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="retourneren.html">Retourneren</a> · <a href="contact.html">Contact</a></span><span data-l="en" hidden>Rasoifoods · CoC <span class="ph">[CoC number]</span> · VAT <span class="ph">[VAT number]</span> · <a href="voorwaarden.html?lang=en">Terms</a> · <a href="privacy.html?lang=en">Privacy</a> · <a href="cookies.html?lang=en">Cookies</a> · <a href="retourneren.html?lang=en">Returns</a> · <a href="contact.html?lang=en">Contact</a></span></div></footer>
+<script>
+  const titles = {nl:"Retourneren en bezorgen", en:"Returns and delivery"};
+  let lang = 'nl'; try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('rasoi-lang') || 'nl'; } catch(e) {}
+  if (!titles[lang]) lang = 'nl';
+  function apply(){
+    document.documentElement.lang = lang; document.title = titles[lang] + ' · Rasoi';
+    document.querySelectorAll('[data-l]').forEach(el => el.hidden = el.dataset.l !== lang);
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    document.querySelectorAll('header a[href^="mockup.html"]').forEach(a => a.href = lang === 'en' ? 'mockup.html?lang=en' : 'mockup.html');
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) { lang = b.dataset.lang; try { localStorage.setItem('rasoi-lang', lang); } catch(err) {} apply(); } });
+  apply();
+</script>
 </body></html>
