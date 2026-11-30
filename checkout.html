@@ -42,6 +42,9 @@
   .pm{font:700 11px Inter;border:1px solid var(--line);border-radius:4px;padding:3px 6px;background:#fff}
   .secure{font-size:13px;color:var(--muted);margin-bottom:10px}
   .pay{width:100%;font:600 16px Inter;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:16px;margin-top:20px;cursor:pointer}
+  .trust{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px}
+  .trust i{width:22px;height:22px;border-radius:99px;background:var(--ok);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+  .tdemo{font-size:11px;font-weight:600;background:var(--saffron);color:var(--ink);border-radius:99px;padding:1px 8px}
   .back{display:inline-block;margin-top:14px;font-size:14px}
   .alert{background:#FBE9E7;color:var(--err);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:14px}
   .sum-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
@@ -92,7 +95,7 @@
       idealTitle:'iDEAL testbetaling', idealText:'Dit is de testomgeving. Kies hoe de betaling afloopt.', okBtn:'Betaling geslaagd', noBtn:'Betaling mislukt', idealNote:'In de live winkel kies je hier je bank en bevestig je in je bankapp.',
       failed:'De betaling is niet gelukt. Er is niets afgeschreven. Probeer het opnieuw of kies een andere betaalmethode.',
       thanks:n => `Bedankt, ${n}!`, orderNo:o => `Bestelling ${o} is bevestigd.`, mailed:e => `We hebben een bevestiging gestuurd naar ${e}.`, shipTo:'Bezorgadres', payWith:'Betaald met', again:'Verder winkelen',
-      empty:'Je mand is leeg.', toShop:'Naar de winkel' },
+      empty:'Je mand is leeg.', toShop:'Naar de winkel', trust:'<b>9,4</b> uit 1.240 beoordelingen · Keurmerk webwinkel', trustDemo:'Voorbeeld' },
     en: { title:'Checkout', demo:'Demo checkout: nothing is charged. In the live shop this is the Shopify checkout.', crumbs:'Basket › Details › Payment',
       contact:'Contact', email:'Email address', news:'Send me news and offers (you can turn this off any time)',
       delivery:'Delivery', country:'Country', nl:'Netherlands', be:'Belgium', first:'First name', last:'Last name', address:'Street and number', zip:'Postcode', city:'City', phone:'Phone (for the courier)',
@@ -104,7 +107,7 @@
       idealTitle:'iDEAL test payment', idealText:'This is the test environment. Choose how the payment ends.', okBtn:'Payment succeeded', noBtn:'Payment failed', idealNote:'In the live shop you pick your bank here and confirm in your banking app.',
       failed:'The payment did not go through. Nothing was charged. Try again or choose another payment method.',
       thanks:n => `Thank you, ${n}!`, orderNo:o => `Order ${o} is confirmed.`, mailed:e => `We sent a confirmation to ${e}.`, shipTo:'Delivery address', payWith:'Paid with', again:'Continue shopping',
-      empty:'Your basket is empty.', toShop:'Go to the shop' }
+      empty:'Your basket is empty.', toShop:'Go to the shop', trust:'<b>9.4</b> from 1,240 reviews · Certified web shop', trustDemo:'Sample' }
   };
   let lang = 'nl'; try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('rasoi-lang') || 'nl'; } catch(e) {}
   if (!T[lang]) lang = 'nl';
@@ -145,6 +148,7 @@
         <h2>${t('payment')}</h2><p class="secure">${t('secure')}</p>
         <div class="opts">${payOpt('ideal', t('ideal'), 'iDEAL')}${payOpt('card', t('card'), 'VISA · MC')}${payOpt('apple', t('apple'), 'Pay')}${payOpt('bancontact', t('bancontact'), 'BC')}</div>
         <button class="pay" type="submit">${t('payNow')} · ${m(Cart.total())}</button>
+        <p class="trust"><i aria-hidden="true">✓</i><span>${t('trust')}</span><span class="tdemo">${t('trustDemo')}</span></p>
       </form><a class="back" href="${shopUrl()}">${t('back')}</a></main>
       <aside class="side" aria-label="${t('summary')}"><details class="mob" open><summary><span>${t('show')}</span><span>${m(Cart.total())}</span></summary>${summary()}</details></aside></div>`;
     if (matchMedia('(max-width:900px)').matches) document.querySelector('details.mob').open = false;

@@ -174,6 +174,24 @@
   .dr-sum{display:flex;justify-content:space-between;font-size:17px}
   .dr-go{padding:14px;font-size:15px}
   .dr-empty{color:var(--muted)}
+  .rv-wrap{padding:0 0 72px}
+  .rv-band{background:var(--night);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center}
+  @media (max-width:860px){.rv-band{grid-template-columns:1fr;padding:28px 20px}}
+  .rv-demo{display:inline-block;font-size:11px;font-weight:600;background:var(--saffron);color:var(--ink);border-radius:99px;padding:2px 9px;margin-bottom:10px}
+  .rv-eye{color:var(--saffron)}
+  .rv-grade{font:700 64px/1 Fraunces,serif;color:var(--saffron);margin-top:6px}
+  .rv-sub{color:#fffc;font-size:14px;margin-top:4px}
+  .rv-seal{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;text-decoration:none}
+  .rv-seal i{width:26px;height:26px;border-radius:99px;background:#2F6B3A;color:#fff;display:grid;place-items:center;font-style:normal}
+  .rv-quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:860px){.rv-quotes{grid-template-columns:1fr}}
+  .rv-q{background:#ffffff10;border:1px solid #ffffff22;border-radius:12px;padding:16px;margin:0}
+  .rv-stars{color:var(--saffron);letter-spacing:2px}
+  .rv-q blockquote{font:500 italic 17px/1.4 Fraunces,serif;margin:6px 0 10px}
+  .rv-q figcaption{font-size:13px;color:#fffc}
+  .rv-how{grid-column:1/-1;font-size:13px;color:#fffc;border-top:1px solid #ffffff22;padding-top:14px}
+  .rv-how a{color:var(--saffron)}
+  .foot-seal{margin-top:6px}
   .product .row{flex-wrap:wrap;gap:8px}
   .price,.add{white-space:nowrap}
   @media (max-width:560px){.product h3{font-size:17px}.add{padding:8px 12px}}
@@ -263,6 +281,17 @@
   <div class="wrap"><div class="usp"><div data-i18n-html="usp1"><b>Gratis bezorging</b>vanaf € 35</div><div data-i18n-html="usp2"><b>Morgen in huis</b>besteld voor 22:00</div><div data-i18n-html="usp3"><b>Alles voor één gerecht</b>rijst, kruiden en linzen in één bestelling</div></div></div>
   <section id="assortiment"><div class="wrap"><p class="eyebrow" data-i18n="catEyebrow">Ons assortiment</p><h2 class="sec-title" data-i18n="catTitle">Shop per categorie</h2><div class="cats" data-cats></div></div></section>
   <section style="padding-top:0"><div class="wrap"><p class="eyebrow" data-i18n="popEyebrow">Populair</p><h2 class="sec-title" data-i18n="popTitle">Vaste prik in elke keuken</h2><div class="grid4" data-products="mix"></div></div></section>
+  <!-- Winkelreviews (voorstel B). Vervang de voorbeelddata door de widget van WebwinkelKeur, Kiyoh of Trustpilot. -->
+  <section class="rv-wrap" aria-labelledby="rv-title"><div class="wrap"><div class="rv-band">
+    <div class="rv-score"><span class="rv-demo" data-i18n="rvDemo">Voorbeeldreviews</span><p class="eyebrow rv-eye" id="rv-title" data-i18n="rvEyebrow">Wat klanten zeggen</p><div class="rv-grade">9,4</div><p class="rv-sub" data-i18n="rvCount">uit 1.240 beoordelingen</p>
+      <a class="rv-seal" href="#" aria-label="Keurmerk webwinkel"><i aria-hidden="true">✓</i><span data-i18n="rvSeal">Keurmerk webwinkel</span></a></div>
+    <div class="rv-quotes">
+      <figure class="rv-q"><span class="rv-stars" aria-label="5/5">★★★★★</span><blockquote data-i18n="rvQ1">"Morgen in huis was echt morgen in huis."</blockquote><figcaption>Sandeep · Utrecht</figcaption></figure>
+      <figure class="rv-q"><span class="rv-stars" aria-label="5/5">★★★★★</span><blockquote data-i18n="rvQ2">"Alles voor de biryani in één bestelling, recept erbij."</blockquote><figcaption>Fatima · Rotterdam</figcaption></figure>
+      <figure class="rv-q"><span class="rv-stars" aria-label="5/5">★★★★★</span><blockquote data-i18n="rvQ3">"Eerlijke prijzen en de dal kookt heerlijk romig."</blockquote><figcaption>Joris · Den Haag</figcaption></figure>
+    </div>
+    <p class="rv-how" data-i18n-html="rvHow">Reviews worden na elke bestelling verzameld door <b>[keurmerkpartij]</b>. Alleen kopers kunnen een review schrijven en we tonen alle beoordelingen, ook de kritische. <a href="#">Alle reviews</a></p>
+  </div></div></section>
   <section id="recepten" style="padding-top:0"><div class="wrap"><p class="eyebrow" data-i18n="recEyebrow">Recepten met rijst</p><h2 class="sec-title" data-i18n="recTitle">Vanavond op tafel</h2>
     <div class="recipes" data-recipes></div></div></section>
   <dialog class="recipe-dlg" id="recipe-dlg" aria-labelledby="rd-title"></dialog>
@@ -277,7 +306,7 @@
     <div><p class="foot-logo">RASOI</p><p data-i18n-html="footAddr">Rasoifoods<br>[Straat en huisnummer]<br>[Postcode en plaats]</p><p data-i18n-html="footIds">KvK [KvK-nummer]<br>Btw [btw-nummer]<br><a href="contact.html">[e-mailadres]</a></p></div>
     <div><h4 data-i18n="footService">Klantenservice</h4><ul><li><a href="over-ons.html" data-i18n="navAbout">Over ons</a></li><li><a href="contact.html" data-i18n="footContact">Contact</a></li><li><a href="retourneren.html#bezorgen" data-i18n="footShipping">Verzenden en bezorgen</a></li><li><a href="retourneren.html" data-i18n="footReturns">Retourneren</a></li><li><a href="retourneren.html#formulier" data-i18n="footWithdraw">Herroepingsformulier</a></li></ul></div>
     <div><h4 data-i18n="footLegal">Juridisch</h4><ul><li><a href="voorwaarden.html" data-i18n="footTerms">Algemene voorwaarden</a></li><li><a href="privacy.html" data-i18n="footPrivacy">Privacyverklaring</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="#" data-cookie-open data-i18n="footCookieSet">Cookie-instellingen</a></li></ul></div>
-    <div><h4 data-i18n="footPay">Veilig betalen</h4><p data-i18n="footPayText">iDEAL, creditcard, Apple Pay en Google Pay.</p><p data-i18n="footVat">Alle prijzen zijn inclusief btw.</p></div>
+    <div><h4 data-i18n="footPay">Veilig betalen</h4><p data-i18n="footPayText">iDEAL, creditcard, Apple Pay en Google Pay.</p><p data-i18n="footVat">Alle prijzen zijn inclusief btw.</p><a class="rv-seal foot-seal" href="#"><i aria-hidden="true">✓</i><span><b>9,4</b> · <span data-i18n="rvSeal">Keurmerk webwinkel</span></span></a></div>
   </div><div class="wrap foot-note">© 2026 Rasoifoods · prototype</div></footer>
 </main>
 
@@ -378,6 +407,7 @@
       footAddr:'Rasoifoods<br>[Straat en huisnummer]<br>[Postcode en plaats]', footIds:'KvK [KvK-nummer]<br>Btw [btw-nummer]<br><a href="contact.html">[e-mailadres]</a>',
       footService:'Klantenservice', footContact:'Contact', footShipping:'Verzenden en bezorgen', footReturns:'Retourneren', footWithdraw:'Herroepingsformulier',
       footLegal:'Juridisch', footTerms:'Algemene voorwaarden', footPrivacy:'Privacyverklaring', footCookieSet:'Cookie-instellingen',
+      rvDemo:'Voorbeeldreviews', rvEyebrow:'Wat klanten zeggen', rvCount:'uit 1.240 beoordelingen', rvSeal:'Keurmerk webwinkel', rvQ1:'"Morgen in huis was echt morgen in huis."', rvQ2:'"Alles voor de biryani in één bestelling, recept erbij."', rvQ3:'"Eerlijke prijzen en de dal kookt heerlijk romig."', rvHow:'Reviews worden na elke bestelling verzameld door <b>[keurmerkpartij]</b>. Alleen kopers kunnen een review schrijven en we tonen alle beoordelingen, ook de kritische. <a href="#">Alle reviews</a>',
       drawerTitle:'Je mand', empty:'Je mand is nog leeg.', subtotal:'Subtotaal', checkout:'Afrekenen', keepShopping:'Verder winkelen', close:'Sluiten', freeLeft:a => `Nog ${a} tot gratis bezorging`, freeYes:'Je bezorging is gratis', remove:'Verwijder', less:'Eén minder', more:'Eén meer', shipNote:'Verzendkosten en btw zie je bij het afrekenen.',
       footPay:'Veilig betalen', footPayText:'iDEAL, creditcard, Apple Pay en Google Pay.', footVat:'Alle prijzen zijn inclusief btw.'
     },
@@ -400,6 +430,7 @@
       footAddr:'Rasoifoods<br>[Street and number]<br>[Postcode and city]', footIds:'CoC [CoC number]<br>VAT [VAT number]<br><a href="contact.html">[email address]</a>',
       footService:'Customer service', footContact:'Contact', footShipping:'Shipping and delivery', footReturns:'Returns', footWithdraw:'Withdrawal form',
       footLegal:'Legal', footTerms:'Terms and conditions', footPrivacy:'Privacy statement', footCookieSet:'Cookie settings',
+      rvDemo:'Sample reviews', rvEyebrow:'What customers say', rvCount:'from 1,240 reviews', rvSeal:'Certified web shop', rvQ1:'"Delivered tomorrow really meant tomorrow."', rvQ2:'"Everything for the biryani in one order, recipe included."', rvQ3:'"Fair prices and the dal cooks beautifully creamy."', rvHow:'Reviews are collected after every order by <b>[review partner]</b>. Only buyers can write a review and we show every rating, including the critical ones. <a href="#">All reviews</a>',
       drawerTitle:'Your basket', empty:'Your basket is empty.', subtotal:'Subtotal', checkout:'Checkout', keepShopping:'Continue shopping', close:'Close', freeLeft:a => `${a} to go for free delivery`, freeYes:'Your delivery is free', remove:'Remove', less:'One less', more:'One more', shipNote:'Shipping and VAT are shown at checkout.',
       footPay:'Secure payment', footPayText:'iDEAL, credit card, Apple Pay and Google Pay.', footVat:'All prices include VAT.'
     }
@@ -570,6 +601,7 @@
     });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     const fb = document.getElementById('a-film-toggle'); if (fb) fb.setAttribute('aria-label', t(document.getElementById('a-film').paused ? 'play' : 'pause'));
+    document.querySelectorAll('.rv-grade, .foot-seal b').forEach(el => el.textContent = lang === 'en' ? '9.4' : '9,4');
     setCart(); renderProducts(); renderRecipes(); renderCats();
   }
   document.addEventListener('click', e => {
