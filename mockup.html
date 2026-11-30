@@ -187,10 +187,11 @@
   body.blk-light .rv-how,body.blk-light .foot-note{border-color:var(--line)}
   body.blk-light .rv-seal{border:1px solid var(--line)}
   /* Kleurwisselaar (alleen prototype) */
-  .blk{position:fixed;left:16px;bottom:16px;z-index:80;font:500 13px Inter,sans-serif}
-  .blk-toggle{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:600 13px Inter;cursor:pointer;box-shadow:0 4px 16px #0002;display:flex;align-items:center;gap:8px}
+  .switch .blk-toggle{margin-left:auto;background:#fff;color:var(--ink);border:0;border-radius:99px;padding:7px 14px;font:600 14px Inter;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+  .switch .blk-toggle[aria-expanded=true]{background:var(--saffron)}
+  @media (max-width:720px){.switch .blk-toggle{order:-1;margin-left:0}.switch span{display:none}.blk-panel{left:16px;right:auto}}
   .blk-toggle i{width:14px;height:14px;border-radius:99px;background:var(--block);border:1px solid #0003}
-  .blk-panel{position:absolute;left:0;bottom:46px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 10px 30px #0003;width:236px}
+  .blk-panel{position:fixed;right:16px;top:58px;z-index:95;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 10px 30px #0003;width:236px}
   .blk-panel[hidden]{display:none}
   .blk-panel p{font-size:12px;color:var(--muted);margin-bottom:8px}
   .blk-panel ul{list-style:none;display:flex;flex-direction:column;gap:4px}
@@ -297,6 +298,7 @@
   <button role="tab" aria-selected="true" data-v="a">A · Fullscreen film</button>
   <button role="tab" aria-selected="false" data-v="b">B · Split + één product</button>
   <button role="tab" aria-selected="false" data-v="c">C · Shop per gerecht</button>
+  <button class="blk-toggle" id="blk-toggle" type="button" aria-expanded="false" aria-controls="blk-panel"><i aria-hidden="true"></i>Kleur blokken</button>
 </div>
 
 <!-- ================= A ================= -->
@@ -417,7 +419,7 @@
   <footer><div class="wrap">Rasoifoods · prototype</div></footer>
 </main>
 
-<div class="blk" id="blk"><div class="blk-panel" id="blk-panel" hidden><p>Prototype: kleur van de donkere blokken</p><ul id="blk-list"></ul></div><button class="blk-toggle" id="blk-toggle" aria-expanded="false" aria-controls="blk-panel"><i aria-hidden="true"></i>Kleur blokken</button></div>
+<div class="blk-panel" id="blk-panel" hidden><p>Prototype: kleur van de donkere blokken</p><ul id="blk-list"></ul></div>
 <script>
   // Kleurwisselaar voor de donkere blokken (alleen voor het prototype, niet in de echte winkel)
   (() => {
@@ -710,8 +712,8 @@
   })();
 
   // Variantkiezer
-  document.querySelectorAll('.switch button').forEach(b => b.onclick = () => {
-    document.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-selected', x===b));
+  document.querySelectorAll('.switch button[data-v]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.switch button[data-v]').forEach(x => x.setAttribute('aria-selected', x===b));
     document.querySelectorAll('.variant').forEach(v => v.classList.toggle('on', v.id==='v-'+b.dataset.v));
     scrollTo(0,0);
   });
