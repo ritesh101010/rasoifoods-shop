@@ -152,6 +152,9 @@
   .nutri td{padding:5px 8px;border-bottom:1px solid var(--line)}.nutri td:last-child{text-align:right}
   .pd-note{font-size:12px;color:var(--muted);margin-top:14px}
   .nav-right{display:flex;align-items:center;gap:16px}
+  .nav-biz{font-size:14px;font-weight:600;color:#fff;text-decoration:none;border:1.5px solid #fff8;border-radius:99px;padding:6px 14px;white-space:nowrap}
+  .nav-biz:hover{background:#fff;color:var(--ink)}
+  @media (max-width:520px){.nav-right{gap:10px}.nav-biz{padding:5px 10px;font-size:13px}.a-hero .nav .cart{font-size:14px}}
   .lang{display:inline-flex;border:1.5px solid #fff8;border-radius:99px;padding:2px}
   .lang button{font:600 13px Inter,sans-serif;color:#fff;background:transparent;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;min-width:38px}
   .lang button[aria-pressed=true]{background:var(--saffron);color:var(--ink)}
@@ -285,7 +288,7 @@
     <button class="film-toggle" id="a-film-toggle" type="button" aria-label="Pauzeer video">❚❚</button>
     <div class="wrap" style="width:100%;display:flex;flex-direction:column;flex:1">
       <nav class="nav"><a class="logo" href="#">RASOI</a><ul><li><a href="#assortiment" data-i18n="navShop">Assortiment</a></li><li><a href="#recepten" data-i18n="navRecipes">Recepten</a></li><li><a href="over-ons.html" data-i18n="navAbout">Over ons</a></li></ul>
-        <div class="nav-right"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true" lang="nl" title="Nederlands">NL</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button></div><a class="cart" href="#" data-cart>Mand (0)</a></div></nav>
+        <div class="nav-right"><a class="nav-biz" href="zakelijk.html" data-i18n="navBiz">Zakelijk</a><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true" lang="nl" title="Nederlands">NL</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button></div><a class="cart" href="#" data-cart>Mand (0)</a></div></nav>
       <div class="a-copy">
         <h1 data-i18n="heroTitle">Welkom in onze keuken.</h1>
         <p data-i18n="heroSub">Alles voor de echte Indiase keuken, van basmati tot garam masala.</p>
@@ -429,7 +432,7 @@
       footAddr:'Rasoifoods<br>[Straat en huisnummer]<br>[Postcode en plaats]', footIds:'KvK [KvK-nummer]<br>Btw [btw-nummer]<br><a href="contact.html">[e-mailadres]</a>',
       footService:'Klantenservice', footContact:'Contact', footShipping:'Verzenden en bezorgen', footReturns:'Retourneren', footWithdraw:'Herroepingsformulier',
       footLegal:'Juridisch', footTerms:'Algemene voorwaarden', footPrivacy:'Privacyverklaring', footCookieSet:'Cookie-instellingen',
-      footBiz:'Zakelijk bestellen',
+      footBiz:'Zakelijk bestellen', navBiz:'Zakelijk',
       proEyebrow:'Gebruikt door professionals', proTitle:'In de keukens van', proDemo:"Voorbeeldlogo's", proL3:'[Cateraar]', proQuote:'"We koken elke dag 40 kilo rijst. Deze basmati blijft los, ook in de bain-marie."', proWho:'[Naam], chef-kok bij [restaurant]', proCardT:"Voor horeca en toko's", proCardP:'Zakken van 10 en 20 kg, vaste prijzen en levering op afspraak.', proCta:'Zakelijk bestellen',
       rvDemo:'Voorbeeldreviews', rvEyebrow:'Wat klanten zeggen', rvCount:'uit 1.240 beoordelingen', rvSeal:'Keurmerk webwinkel', rvQ1:'"Morgen in huis was echt morgen in huis."', rvQ2:'"Alles voor de biryani in één bestelling, recept erbij."', rvQ3:'"Eerlijke prijzen en de dal kookt heerlijk romig."', rvHow:'Reviews worden na elke bestelling verzameld door <b>[keurmerkpartij]</b>. Alleen kopers kunnen een review schrijven en we tonen alle beoordelingen, ook de kritische. <a href="#">Alle reviews</a>',
       drawerTitle:'Je mand', empty:'Je mand is nog leeg.', subtotal:'Subtotaal', checkout:'Afrekenen', keepShopping:'Verder winkelen', close:'Sluiten', freeLeft:a => `Nog ${a} tot gratis bezorging`, freeYes:'Je bezorging is gratis', remove:'Verwijder', less:'Eén minder', more:'Eén meer', shipNote:'Verzendkosten en btw zie je bij het afrekenen.',
@@ -454,7 +457,7 @@
       footAddr:'Rasoifoods<br>[Street and number]<br>[Postcode and city]', footIds:'CoC [CoC number]<br>VAT [VAT number]<br><a href="contact.html">[email address]</a>',
       footService:'Customer service', footContact:'Contact', footShipping:'Shipping and delivery', footReturns:'Returns', footWithdraw:'Withdrawal form',
       footLegal:'Legal', footTerms:'Terms and conditions', footPrivacy:'Privacy statement', footCookieSet:'Cookie settings',
-      footBiz:'Business orders',
+      footBiz:'Business orders', navBiz:'Business',
       proEyebrow:'Used by professionals', proTitle:'In the kitchens of', proDemo:'Sample logos', proL3:'[Caterer]', proQuote:'"We cook 40 kilos of rice every day. This basmati stays separate, even in the bain-marie."', proWho:'[Name], head chef at [restaurant]', proCardT:'For restaurants and stores', proCardP:'Bags of 10 and 20 kg, fixed prices and delivery by appointment.', proCta:'Order for business',
       rvDemo:'Sample reviews', rvEyebrow:'What customers say', rvCount:'from 1,240 reviews', rvSeal:'Certified web shop', rvQ1:'"Delivered tomorrow really meant tomorrow."', rvQ2:'"Everything for the biryani in one order, recipe included."', rvQ3:'"Fair prices and the dal cooks beautifully creamy."', rvHow:'Reviews are collected after every order by <b>[review partner]</b>. Only buyers can write a review and we show every rating, including the critical ones. <a href="#">All reviews</a>',
       drawerTitle:'Your basket', empty:'Your basket is empty.', subtotal:'Subtotal', checkout:'Checkout', keepShopping:'Continue shopping', close:'Close', freeLeft:a => `${a} to go for free delivery`, freeYes:'Your delivery is free', remove:'Remove', less:'One less', more:'One more', shipNote:'Shipping and VAT are shown at checkout.',
