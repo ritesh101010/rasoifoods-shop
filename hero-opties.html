@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rasoifoods hero-opties</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ivory:#FAF7F0;--ink:#1E1B16;--muted:#5E574B;--line:#E2DACB;--accent:#8A4B12}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5;padding:40px 16px 64px}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1.1}
+  .lead{color:var(--muted);margin:10px 0 36px;max-width:620px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  figure{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  canvas{display:block;width:100%;aspect-ratio:16/9;background:#17130E}
+  figcaption{padding:18px 20px 20px}
+  .n{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+  h2{font-family:Fraunces,Georgia,serif;font-size:24px;margin:4px 0 6px}
+  figcaption p{color:var(--muted);font-size:15px}
+  .fit{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;background:#F1EBDD;border-radius:99px;padding:4px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Vier richtingen voor de hero</h1>
+  <p class="lead">Ruwe schetsen in beweging. De gekozen richting bouw ik uit in HyperFrames en render ik als loop, zonder tekst in beeld.</p>
+  <div class="grid">
+    <figure><canvas id="c1" role="img" aria-label="Rijstkorrels vallen en vormen een berg"></canvas>
+      <figcaption><span class="n">Optie 1</span><h2>Korrelregen</h2><p>Korrels vallen in tegenlicht en vormen langzaam een berg.</p><span class="fit">Past bij A en C</span></figcaption></figure>
+    <figure><canvas id="c2" role="img" aria-label="Dampende kom rijst"></canvas>
+      <figcaption><span class="n">Optie 2</span><h2>Dampende kom</h2><p>Een volle kom, stoom kringelt omhoog. Warm en huiselijk.</p><span class="fit">Past bij A en B</span></figcaption></figure>
+    <figure><canvas id="c3" role="img" aria-label="Rijstkorrels leggen zich in een rangoli-patroon"></canvas>
+      <figcaption><span class="n">Optie 3</span><h2>Rangoli van korrels</h2><p>Korrels leggen zich ring voor ring in een draaiend patroon.</p><span class="fit">Past bij B (1:1) en C</span></figcaption></figure>
+    <figure><canvas id="c4" role="img" aria-label="Eén rijstkorrel groeit tot dubbele lengte"></canvas>
+      <figcaption><span class="n">Optie 4</span><h2>De lange korrel</h2><p>Eén korrel groeit tot dubbele lengte langs een liniaal. Laat het product zien.</p><span class="fit">Past bij B</span></figcaption></figure>
+  </div>
+</div>
+
+<script>
+const CREAM='#F4ECDC', SAFF='#E3A33B', NIGHT='#17130E';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a), ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+
+function grain(c,x,y,len,wid,ang,col=CREAM,a=1){
+  c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(ang);
+  c.beginPath();c.ellipse(0,0,len/2,wid/2,0,0,Math.PI*2);c.fillStyle=col;c.fill();c.restore();
+}
+function glow(c,x,y,r,col,a){
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');
+  c.globalAlpha=a;c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.globalAlpha=1;
+}
+function setup(id,draw){
+  const cv=document.getElementById(id),c=cv.getContext('2d');let W,H;
+  const size=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);};
+  size();addEventListener('resize',size);
+  const t0=performance.now();
+  const loop=now=>{const t=still?6:(now-t0)/1000;c.globalAlpha=1;c.fillStyle=NIGHT;c.fillRect(0,0,W,H);draw(c,W,H,t);if(!still)requestAnimationFrame(loop);};
+  requestAnimationFrame(loop);
+}
+
+/* 1. Korrelregen */
+(()=>{let fall=[],heap=[],settled=[],cyc=-1;
+setup('c1',(c,W,H,t)=>{
+  const T=14,ct=t%T,k=Math.floor(t/T);
+  const cw=3,gl=W*.02,gw=gl*.36;
+  if(k!==cyc){cyc=k;fall=[];settled=[];heap=new Array(Math.ceil(W/cw)).fill(0);}
+  glow(c,W*.5,H*1.05,W*.6,'#6b4515',.9);
+  if(ct<10)for(let i=0;i<2;i++)fall.push({x:W*.5+rnd(-1,1)*rnd(0,W*.08),y:-10,v:rnd(1.5,3),r:rnd(0,6),vr:rnd(-.1,.1)});
+  fall=fall.filter(g=>{g.v+=.05;g.y+=g.v;g.r+=g.vr;let col=Math.max(0,Math.min(heap.length-1,Math.floor(g.x/cw)));
+    if(g.y>=H-heap[col]-gw){
+      // korrels rollen af naar de lagere kant: een brede, lage berg
+      for(let s=0;s<200;s++){const l=heap[col-1]??1e9,r=heap[col+1]??1e9,m=Math.min(l,r);if(heap[col]-m<=gw*.6)break;col+=l<r?-1:l>r?1:(Math.random()<.5?-1:1);}
+      settled.push([col*cw+cw/2+rnd(-1,1),H-heap[col]-gw/2,g.r]);heap[col]+=gw*.5;return false;}
+    grain(c,g.x,g.y,gl,gw,g.r);return true;});
+  const fade=ct>12?1-(ct-12)/2:1;
+  for(const[x,y,r]of settled)grain(c,x,y,gl,gw,r,CREAM,fade);
+});})();
+
+/* 2. Dampende kom */
+(()=>{let puffs=[],rice=null;
+setup('c2',(c,W,H,t)=>{
+  const cx=W/2,by=H*.66,r=W*.2;
+  if(!rice||rice.W!==W){rice=[];rice.W=W;for(let i=0;i<260;i++){const a=rnd(0,Math.PI),rr=Math.sqrt(Math.random());rice.push([cx+Math.cos(a)*r*.95*rr,by-Math.sin(a)*r*.38*rr,rnd(0,6)]);}}
+  glow(c,cx,by-r*.2,W*.45,'#5a3b14',.8);
+  for(const[x,y,a]of rice)grain(c,x,y,W*.012,W*.005,a);
+  c.beginPath();c.ellipse(cx,by,r,r*.82,0,0,Math.PI);c.fillStyle='#3a2816';c.fill();
+  c.beginPath();c.ellipse(cx,by,r,r*.12,0,0,Math.PI*2);c.strokeStyle=SAFF;c.lineWidth=2;c.stroke();
+  if(Math.random()<.5)puffs.push({x:cx+rnd(-r*.5,r*.5),y:by-r*.3,s:rnd(8,16),p:rnd(0,6),life:0});
+  puffs=puffs.filter(p=>{p.life+=1/60;p.y-=.7;p.s+=.35;const x=p.x+Math.sin(t*1.4+p.p)*12*p.life;
+    const a=Math.max(0,.14*(1-p.life/4));glow(c,x,p.y,p.s,'#ffffff',a);return p.life<4;});
+});})();
+
+/* 3. Rangoli van korrels */
+setup('c3',(c,W,H,t)=>{
+  const T=12,ct=t%T,cx=W/2,cy=H/2,R=H*.44,rings=7,fade=ct>10.5?1-(ct-10.5)/1.5:1;
+  glow(c,cx,cy,R*1.2,'#4a3112',.9);
+  c.save();c.translate(cx,cy);c.rotate(t*.08);
+  for(let k=1;k<=rings;k++){const n=8*k,rad=R*k/rings;
+    for(let i=0;i<n;i++){const st=k*.7+i*(.5/n),p=ease((ct-st)/1.2);if(p<=0)continue;
+      const a=i/n*Math.PI*2,d=rad*(1+(1-p)*.8),len=Math.min(14,rad*.5+6);
+      grain(c,Math.cos(a)*d,Math.sin(a)*d,len,len*.36,a+(k%2?0:Math.PI/2),k%2?CREAM:SAFF,p*fade);}}
+  c.restore();
+});
+
+/* 4. De lange korrel */
+setup('c4',(c,W,H,t)=>{
+  const T=8,ct=t%T,cx=W/2,cy=H*.45,L0=W*.2;
+  const g=ease((ct-1.2)/3)-ease((ct-6.5)/1.2),L=L0*(1+g);
+  glow(c,cx,cy,W*.4,'#5a3b14',.8);
+  c.save();c.translate(cx,cy);c.rotate(-.06);
+  const lg=c.createLinearGradient(0,-L*.12,0,L*.12);lg.addColorStop(0,'#FFF8EA');lg.addColorStop(.6,CREAM);lg.addColorStop(1,'#C9B994');
+  c.beginPath();c.ellipse(0,0,L/2,L0*.13,0,0,Math.PI*2);c.fillStyle=lg;c.fill();c.restore();
+  const ry=H*.72,x0=cx-L0*1.1,x1=cx+L0*1.1;
+  c.strokeStyle='#ffffff55';c.lineWidth=1;c.beginPath();c.moveTo(x0,ry);c.lineTo(x1,ry);c.stroke();
+  for(let i=0;i<=40;i++){const x=x0+(x1-x0)*i/40,h=i%10?6:i%5?9:14;c.beginPath();c.moveTo(x,ry);c.lineTo(x,ry-h);c.stroke();}
+  c.fillStyle=SAFF;for(const s of[-1,1]){c.beginPath();c.arc(cx+s*L/2,ry,4,0,Math.PI*2);c.fill();}
+  for(let i=0;i<3;i++){const x=cx+(i-1)*L0*.4+Math.sin(t+i)*8,y=cy-H*.12-((t*20+i*30)%60);glow(c,x,y,20,'#ffffff',.08*g);}
+});
+</script>
+</body>
+</html>

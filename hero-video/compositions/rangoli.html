@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground, #17130E); overflow: hidden; }
+    #rg-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  </style>
+  <div id="root" data-composition-id="rangoli" data-width="1080" data-height="1080">
+    <svg id="rg-svg" class="clip" data-start="0" data-duration="12" viewBox="0 0 1080 1080" data-layout-ignore>
+      <defs>
+        <radialGradient id="rg-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#6B4515" stop-opacity="0.75" />
+          <stop offset="45%" stop-color="#4A3112" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#17130E" stop-opacity="0" />
+        </radialGradient>
+        <!-- verloop dwars over de korrel: licht boven, schaduw onder -->
+        <linearGradient id="rg-cream" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFBF2" />
+          <stop offset="55%" stop-color="var(--cream, #F4ECDC)" />
+          <stop offset="100%" stop-color="#BFAE8A" />
+        </linearGradient>
+        <linearGradient id="rg-saffron" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F6C46A" />
+          <stop offset="55%" stop-color="var(--saffron, #E3A33B)" />
+          <stop offset="100%" stop-color="#A8661A" />
+        </linearGradient>
+      </defs>
+      <circle id="rg-halo" cx="540" cy="540" r="540" fill="url(#rg-glow)" />
+      <g id="rg-pattern"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      // 12 s naadloze loop: leeg -> korrels leggen zich ring voor ring -> lichtgolf -> korrels waaien uit -> leeg
+      const T = 12, cx = 540, cy = 540;
+      const NS = "http://www.w3.org/2000/svg";
+      const root = document.querySelector('[data-composition-id="rangoli"]');
+      const pattern = root.querySelector("#rg-pattern");
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+      // basmati-vorm: lang en slank met spitse punten, gecentreerd op 0,0
+      const shape = (l, w) => `M${-l} 0 C${-l * 0.7} ${-w} ${l * 0.7} ${-w} ${l} 0 C${l * 0.7} ${w} ${-l * 0.7} ${w} ${-l} 0Z`;
+
+      // ring 0 = bloem in het midden (saffraan), daarna 7 ringen
+      const rings = [{ r: 30, n: 8, radial: true, fill: "rg-saffron", len: 13, w: 5 }];
+      for (let k = 1; k <= 7; k++) {
+        const radial = k % 2 === 1;
+        rings.push({
+          r: 70 + (k - 1) * 62,
+          n: radial ? 8 * (k + 1) : 8 * k,
+          radial,
+          fill: radial ? "rg-cream" : "rg-saffron",
+          len: 13 + k * 0.9,
+          w: 5,
+        });
+      }
+
+      const grains = [];
+      rings.forEach((ring, k) => {
+        for (let i = 0; i < ring.n; i++) {
+          const a = (i / ring.n) * Math.PI * 2 + (k % 2 ? Math.PI / ring.n : 0);
+          const p = document.createElementNS(NS, "path");
+          p.setAttribute("d", shape(ring.len, ring.w));
+          p.setAttribute("fill", `url(#${ring.fill})`);
+          pattern.appendChild(p);
+          grains.push({
+            el: p, k, a, r: ring.r,
+            face: (a * 180) / Math.PI + (ring.radial ? 0 : 90),
+            arrive: 0.35 + k * 0.55 + (i / ring.n) * 0.45,
+            leave: 9.0 + (7 - k) * 0.18 + (i / ring.n) * 0.2,
+            spin: (rnd() * 2 - 1) * 200,
+            drift: (rnd() * 2 - 1) * 160,
+            push: 120 + rnd() * 140,
+          });
+        }
+      });
+
+      const clamp = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+      const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+      const inCubic = (x) => x * x * x;
+
+      function render(t) {
+        // hele patroon draait 24 graden per loop; begin en eind zijn leeg, dus geen naad
+        pattern.setAttribute("transform", `rotate(${(t / T) * 24} ${cx} ${cy})`);
+        const front = (t - 6.0) * 190; // lichtgolf van binnen naar buiten tussen 6 en 9 s
+        for (const g of grains) {
+          const p = outCubic(clamp((t - g.arrive) / 1.2));
+          const q = inCubic(clamp((t - g.leave) / 1.3)); // laatste korrel weg op 11,76 s
+          const vis = Math.min(1, p * 1.6) * (1 - q);
+          if (vis <= 0) { g.el.setAttribute("opacity", 0); continue; }
+          const ang = g.a + (1 - p) * 0.7 + q * 0.35;
+          const d = g.r * (1 + (1 - p) * 0.9) + (1 - p) * 120 + q * g.push;
+          const x = cx + Math.cos(ang) * d, y = cy + Math.sin(ang) * d;
+          const rot = g.face + (ang - g.a) * 57.3 + (1 - p) * g.spin + q * g.drift;
+          const wave = Math.exp(-Math.pow(front - g.r, 2) / (2 * 55 * 55));
+          const s = 1 + 0.16 * wave;
+          g.el.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(3)})`);
+          g.el.setAttribute("opacity", vis.toFixed(3));
+        }
+      }
+
+      const clock = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(clock, { t: 0 }, { t: T, duration: T, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      render(0);
+      window.__timelines["rangoli"] = tl;
+    })();
+  </script>
+</template>
