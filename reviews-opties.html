@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reviews · voorstellen · Rasoi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<style>
+  :root{--ivory:#FAF7F0;--sand:#F1EBDD;--ink:#1E1B16;--muted:#5E574B;--accent:#8A4B12;--line:#E2DACB;--saffron:#E3A33B;--night:#17130E;--ok:#2F6B3A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.55 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  .intro{padding:48px 0 8px}
+  h1{font:700 clamp(30px,4vw,44px)/1.1 Fraunces,serif}
+  .lead{color:var(--muted);max-width:640px;margin-top:10px}
+  .opt{margin:40px 0 64px}
+  .opt-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+  .n{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+  .opt-head h2{font:700 28px Fraunces,serif}
+  .opt-head p{color:var(--muted);font-size:15px;flex-basis:100%}
+  .tag{display:inline-block;font-size:12px;font-weight:600;background:var(--saffron);color:var(--ink);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+  .stage{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+  .stars{color:var(--accent);letter-spacing:2px}
+  .stars.big{font-size:22px}
+  .muted{color:var(--muted);font-size:14px}
+  /* A */
+  .a-grid{display:grid;grid-template-columns:260px 1fr;gap:36px}
+  @media (max-width:820px){.a-grid{grid-template-columns:1fr}}
+  .score{font:700 56px/1 Fraunces,serif}
+  .bars{display:flex;flex-direction:column;gap:6px;margin:14px 0 18px;font-size:13px}
+  .bars div{display:grid;grid-template-columns:28px 1fr 34px;gap:8px;align-items:center}
+  .bars i{display:block;height:8px;border-radius:99px;background:var(--sand);overflow:hidden}.bars i b{display:block;height:100%;background:var(--accent)}
+  .btn{display:inline-block;font:600 14px Inter;border-radius:99px;padding:10px 18px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none}
+  .btn.line{background:transparent;color:var(--ink)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .chips span{font-size:13px;font-weight:500;border:1.5px solid var(--line);border-radius:99px;padding:5px 12px}
+  .chips span.on{border-color:var(--ink);background:var(--ink);color:#fff}
+  .rev{border-top:1px solid var(--line);padding:18px 0}
+  .rev-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+  .who{font-weight:600}
+  .ver{font-size:12px;font-weight:600;color:var(--ok)}
+  .rev h3{font:700 18px Fraunces,serif;margin:6px 0 4px}
+  .rev .pics{display:flex;gap:8px;margin-top:10px}.rev .pics img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+  .made{display:inline-block;font-size:12px;background:var(--sand);color:var(--accent);border-radius:99px;padding:2px 10px;margin-top:8px;font-weight:600}
+  .reply{background:var(--ivory);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:14px}
+  .card-demo{display:flex;gap:16px;align-items:center;background:var(--ivory);border-radius:12px;padding:14px;margin-top:22px}
+  .card-demo img{width:80px;height:80px;object-fit:contain;background:#fff;border-radius:8px}
+  /* B */
+  .band{background:var(--night);color:#fff;border-radius:16px;padding:36px;display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:center}
+  @media (max-width:820px){.band{grid-template-columns:1fr;padding:24px}}
+  .grade{font:700 64px/1 Fraunces,serif;color:var(--saffron)}
+  .band .muted{color:#fffc}
+  .seal{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+  .seal i{width:28px;height:28px;border-radius:99px;background:var(--ok);display:grid;place-items:center;color:#fff;font-style:normal}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:820px){.quotes{grid-template-columns:1fr}}
+  .q{background:#ffffff10;border:1px solid #ffffff22;border-radius:12px;padding:16px}
+  .q p{font:500 italic 17px/1.4 Fraunces,serif;margin:6px 0 10px}
+  .q .muted{font-size:13px}
+  .trust{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .trust div{flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;font-size:14px}
+  .trust b{display:block}
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  @media (max-width:820px){.why{grid-template-columns:1fr}}
+  .why div{background:var(--sand);border-radius:12px;padding:16px;font-size:14px}
+  .why b{display:block;margin-bottom:4px}
+  .legal{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14px;color:var(--muted);margin-bottom:64px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="intro"><h1>Twee voorstellen voor reviews</h1><p class="lead">Alle namen, cijfers en teksten hieronder zijn voorbeelden voor het ontwerp. Op de echte winkel komen alleen reviews van echte kopers.</p></section>
+
+  <!-- ===== A ===== -->
+  <section class="opt">
+    <div class="opt-head"><span class="n">Voorstel A</span><h2>Productreviews met foto's</h2><p>Reviews per product, op de productpagina en als sterren op elke productkaart. Kopers laten zien wat ze ermee kookten. Werkt met de gratis app Judge.me voor Shopify, met sterren in Google.</p></div>
+    <span class="tag">Voorbeeld</span>
+    <div class="stage">
+      <div class="a-grid">
+        <div>
+          <div class="score">4,8</div><div class="stars big" aria-label="4,8 van 5 sterren">★★★★★</div><p class="muted">126 reviews · Extra Long Basmati Rice</p>
+          <div class="bars" aria-label="Verdeling van de sterren">
+            <div><span>5 ★</span><i><b style="width:84%"></b></i><span>106</span></div>
+            <div><span>4 ★</span><i><b style="width:12%"></b></i><span>15</span></div>
+            <div><span>3 ★</span><i><b style="width:3%"></b></i><span>4</span></div>
+            <div><span>2 ★</span><i><b style="width:1%"></b></i><span>1</span></div>
+            <div><span>1 ★</span><i><b style="width:0%"></b></i><span>0</span></div>
+          </div>
+          <a class="btn" href="#">Schrijf een review</a>
+        </div>
+        <div>
+          <div class="chips"><span class="on">Alle</span><span>Met foto</span><span>Biryani</span><span>Elke dag</span><span>5 sterren</span></div>
+          <article class="rev"><div class="rev-top"><span><span class="who">Priya</span> · <span class="ver">✓ Geverifieerde koper</span></span><span class="stars" aria-label="5 sterren">★★★★★</span></div>
+            <h3>Korrels blijven echt los</h3><p>Eindelijk basmati die niet aan elkaar plakt. Lang weken, kort koken, perfect.</p>
+            <span class="made">Kookte: Chicken biryani</span>
+            <div class="pics"><img src="assets/recipes/biryani.jpg" alt="Foto van de koper: biryani"><img src="assets/recipes/jeera.jpg" alt="Foto van de koper: jeera rijst"></div></article>
+          <article class="rev"><div class="rev-top"><span><span class="who">Mark</span> · <span class="ver">✓ Geverifieerde koper</span></span><span class="stars" aria-label="4 sterren">★★★★☆</span></div>
+            <h3>Lekker geurig, zak is groot</h3><p>Smaak top. De zak van 4,5 kg is wel zwaar om te schenken, een maatschepje erbij zou fijn zijn.</p>
+            <div class="reply"><b>Rasoi:</b> Dank je, Mark. Goed idee, we kijken naar een schepje bij de grote zakken.</div></article>
+        </div>
+      </div>
+      <div class="card-demo"><img src="assets/products/rasoi-extra-long-basmati.jpg" alt=""><div><b>Op de productkaart</b><div><span class="stars" aria-hidden="true">★★★★★</span> <span class="muted">4,8 (126)</span></div><span class="muted">€ 12,99</span></div></div>
+    </div>
+    <div class="why"><div><b>Sterk</b>Helpt bij de keuze tussen producten. Foto's van gerechten verkopen recepten en bundels. Sterren in Google-resultaten.</div><div><b>Let op</b>Een nieuwe winkel heeft nog geen reviews: lege sterren werken tegen. Start met een mail aan kopers 10 dagen na levering.</div></div>
+  </section>
+
+  <!-- ===== B ===== -->
+  <section class="opt">
+    <div class="opt-head"><span class="n">Voorstel B</span><h2>Winkelreviews met keurmerk</h2><p>Eén cijfer voor de hele winkel, zichtbaar op de homepage en bij het afrekenen, met een keurmerk. Gebruikt een onafhankelijke Nederlandse partij zoals WebwinkelKeur of Kiyoh, of Trustpilot.</p></div>
+    <span class="tag">Voorbeeld</span>
+    <div class="band">
+      <div><p class="n" style="color:var(--saffron)">Wat klanten zeggen</p><div class="grade">9,4</div><p class="muted">uit 1.240 beoordelingen</p><div class="seal"><i>✓</i>Keurmerk webwinkel</div></div>
+      <div class="quotes">
+        <div class="q"><span class="stars" style="color:var(--saffron)">★★★★★</span><p>"Morgen in huis was echt morgen in huis."</p><span class="muted">Sandeep · Utrecht</span></div>
+        <div class="q"><span class="stars" style="color:var(--saffron)">★★★★★</span><p>"Alles voor de biryani in één doos, recept erbij."</p><span class="muted">Fatima · Rotterdam</span></div>
+        <div class="q"><span class="stars" style="color:var(--saffron)">★★★★★</span><p>"Eerlijke prijzen en de dal kookt heerlijk romig."</p><span class="muted">Joris · Den Haag</span></div>
+      </div>
+    </div>
+    <div class="trust"><div><b>Bij het afrekenen</b><span class="muted">9,4 · 1.240 beoordelingen · Keurmerk webwinkel</span></div><div><b>In de footer</b><span class="muted">Keurmerk-logo met link naar alle reviews</span></div><div><b>In Google</b><span class="muted">Winkelbeoordeling naast advertenties</span></div></div>
+    <div class="why"><div><b>Sterk</b>Bouwt vertrouwen bij nieuwe bezoekers die Rasoi nog niet kennen. Een keurmerk geeft ook een geschillenregeling. Past bij een nieuwe winkel: één cijfer vult zich sneller dan per product.</div><div><b>Let op</b>Zegt niets over één product. Keurmerken kosten maandelijks geld; laat de actuele prijs checken.</div></div>
+  </section>
+
+  <div class="legal"><b style="color:var(--ink)">Advies en regels.</b> Begin met B bij de lancering, voeg A toe zodra er genoeg bestellingen zijn. Volgens de Europese regels moet je bij de reviews vermelden of en hoe je controleert dat ze van echte kopers komen. Zelf reviews schrijven of alleen positieve tonen mag niet.</div>
+</div>
+</body>
+</html>
