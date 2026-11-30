@@ -443,7 +443,7 @@
     apply();
   })();
 </script>
-<script src="assets/shop.js?v=3"></script>
+<script src="assets/shop.js?v=4"></script>
 <script>
   // Productzak als SVG (placeholder tot de echte verpakkingsfoto's er zijn)
   const pack = c => `<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M18 14h64l6 110H12z" fill="${c}"/><path d="M18 14h64v10H18z" fill="#0002"/><rect x="28" y="52" width="44" height="32" rx="4" fill="#FAF7F0"/><text x="50" y="72" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="#1E1B16">RASOI</text></svg>`;
@@ -646,7 +646,7 @@
   const cats = [["rijst","Rijst","Basmati, sona masoori","Rice","Basmati, sona masoori"],["kruiden","Kruiden & masala's","Garam masala, kurkuma","Spices & masalas","Garam masala, turmeric"],["linzen","Linzen & dal","Toor, chana, moong","Lentils & dal","Toor, chana, moong"],["meel","Meel & atta","Chapati, besan","Flour & atta","Chapati, besan"],["pickles","Chutney & pickles","Mango, limoen","Chutney & pickles","Mango, lime"],["thee","Thee & snacks","Chai, namkeen","Tea & snacks","Chai, namkeen"]];
   function renderCats(){
     document.querySelectorAll('[data-cats]').forEach(g => g.innerHTML = cats.map(([k,n,s,ne,se]) =>
-      `<a class="cat" href="#"><span class="cat-ph${k==='rijst'?' pack-ph':''}"><img src="assets/categories/${k}.jpg" alt="" loading="lazy"></span><b>${lang==='en'?ne:n}</b><span>${lang==='en'?se:s}</span></a>`).join(''));
+      `<a class="cat" href="categorie.html?c=${k}${lang==='en'?'&lang=en':''}"><span class="cat-ph${k==='rijst'?' pack-ph':''}"><img src="assets/categories/${k}.jpg" alt="" loading="lazy"></span><b>${lang==='en'?ne:n}</b><span>${lang==='en'?se:s}</span></a>`).join(''));
   }
 
   // Mandlade

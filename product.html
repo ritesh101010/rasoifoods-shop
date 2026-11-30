@@ -80,14 +80,14 @@
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="mockup.html" data-link="mockup.html">RASOI</a>
-  <nav aria-label="Hoofdmenu"><a href="mockup.html#assortiment" data-link="mockup.html#assortiment" data-t="navShop"></a><a href="mockup.html#recepten" data-link="mockup.html#recepten" data-t="navRecipes"></a><a href="zakelijk.html" data-link="zakelijk.html" data-t="navBiz"></a></nav>
+  <nav aria-label="Hoofdmenu"><a href="categorie.html" data-link="categorie.html" data-t="navShop"></a><a href="mockup.html#recepten" data-link="mockup.html#recepten" data-t="navRecipes"></a><a href="zakelijk.html" data-link="zakelijk.html" data-t="navBiz"></a></nav>
   <div class="tr"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="cart" href="checkout.html" data-link="checkout.html" id="cart"></a></div></div></header>
 <main id="app" class="wrap"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer id="foot"></footer>
 
-<script src="assets/shop.js?v=3"></script>
-<script src="assets/products.js?v=3"></script>
+<script src="assets/shop.js?v=4"></script>
+<script src="assets/products.js?v=4"></script>
 <script>
   const Shop = window.RasoiShop, Cart = Shop.Cart, P = window.RasoiProducts;
   const T = {
@@ -134,7 +134,7 @@
     const pair = d.pair.filter(p => Shop.CATALOG[p]).map(p => { const pc = Shop.CATALOG[p]; return `<article class="card"><a class="ci ${pc.img.includes('/products/') ? 'pack' : ''}" href="${link(p)}"><img src="${pc.img}" alt="" loading="lazy"></a><div class="cb"><a href="${link(p)}" style="text-decoration:none"><b>${Shop.nameOf(pc, lang)}</b></a><span>${Shop.sizeOf(pc, lang)}</span><div class="cp"><b style="font:600 16px Inter">${m(pc.price)}</b><button class="mini" data-quick="${p}">${t('add')}</button></div></div></article>`; }).join('');
     const recs = P.RECIPES.filter(r => r.pids.includes(id)).map(r => `<a class="card" href="${lang === 'en' ? 'mockup.html?lang=en' : 'mockup.html'}#recept-${r.id}"><span class="ci"><img src="${r.img}" alt="" loading="lazy"></span><span class="cb"><b>${r[lang].t}</b><span>${r[lang].m}</span><span style="color:var(--accent);font-weight:600;margin-top:6px">${t('recCta')}</span></span></a>`).join('');
     app.innerHTML = `
-      <nav class="crumbs" aria-label="Kruimelpad"><a href="${L('mockup.html')}">${t('home')}</a> › <a href="${L('mockup.html')}#assortiment">${cat}</a> › <span aria-current="page">${name}</span></nav>
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="${L('mockup.html')}">${t('home')}</a> › <a href="categorie.html?c=${d.cat}${lang === 'en' ? '&lang=en' : ''}">${cat}</a> › <span aria-current="page">${name}</span></nav>
       <div class="pd">
         <div><div class="main-img ${isPack ? '' : 'cover'}"><img src="${cur}" alt="${isPack ? `Rasoi ${name} ${size}` : name}"></div>
           ${gal.length > 1 ? `<div class="thumbs">${gal.map((g, i) => `<button type="button" data-img="${i}" aria-current="${i === img}" aria-label="${i + 1}/${gal.length}"><img src="${g}" alt=""></button>`).join('')}</div>` : ''}</div>

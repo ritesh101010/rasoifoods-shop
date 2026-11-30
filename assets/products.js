@@ -4,9 +4,22 @@
   const NUT = { nl: ['Energie', 'Vet', 'waarvan verzadigd', 'Koolhydraten', 'waarvan suikers', 'Eiwitten', 'Zout'], en: ['Energy', 'Fat', 'of which saturates', 'Carbohydrate', 'of which sugars', 'Protein', 'Salt'] };
 
   const CATS = {
-    rijst: { nl: 'Rijst', en: 'Rice' }, kruiden: { nl: "Kruiden & masala's", en: 'Spices & masalas' },
-    linzen: { nl: 'Linzen & dal', en: 'Lentils & dal' }, meel: { nl: 'Meel & atta', en: 'Flour & atta' },
-    zuivel: { nl: 'Ghee & zuivel', en: 'Ghee & dairy' }, noten: { nl: 'Noten & gedroogd fruit', en: 'Nuts & dried fruit' }
+    rijst: { nl: 'Rijst', en: 'Rice', img: 'assets/verhaal/veld.jpg',
+      intro: { nl: 'Extra lange basmati, gerijpt voor meer geur. Voor biryani, pulao en elke dag.', en: 'Extra long basmati, aged for more aroma. For biryani, pulao and every day.' } },
+    kruiden: { nl: "Kruiden & masala's", en: 'Spices & masalas', img: 'assets/categories/kruiden.jpg',
+      intro: { nl: 'Hele en gemalen specerijen en mixen. Alles voor de geur van een echte Indiase keuken.', en: 'Whole and ground spices and blends. Everything for the aroma of a real Indian kitchen.' } },
+    linzen: { nl: 'Linzen & dal', en: 'Lentils & dal', img: 'assets/categories/linzen.jpg',
+      intro: { nl: 'Gespleten linzen en bonen die romig koken. Rijk aan eiwit, klaar in een half uur.', en: 'Split lentils and beans that cook creamy. Rich in protein, ready in half an hour.' } },
+    meel: { nl: 'Meel & atta', en: 'Flour & atta', img: 'assets/categories/meel.jpg',
+      intro: { nl: 'Fijn gemalen meel voor chapati, roti en paratha.', en: 'Finely milled flour for chapati, roti and paratha.' } },
+    zuivel: { nl: 'Ghee & zuivel', en: 'Ghee & dairy', img: 'assets/categories/meel.jpg',
+      intro: { nl: 'Ghee om op hoog vuur mee te bakken en je dal mee af te maken.', en: 'Ghee for cooking on high heat and finishing your dal.' } },
+    noten: { nl: 'Noten & gedroogd fruit', en: 'Nuts & dried fruit', img: 'assets/recipes/kheer.jpg',
+      intro: { nl: 'Om desserts als kheer en halwa feestelijk af te maken.', en: 'To give desserts like kheer and halwa a festive finish.' } },
+    pickles: { nl: 'Chutney & pickles', en: 'Chutney & pickles', img: 'assets/categories/pickles.jpg', soon: true,
+      intro: { nl: 'Mango, limoen en munt: pittig en zuur naast elk gerecht.', en: 'Mango, lime and mint: spicy and tangy next to every dish.' } },
+    thee: { nl: 'Thee & snacks', en: 'Tea & snacks', img: 'assets/categories/thee.jpg', soon: true,
+      intro: { nl: 'Chai en namkeen voor het moment na het eten.', en: 'Chai and namkeen for the moment after the meal.' } }
   };
 
   const D = {

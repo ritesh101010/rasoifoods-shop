@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Assortiment · Rasoi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#17130E">
+<style>
+  :root{--ivory:#FAF7F0;--sand:#F1EBDD;--ink:#1E1B16;--muted:#5E574B;--accent:#8A4B12;--line:#E2DACB;--saffron:#E3A33B;--night:#17130E}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+  :focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .top{background:var(--night);color:#fff;position:sticky;top:0;z-index:20}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+  .logo{font:700 22px Fraunces,serif;text-decoration:none}
+  .top nav{display:flex;gap:22px;font-size:15px}.top nav a{text-decoration:none;opacity:.9}.top nav a:hover{opacity:1;text-decoration:underline}
+  .tr{display:flex;align-items:center;gap:14px}
+  .lang{display:inline-flex;border:1.5px solid #fff8;border-radius:99px;padding:2px}
+  .lang button{font:600 13px Inter;color:#fff;background:transparent;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;min-width:38px}
+  .lang button[aria-pressed=true]{background:var(--saffron);color:var(--ink)}
+  .cart{font-weight:600;text-decoration:underline;font-size:15px;white-space:nowrap}
+  @media (max-width:760px){.top nav{display:none}}
+  .band{position:relative;color:#fff;background:var(--night) center/cover;padding:72px 0 40px}
+  .band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17130Ef0 0%,#17130Eb0 50%,#17130E55 100%)}
+  .band .wrap{position:relative}
+  .crumbs{font-size:13px;opacity:.85;margin-bottom:10px}.crumbs a{color:#fff}
+  .band h1{font:700 clamp(34px,5vw,56px)/1.05 Fraunces,serif;margin-bottom:10px}
+  .band p{max-width:560px;font-size:18px;opacity:.92}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:thin}
+  .tabs a{white-space:nowrap;font-size:14px;font-weight:500;text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;background:#fff}
+  .tabs a[aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chips button{font:500 14px Inter;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;background:#fff;color:var(--ink);cursor:pointer}
+  .chips button[aria-pressed=true]{border-color:var(--accent);background:#FDEBD3;color:var(--accent)}
+  .sortbox{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  .sortbox select{font:500 14px Inter;padding:8px 10px;border-radius:8px;border:1px solid #CFC5B3;background:#fff;color:var(--ink)}
+  .count{font-size:14px;color:var(--muted);margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-bottom:64px}
+  @media (max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}@media (max-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .ci{display:block;aspect-ratio:1;background:#fff}.ci img{width:100%;height:100%;object-fit:contain}
+  .cb{padding:14px;display:flex;flex-direction:column;gap:2px;flex:1}
+  .cb h2{font:700 18px/1.2 Fraunces,serif}.cb h2 a{text-decoration:none}.cb h2 a:hover{text-decoration:underline}
+  .meta{font-size:13px;color:var(--muted)}
+  .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.tags span{font-size:11px;font-weight:600;background:var(--sand);color:var(--accent);border-radius:99px;padding:1px 8px}
+  .cp{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+  .cp b{font-weight:600}.cp small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+  .mini{font:600 13px Inter;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+  .empty{text-align:center;padding:48px 16px 72px;max-width:560px;margin:0 auto}
+  .empty h2{font:700 28px Fraunces,serif;margin-bottom:8px}.empty p{color:var(--muted);margin-bottom:20px}
+  .btn{display:inline-block;font:600 15px Inter;text-decoration:none;border-radius:99px;padding:12px 22px;background:var(--ink);color:#fff;border:0;cursor:pointer}
+  .notify{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+  .notify input{font:15px Inter;padding:12px 14px;border:1px solid #CFC5B3;border-radius:99px;min-width:240px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font-size:14px;color:var(--muted)}footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="mockup.html" data-link="mockup.html">RASOI</a>
+  <nav aria-label="Hoofdmenu"><a href="categorie.html" data-link="categorie.html" data-t="navShop"></a><a href="mockup.html#recepten" data-link="mockup.html#recepten" data-t="navRecipes"></a><a href="zakelijk.html" data-link="zakelijk.html" data-t="navBiz"></a></nav>
+  <div class="tr"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="cart" href="checkout.html" data-link="checkout.html" id="cart"></a></div></div></header>
+<div id="band"></div>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer id="foot"></footer>
+
+<script src="assets/shop.js?v=4"></script>
+<script src="assets/products.js?v=4"></script>
+<script>
+  const Shop = window.RasoiShop, Cart = Shop.Cart, P = window.RasoiProducts;
+  const T = {
+    nl: { navShop:'Assortiment', navRecipes:'Recepten', navBiz:'Zakelijk', cart:'Mand', home:'Winkel', all:'Alle producten', allIntro:'Alles voor de echte Indiase keuken, van basmati tot garam masala.',
+      gf:'Glutenvrij', vegan:'Veganistisch', nofree:'Zonder allergenen', sort:'Sorteer', pop:'Populair', low:'Prijs laag naar hoog', high:'Prijs hoog naar laag', az:'Naam A tot Z',
+      count:n => n === 1 ? '1 product' : `${n} producten`, add:'In mijn mand', perKg:p => `${p} per kg`, inCart:n => `${n} staat in je mand`,
+      none:'Geen producten met deze filters.', clear:'Filters wissen', soonT:'Binnenkort in het assortiment', soonP:'We werken aan deze categorie. Laat je e-mailadres achter, dan hoor je het als het zover is.',
+      email:'Je e-mailadres', notify:'Houd me op de hoogte', notified:'Dank je! We laten het je weten. (Demo: er wordt niets verstuurd.)', browse:'Bekijk alle producten', mail:'Vul een geldig e-mailadres in.',
+      foot:'<a href="voorwaarden.html">Voorwaarden</a> · <a href="privacy.html">Privacy</a> · <a href="retourneren.html">Retourneren</a> · <a href="contact.html">Contact</a> · © 2026 Rasoifoods' },
+    en: { navShop:'Shop', navRecipes:'Recipes', navBiz:'Business', cart:'Basket', home:'Shop', all:'All products', allIntro:'Everything for real Indian cooking, from basmati to garam masala.',
+      gf:'Gluten-free', vegan:'Vegan', nofree:'Allergen-free', sort:'Sort', pop:'Popular', low:'Price low to high', high:'Price high to low', az:'Name A to Z',
+      count:n => n === 1 ? '1 product' : `${n} products`, add:'Add to basket', perKg:p => `${p} per kg`, inCart:n => `${n} is in your basket`,
+      none:'No products match these filters.', clear:'Clear filters', soonT:'Coming soon to our range', soonP:'We are working on this category. Leave your email and we will let you know when it is ready.',
+      email:'Your email address', notify:'Keep me posted', notified:'Thank you! We will let you know. (Demo: nothing is sent.)', browse:'See all products', mail:'Enter a valid email address.',
+      foot:'<a href="voorwaarden.html?lang=en">Terms</a> · <a href="privacy.html?lang=en">Privacy</a> · <a href="retourneren.html?lang=en">Returns</a> · <a href="contact.html?lang=en">Contact</a> · © 2026 Rasoifoods' }
+  };
+  const q = new URLSearchParams(location.search);
+  let lang = 'nl'; try { lang = q.get('lang') || localStorage.getItem('rasoi-lang') || 'nl'; } catch (e) {}
+  if (!T[lang]) lang = 'nl';
+  let cat = q.get('c') || 'alle'; if (cat !== 'alle' && !P.CATS[cat]) cat = 'alle';
+  let sort = 'pop', filters = new Set(), notified = false;
+  const t = k => T[lang][k], m = c => Shop.money(c, lang), L = u => lang === 'en' ? u.replace(/(\.html)/, '$1?lang=en') : u;
+  const catUrl = k => `categorie.html?c=${k}${lang === 'en' ? '&lang=en' : ''}`, prodUrl = id => `product.html?p=${id}${lang === 'en' ? '&lang=en' : ''}`;
+  // Dieetkenmerken afgeleid uit de allergenen (voorbeelddata)
+  const flags = id => { const a = (P.D[id] && P.D[id].nl.short) || ''; return { gf: !/tarwe|gluten/.test(a), vegan: !/melk/.test(a), nofree: a === 'geen' }; };
+  const perKg = c => { const mm = c.size.match(/([\d,]+)\s*(kg|g)/); if (!mm) return ''; const kg = parseFloat(mm[1].replace(',', '.')) / (mm[2] === 'g' ? 1000 : 1); return t('perKg')(m(Math.round(c.price / kg))); };
+  const order = Object.keys(Shop.CATALOG);
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+    document.querySelectorAll('[data-link]').forEach(a => a.href = L(a.dataset.link));
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    document.getElementById('cart').textContent = `${t('cart')} (${Cart.count()})`;
+    document.getElementById('foot').innerHTML = t('foot');
+    const C = cat === 'alle' ? null : P.CATS[cat], title = C ? C[lang] : t('all');
+    document.title = `${title} · Rasoi`;
+    const band = document.getElementById('band');
+    band.innerHTML = `<section class="band" style="background-image:url(${C ? C.img : 'assets/verhaal/keuken.jpg'})"><div class="wrap"><nav class="crumbs" aria-label="Kruimelpad"><a href="${L('mockup.html')}">${t('home')}</a> › ${C ? `<a href="${catUrl('alle')}">${t('all')}</a> › ` : ''}<span aria-current="page">${title}</span></nav><h1>${title}</h1><p>${C ? C.intro[lang] : t('allIntro')}</p></div></section>`;
+    const tabs = `<nav class="tabs" aria-label="Categorieën"><a href="${catUrl('alle')}" ${cat === 'alle' ? 'aria-current="page"' : ''}>${t('all')}</a>${Object.keys(P.CATS).map(k => `<a href="${catUrl(k)}" ${cat === k ? 'aria-current="page"' : ''}>${P.CATS[k][lang]}</a>`).join('')}</nav>`;
+    const app = document.getElementById('app');
+    if (C && C.soon) {
+      app.innerHTML = tabs + `<div class="empty"><h2>${t('soonT')}</h2><p>${t('soonP')}</p>${notified ? `<p role="status"><b>${t('notified')}</b></p>` : `<form class="notify" id="notify" novalidate><label class="sr" for="nmail" style="position:absolute;left:-9999px">${t('email')}</label><input id="nmail" type="email" autocomplete="email" placeholder="${t('email')}"><button class="btn" type="submit">${t('notify')}</button></form><p class="err" id="nerr" style="color:#A3261B;font-size:14px" hidden>${t('mail')}</p>`}<a href="${catUrl('alle')}">${t('browse')}</a></div>`;
+      return;
+    }
+    let ids = order.filter(id => P.D[id] && (cat === 'alle' || P.D[id].cat === cat));
+    ids = ids.filter(id => [...filters].every(f => flags(id)[f]));
+    const C2 = Shop.CATALOG;
+    if (sort === 'low') ids.sort((a, b) => C2[a].price - C2[b].price);
+    if (sort === 'high') ids.sort((a, b) => C2[b].price - C2[a].price);
+    if (sort === 'az') ids.sort((a, b) => Shop.nameOf(C2[a], lang).localeCompare(Shop.nameOf(C2[b], lang)));
+    const chip = k => `<button type="button" data-f="${k}" aria-pressed="${filters.has(k)}">${t(k)}</button>`;
+    const cards = ids.map(id => { const c = C2[id], f = flags(id), nm = Shop.nameOf(c, lang);
+      return `<article class="card"><a class="ci" href="${prodUrl(id)}" tabindex="-1" aria-hidden="true"><img src="${c.img}" alt="" loading="lazy"></a><div class="cb"><h2><a href="${prodUrl(id)}">${nm}</a></h2><span class="meta">${Shop.sizeOf(c, lang)}</span>
+        <div class="tags">${f.gf ? `<span>${t('gf')}</span>` : ''}${f.vegan ? `<span>${t('vegan')}</span>` : ''}</div>
+        <div class="cp"><b>${m(c.price)}<small>${perKg(c)}</small></b><button class="mini" data-add="${id}">${t('add')}</button></div></div></article>`; }).join('');
+    app.innerHTML = tabs + `<div class="tools"><div class="chips" role="group" aria-label="Filters">${chip('gf')}${chip('vegan')}${chip('nofree')}</div>
+      <label class="sortbox">${t('sort')} <select id="sort"><option value="pop" ${sort === 'pop' ? 'selected' : ''}>${t('pop')}</option><option value="low" ${sort === 'low' ? 'selected' : ''}>${t('low')}</option><option value="high" ${sort === 'high' ? 'selected' : ''}>${t('high')}</option><option value="az" ${sort === 'az' ? 'selected' : ''}>${t('az')}</option></select></label></div>
+      <p class="count" role="status">${t('count')(ids.length)}</p>
+      ${ids.length ? `<div class="grid">${cards}</div>` : `<div class="empty"><p>${t('none')}</p><button class="btn" data-clear>${t('clear')}</button></div>`}`;
+    // Gestructureerde gegevens: lijst met producten in deze categorie
+    let ld = document.getElementById('ld'); if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld'; document.head.appendChild(ld); }
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: title, itemListElement: ids.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(prodUrl(id), location.href).href, name: Shop.nameOf(C2[id], lang) })) });
+  }
+
+  const toast = document.getElementById('toast');
+  const say = msg => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('on'), 2200); };
+  document.addEventListener('click', e => {
+    const l = e.target.closest('[data-lang]'); if (l) { lang = l.dataset.lang; try { localStorage.setItem('rasoi-lang', lang); } catch (err) {} render(); return; }
+    const f = e.target.closest('[data-f]'); if (f) { const k = f.dataset.f; filters.has(k) ? filters.delete(k) : filters.add(k); render(); document.querySelector(`[data-f="${k}"]`).focus(); return; }
+    if (e.target.closest('[data-clear]')) { filters.clear(); render(); return; }
+    const a = e.target.closest('[data-add]'); if (a) { Cart.add(a.dataset.add, 1); say(t('inCart')(Shop.nameOf(Shop.CATALOG[a.dataset.add], lang))); document.getElementById('cart').textContent = `${t('cart')} (${Cart.count()})`; }
+  });
+  document.addEventListener('change', e => { if (e.target.id === 'sort') { sort = e.target.value; render(); document.getElementById('sort').focus(); } });
+  document.addEventListener('submit', e => { if (e.target.id !== 'notify') return; e.preventDefault(); const v = document.getElementById('nmail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { document.getElementById('nerr').hidden = false; document.getElementById('nmail').setAttribute('aria-invalid', 'true'); document.getElementById('nmail').focus(); return; }
+    notified = true; render(); });
+  render();
+</script>
+</body>
+</html>
