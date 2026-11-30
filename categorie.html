@@ -64,7 +64,7 @@
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="mockup.html" data-link="mockup.html">RASOI</a>
   <nav aria-label="Hoofdmenu"><a href="categorie.html" data-link="categorie.html" data-t="navShop"></a><a href="mockup.html#recepten" data-link="mockup.html#recepten" data-t="navRecipes"></a><a href="zakelijk.html" data-link="zakelijk.html" data-t="navBiz"></a></nav>
-  <div class="tr"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="cart" href="checkout.html" data-link="checkout.html" id="cart"></a></div></div></header>
+  <div class="tr"><button class="srch-btn" type="button" data-search-open aria-label="Zoeken / Search"></button><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="cart" href="checkout.html" data-link="checkout.html" id="cart"></a></div></div></header>
 <div id="band"></div>
 <main class="wrap" id="app"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -72,19 +72,20 @@
 
 <script src="assets/shop.js?v=4"></script>
 <script src="assets/products.js?v=4"></script>
+<script src="assets/search.js?v=2"></script>
 <script>
   const Shop = window.RasoiShop, Cart = Shop.Cart, P = window.RasoiProducts;
   const T = {
-    nl: { navShop:'Assortiment', navRecipes:'Recepten', navBiz:'Zakelijk', cart:'Mand', home:'Winkel', all:'Alle producten', allIntro:'Alles voor de echte Indiase keuken, van basmati tot garam masala.',
+    nl: { navShop:'Assortiment', navRecipes:'Recepten', navBiz:'Zakelijk', cart:'Mand', home:'Winkel', all:'Alle producten', allIntro:'Alles voor de echte Indiase keuken, van basmati tot garam masala.', results:q => `Zoekresultaten voor "${q}"`, resultsIntro:'Producten die passen bij je zoekopdracht.',
       gf:'Glutenvrij', vegan:'Veganistisch', nofree:'Zonder allergenen', sort:'Sorteer', pop:'Populair', low:'Prijs laag naar hoog', high:'Prijs hoog naar laag', az:'Naam A tot Z',
       count:n => n === 1 ? '1 product' : `${n} producten`, add:'In mijn mand', perKg:p => `${p} per kg`, inCart:n => `${n} staat in je mand`,
-      none:'Geen producten met deze filters.', clear:'Filters wissen', soonT:'Binnenkort in het assortiment', soonP:'We werken aan deze categorie. Laat je e-mailadres achter, dan hoor je het als het zover is.',
+      none:'Geen producten gevonden.', clear:'Filters wissen', soonT:'Binnenkort in het assortiment', soonP:'We werken aan deze categorie. Laat je e-mailadres achter, dan hoor je het als het zover is.',
       email:'Je e-mailadres', notify:'Houd me op de hoogte', notified:'Dank je! We laten het je weten. (Demo: er wordt niets verstuurd.)', browse:'Bekijk alle producten', mail:'Vul een geldig e-mailadres in.',
       foot:'<a href="voorwaarden.html">Voorwaarden</a> · <a href="privacy.html">Privacy</a> · <a href="retourneren.html">Retourneren</a> · <a href="contact.html">Contact</a> · © 2026 Rasoifoods' },
-    en: { navShop:'Shop', navRecipes:'Recipes', navBiz:'Business', cart:'Basket', home:'Shop', all:'All products', allIntro:'Everything for real Indian cooking, from basmati to garam masala.',
+    en: { navShop:'Shop', navRecipes:'Recipes', navBiz:'Business', cart:'Basket', home:'Shop', all:'All products', allIntro:'Everything for real Indian cooking, from basmati to garam masala.', results:q => `Search results for "${q}"`, resultsIntro:'Products that match your search.',
       gf:'Gluten-free', vegan:'Vegan', nofree:'Allergen-free', sort:'Sort', pop:'Popular', low:'Price low to high', high:'Price high to low', az:'Name A to Z',
       count:n => n === 1 ? '1 product' : `${n} products`, add:'Add to basket', perKg:p => `${p} per kg`, inCart:n => `${n} is in your basket`,
-      none:'No products match these filters.', clear:'Clear filters', soonT:'Coming soon to our range', soonP:'We are working on this category. Leave your email and we will let you know when it is ready.',
+      none:'No products found.', clear:'Clear filters', soonT:'Coming soon to our range', soonP:'We are working on this category. Leave your email and we will let you know when it is ready.',
       email:'Your email address', notify:'Keep me posted', notified:'Thank you! We will let you know. (Demo: nothing is sent.)', browse:'See all products', mail:'Enter a valid email address.',
       foot:'<a href="voorwaarden.html?lang=en">Terms</a> · <a href="privacy.html?lang=en">Privacy</a> · <a href="retourneren.html?lang=en">Returns</a> · <a href="contact.html?lang=en">Contact</a> · © 2026 Rasoifoods' }
   };
@@ -92,6 +93,8 @@
   let lang = 'nl'; try { lang = q.get('lang') || localStorage.getItem('rasoi-lang') || 'nl'; } catch (e) {}
   if (!T[lang]) lang = 'nl';
   let cat = q.get('c') || 'alle'; if (cat !== 'alle' && !P.CATS[cat]) cat = 'alle';
+  const query = (q.get('q') || '').trim().slice(0, 60); if (query) cat = 'alle';
+  const qEsc = query.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let sort = 'pop', filters = new Set(), notified = false;
   const t = k => T[lang][k], m = c => Shop.money(c, lang), L = u => lang === 'en' ? u.replace(/(\.html)/, '$1?lang=en') : u;
   const catUrl = k => `categorie.html?c=${k}${lang === 'en' ? '&lang=en' : ''}`, prodUrl = id => `product.html?p=${id}${lang === 'en' ? '&lang=en' : ''}`;
@@ -107,19 +110,20 @@
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     document.getElementById('cart').textContent = `${t('cart')} (${Cart.count()})`;
     document.getElementById('foot').innerHTML = t('foot');
-    const C = cat === 'alle' ? null : P.CATS[cat], title = C ? C[lang] : t('all');
-    document.title = `${title} · Rasoi`;
+    const C = cat === 'alle' ? null : P.CATS[cat], title = query ? t('results')(qEsc) : (C ? C[lang] : t('all'));
+    document.title = `${query ? t('results')(query) : title} · Rasoi`;
     const band = document.getElementById('band');
-    band.innerHTML = `<section class="band" style="background-image:url(${C ? C.img : 'assets/verhaal/keuken.jpg'})"><div class="wrap"><nav class="crumbs" aria-label="Kruimelpad"><a href="${L('mockup.html')}">${t('home')}</a> › ${C ? `<a href="${catUrl('alle')}">${t('all')}</a> › ` : ''}<span aria-current="page">${title}</span></nav><h1>${title}</h1><p>${C ? C.intro[lang] : t('allIntro')}</p></div></section>`;
-    const tabs = `<nav class="tabs" aria-label="Categorieën"><a href="${catUrl('alle')}" ${cat === 'alle' ? 'aria-current="page"' : ''}>${t('all')}</a>${Object.keys(P.CATS).map(k => `<a href="${catUrl(k)}" ${cat === k ? 'aria-current="page"' : ''}>${P.CATS[k][lang]}</a>`).join('')}</nav>`;
+    band.innerHTML = `<section class="band" style="background-image:url(${C ? C.img : 'assets/verhaal/keuken.jpg'})"><div class="wrap"><nav class="crumbs" aria-label="Kruimelpad"><a href="${L('mockup.html')}">${t('home')}</a> › ${C ? `<a href="${catUrl('alle')}">${t('all')}</a> › ` : ''}<span aria-current="page">${title}</span></nav><h1>${title}</h1><p>${query ? t('resultsIntro') : (C ? C.intro[lang] : t('allIntro'))}</p></div></section>`;
+    const tabs = `<nav class="tabs" aria-label="Categorieën"><a href="${catUrl('alle')}" ${cat === 'alle' && !query ? 'aria-current="page"' : ''}>${t('all')}</a>${Object.keys(P.CATS).map(k => `<a href="${catUrl(k)}" ${cat === k ? 'aria-current="page"' : ''}>${P.CATS[k][lang]}</a>`).join('')}</nav>`;
     const app = document.getElementById('app');
     if (C && C.soon) {
       app.innerHTML = tabs + `<div class="empty"><h2>${t('soonT')}</h2><p>${t('soonP')}</p>${notified ? `<p role="status"><b>${t('notified')}</b></p>` : `<form class="notify" id="notify" novalidate><label class="sr" for="nmail" style="position:absolute;left:-9999px">${t('email')}</label><input id="nmail" type="email" autocomplete="email" placeholder="${t('email')}"><button class="btn" type="submit">${t('notify')}</button></form><p class="err" id="nerr" style="color:#A3261B;font-size:14px" hidden>${t('mail')}</p>`}<a href="${catUrl('alle')}">${t('browse')}</a></div>`;
       return;
     }
-    let ids = order.filter(id => P.D[id] && (cat === 'alle' || P.D[id].cat === cat));
+    let ids = query && window.RasoiSearch ? window.RasoiSearch.searchProducts(query) : order.filter(id => P.D[id] && (cat === 'alle' || P.D[id].cat === cat));
     ids = ids.filter(id => [...filters].every(f => flags(id)[f]));
     const C2 = Shop.CATALOG;
+    if (query && sort === 'pop') {} // zoekvolgorde = relevantie
     if (sort === 'low') ids.sort((a, b) => C2[a].price - C2[b].price);
     if (sort === 'high') ids.sort((a, b) => C2[b].price - C2[a].price);
     if (sort === 'az') ids.sort((a, b) => Shop.nameOf(C2[a], lang).localeCompare(Shop.nameOf(C2[b], lang)));

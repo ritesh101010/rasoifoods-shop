@@ -154,7 +154,7 @@
   .nav-right{display:flex;align-items:center;gap:16px}
   .nav-biz{font-size:14px;font-weight:600;color:#fff;text-decoration:none;border:1.5px solid #fff8;border-radius:99px;padding:6px 14px;white-space:nowrap}
   .nav-biz:hover{background:#fff;color:var(--ink)}
-  @media (max-width:520px){.nav-right{gap:10px}.nav-biz{padding:5px 10px;font-size:13px}.a-hero .nav .cart{font-size:14px}}
+  @media (max-width:520px){.srch-btn{width:34px;height:34px}.nav-right{gap:8px}.nav-biz{padding:5px 10px;font-size:13px}.a-hero .nav .cart{font-size:14px}}
   .lang{display:inline-flex;border:1.5px solid #fff8;border-radius:99px;padding:2px}
   .lang button{font:600 13px Inter,sans-serif;color:#fff;background:transparent;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;min-width:38px}
   .lang button[aria-pressed=true]{background:var(--saffron);color:var(--ink)}
@@ -316,7 +316,7 @@
     <button class="film-toggle" id="a-film-toggle" type="button" aria-label="Pauzeer video">❚❚</button>
     <div class="wrap" style="width:100%;display:flex;flex-direction:column;flex:1">
       <nav class="nav"><a class="logo" href="#">RASOI</a><ul><li><a href="#assortiment" data-i18n="navShop">Assortiment</a></li><li><a href="#recepten" data-i18n="navRecipes">Recepten</a></li><li><a href="over-ons.html" data-i18n="navAbout">Over ons</a></li></ul>
-        <div class="nav-right"><a class="nav-biz" href="zakelijk.html" data-i18n="navBiz">Zakelijk</a><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true" lang="nl" title="Nederlands">NL</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button></div><a class="cart" href="#" data-cart>Mand (0)</a></div></nav>
+        <div class="nav-right"><button class="srch-btn" type="button" data-search-open aria-label="Zoeken / Search"></button><a class="nav-biz" href="zakelijk.html" data-i18n="navBiz">Zakelijk</a><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true" lang="nl" title="Nederlands">NL</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button></div><a class="cart" href="#" data-cart>Mand (0)</a></div></nav>
       <div class="a-copy">
         <h1 data-i18n="heroTitle">Welkom in onze keuken.</h1>
         <p data-i18n="heroSub">Alles voor de echte Indiase keuken, van basmati tot garam masala.</p>
@@ -444,6 +444,8 @@
   })();
 </script>
 <script src="assets/shop.js?v=4"></script>
+<script src="assets/products.js?v=4"></script>
+<script src="assets/search.js?v=2"></script>
 <script>
   // Productzak als SVG (placeholder tot de echte verpakkingsfoto's er zijn)
   const pack = c => `<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M18 14h64l6 110H12z" fill="${c}"/><path d="M18 14h64v10H18z" fill="#0002"/><rect x="28" y="52" width="44" height="32" rx="4" fill="#FAF7F0"/><text x="50" y="72" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="#1E1B16">RASOI</text></svg>`;

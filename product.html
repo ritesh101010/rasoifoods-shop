@@ -81,13 +81,14 @@
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="mockup.html" data-link="mockup.html">RASOI</a>
   <nav aria-label="Hoofdmenu"><a href="categorie.html" data-link="categorie.html" data-t="navShop"></a><a href="mockup.html#recepten" data-link="mockup.html#recepten" data-t="navRecipes"></a><a href="zakelijk.html" data-link="zakelijk.html" data-t="navBiz"></a></nav>
-  <div class="tr"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="cart" href="checkout.html" data-link="checkout.html" id="cart"></a></div></div></header>
+  <div class="tr"><button class="srch-btn" type="button" data-search-open aria-label="Zoeken / Search"></button><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="cart" href="checkout.html" data-link="checkout.html" id="cart"></a></div></div></header>
 <main id="app" class="wrap"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer id="foot"></footer>
 
 <script src="assets/shop.js?v=4"></script>
 <script src="assets/products.js?v=4"></script>
+<script src="assets/search.js?v=2"></script>
 <script>
   const Shop = window.RasoiShop, Cart = Shop.Cart, P = window.RasoiProducts;
   const T = {
