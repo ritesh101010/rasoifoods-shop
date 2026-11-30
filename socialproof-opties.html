@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Social proof · ontwerpen · Rasoi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,700&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<style>
+  :root{--ivory:#FAF7F0;--sand:#F1EBDD;--ink:#1E1B16;--muted:#5E574B;--accent:#8A4B12;--line:#E2DACB;--saffron:#E3A33B;--night:#17130E;--ok:#2F6B3A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.55 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  .intro{padding:48px 0 0}
+  h1{font:700 clamp(30px,4vw,44px)/1.1 Fraunces,serif}
+  .lead{color:var(--muted);max-width:660px;margin-top:10px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .toc a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;background:#fff}
+  .opt{margin:56px 0}
+  .opt-head{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+  .n{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+  .opt-head h2{font:700 28px Fraunces,serif}
+  .opt-head p{color:var(--muted);font-size:15px;flex-basis:100%}
+  .where{display:inline-block;font-size:12px;font-weight:600;background:var(--sand);color:var(--accent);border-radius:99px;padding:3px 10px;margin:0 6px 10px 0}
+  .demo{display:inline-block;font-size:12px;font-weight:600;background:var(--saffron);color:var(--ink);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+  .stage{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;overflow:hidden}
+  .need{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media (max-width:820px){.need{grid-template-columns:1fr}.stage{padding:18px}}
+  .need div{background:var(--sand);border-radius:12px;padding:14px 16px;font-size:14px}
+  .need b{display:block;margin-bottom:2px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+  .t{font:700 clamp(26px,3.4vw,36px)/1.1 Fraunces,serif;margin:6px 0 18px}
+  .btn{display:inline-block;font:600 14px Inter;border-radius:99px;padding:10px 18px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none}
+  .btn.line{background:transparent;color:var(--ink)}
+  .muted{color:var(--muted);font-size:14px}
+
+  /* 1 UGC */
+  .ugc-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+  .ugc{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:10px}
+  @media (max-width:820px){.ugc{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}}
+  .ugc figure{position:relative;margin:0;border-radius:12px;overflow:hidden}
+  .ugc figure.tall{grid-row:span 2}
+  .ugc img{width:100%;height:100%;object-fit:cover;display:block}
+  .ugc figcaption{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:#fff}
+  .ugc figcaption span{background:#000a;border-radius:99px;padding:3px 9px}
+  .ugc figcaption a{background:#fff;color:var(--ink);border-radius:99px;padding:3px 9px;font-weight:600;text-decoration:none}
+  .hash{font:600 15px Inter;color:var(--accent)}
+  .rc-mini{display:flex;gap:14px;align-items:center;margin-top:18px;background:var(--ivory);border-radius:12px;padding:12px}
+  .rc-mini img{width:84px;height:60px;object-fit:cover;border-radius:8px}
+  .faces{display:flex}.faces img{width:30px;height:30px;border-radius:99px;object-fit:cover;border:2px solid #fff;margin-left:-8px}.faces img:first-child{margin-left:0}
+
+  /* 2 Horeca */
+  .logos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:center}
+  @media (max-width:820px){.logos{grid-template-columns:repeat(3,1fr)}}
+  .lg{height:70px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:#7B7264;text-align:center;line-height:1.1;font-size:13px}
+  .lg.l1{font:700 italic 20px 'Playfair Display',serif}.lg.l2{font:600 18px Oswald,sans-serif;letter-spacing:2px}.lg.l3{font:700 17px Fraunces,serif}
+  .lg.l4{font:600 13px Inter;letter-spacing:3px}.lg.l5{font:700 italic 18px 'Playfair Display',serif}.lg.l6{font:600 16px Oswald;letter-spacing:1px}
+  .pro{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:22px;align-items:center}
+  @media (max-width:820px){.pro{grid-template-columns:1fr}}
+  .pro blockquote{font:500 italic 22px/1.35 Fraunces,serif}
+  .pro cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--muted)}
+  .pro-card{background:var(--night);color:#fff;border-radius:14px;padding:20px}
+  .pro-card b{font:700 20px Fraunces,serif;display:block;margin-bottom:6px}
+  .pro-card p{font-size:14px;color:#fffc;margin-bottom:14px}
+  .pro-card .btn{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}
+
+  /* 3 Ambassadeurs */
+  .amb{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:820px){.amb{grid-template-columns:1fr}}
+  .chef{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ivory)}
+  .chef .ph{height:170px;position:relative;background:var(--night)}
+  .chef .ph img{width:100%;height:100%;object-fit:cover;opacity:.75}
+  .chef .avatar{position:absolute;left:16px;bottom:-28px;width:64px;height:64px;border-radius:99px;background:var(--saffron);border:3px solid var(--ivory);display:grid;place-items:center;font:700 22px Fraunces,serif;color:var(--ink)}
+  .chef .play{position:absolute;right:12px;top:12px;background:#000a;color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:4px 10px}
+  .chef .bd{padding:38px 16px 16px}
+  .chef b{font:700 19px Fraunces,serif}.chef .role{font-size:13px;color:var(--muted)}
+  .chef p{font-size:14px;margin:8px 0 12px}
+  .chef .rec{font-size:13px;font-weight:600;color:var(--accent)}
+  .badge-rec{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--ivory);border:1px solid var(--line);border-radius:99px;padding:6px 12px 6px 6px;font-size:13px}
+  .badge-rec i{width:26px;height:26px;border-radius:99px;background:var(--saffron);display:grid;place-items:center;font:700 12px Fraunces;font-style:normal}
+
+  /* 4 Herkomst */
+  .route{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+  @media (max-width:820px){.route{grid-template-columns:1fr 1fr;gap:16px}}
+  .step{padding:0 10px;text-align:center;position:relative}
+  .step img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+  .step .dot{width:34px;height:34px;border-radius:99px;background:var(--accent);color:#fff;font:700 15px Fraunces;display:grid;place-items:center;margin:-17px auto 8px;position:relative;border:3px solid #fff}
+  .step b{display:block;font:700 17px Fraunces,serif}
+  .step span{font-size:13px;color:var(--muted)}
+  .certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .cert{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--ivory);font-size:14px}
+  .cert i{width:36px;height:36px;border-radius:99px;border:2px solid var(--accent);display:grid;place-items:center;font-style:normal;color:var(--accent);font-weight:700;font-size:13px}
+  .cert small{display:block;color:var(--muted);font-size:12px}
+  .lot{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--night);color:#fff;border-radius:12px;padding:14px 16px;font-size:14px}
+  .lot input{font:15px Inter;padding:9px 12px;border-radius:8px;border:0;width:170px}
+  .lot .btn{background:var(--saffron);border-color:var(--saffron);color:var(--ink);padding:8px 14px}
+
+  /* 5 Tellers */
+  .count-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:820px){.count-grid{grid-template-columns:1fr}}
+  .pcard{display:grid;grid-template-columns:110px 1fr;gap:14px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--ivory);align-items:center}
+  .pcard img{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:8px}
+  .pcard b{font:700 18px Fraunces,serif;display:block}
+  .flag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;margin:6px 0}
+  .flag.hot{background:#FDEBD3;color:var(--accent)}.flag.cook{background:#E5EFE6;color:var(--ok)}
+  .mile{grid-column:1/-1;background:var(--night);color:#fff;border-radius:14px;padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
+  @media (max-width:820px){.mile{grid-template-columns:1fr}}
+  .mile b{display:block;font:700 40px/1 Fraunces,serif;color:var(--saffron)}
+  .mile span{font-size:14px;color:#fffc}
+  .no{grid-column:1/-1;border:1.5px dashed #C9A89A;border-radius:12px;padding:12px 14px;font-size:14px;color:#8A2E22;background:#FBEFEC}
+
+  /* 6 Garantie */
+  .gar{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--sand);border-radius:16px;padding:24px}
+  @media (max-width:820px){.gar{grid-template-columns:1fr;text-align:center}.gar .seal{margin:0 auto}}
+  .seal{width:110px;height:110px;border-radius:99px;background:var(--night);color:var(--saffron);display:grid;place-items:center;text-align:center;font:700 13px/1.15 Fraunces,serif;border:3px dashed var(--saffron);outline:6px solid var(--night)}
+  .seal b{font-size:30px;display:block}
+  .gar h3{font:700 26px Fraunces,serif}
+  .gar p{color:var(--muted);margin-top:4px;max-width:520px}
+  .gar-mini{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .gar-mini div{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;background:#fff}
+  .gar-mini i{width:22px;height:22px;border-radius:99px;background:var(--night);color:var(--saffron);display:grid;place-items:center;font-style:normal;font-size:12px}
+
+  .sum{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:56px 0 72px}
+  .sum table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  .sum th,.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .sum th{background:var(--sand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="intro"><h1>Social proof: zes ontwerpen</h1><p class="lead">Zo ziet elk voorstel eruit in de Rasoi-winkel. Alle namen, cijfers, logo's en foto's hier zijn voorbeelden; in de echte winkel komen alleen echte klanten, partners en cijfers.</p>
+    <nav class="toc" aria-label="Voorstellen"><a href="#v1">1 Gekookt door jullie</a><a href="#v2">2 Horeca en toko's</a><a href="#v3">3 Ambassadeurs</a><a href="#v4">4 Herkomst</a><a href="#v5">5 Eerlijke tellers</a><a href="#v6">6 Smaakgarantie</a></nav></section>
+
+  <!-- 1 -->
+  <section class="opt" id="v1">
+    <div class="opt-head"><span class="n">Voorstel 1</span><h2>Gekookt door jullie</h2><p>Een galerij met gerechten van klanten, gedeeld met #rasoikeuken. Elke foto linkt naar het product of recept.</p></div>
+    <span class="where">Homepage, onder de recepten</span><span class="where">Bij elk recept</span><span class="demo">Voorbeeld</span>
+    <div class="stage">
+      <div class="ugc-head"><div><p class="eyebrow">Uit jullie keuken</p><h3 class="t">Gekookt met Rasoi</h3></div><div><span class="hash">#rasoikeuken</span> <a class="btn line" href="#" style="margin-left:10px">Deel jouw gerecht</a></div></div>
+      <div class="ugc">
+        <figure class="tall"><img src="assets/recipes/biryani.jpg" alt=""><figcaption><span>@[klant]</span><a href="#">Biryani</a></figcaption></figure>
+        <figure><img src="assets/recipes/jeera.jpg" alt=""><figcaption><span>@[klant]</span><a href="#">Basmati</a></figcaption></figure>
+        <figure><img src="assets/categories/meel.jpg" alt=""><figcaption><span>@[klant]</span><a href="#">Atta</a></figcaption></figure>
+        <figure class="tall"><img src="assets/recipes/kheer.jpg" alt=""><figcaption><span>@[klant]</span><a href="#">Kheer</a></figcaption></figure>
+        <figure><img src="assets/categories/linzen.jpg" alt=""><figcaption><span>@[klant]</span><a href="#">Toor dal</a></figcaption></figure>
+        <figure><img src="assets/categories/thee.jpg" alt=""><figcaption><span>@[klant]</span><a href="#">Chai</a></figcaption></figure>
+      </div>
+      <div class="rc-mini"><img src="assets/recipes/biryani.jpg" alt=""><div><b style="font-family:Fraunces">Chicken biryani</b><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span class="faces"><img src="assets/recipes/jeera.jpg" alt=""><img src="assets/recipes/kheer.jpg" alt=""><img src="assets/categories/kruiden.jpg" alt=""></span><span class="muted">Deze week 48 keer gekookt</span></div></div></div>
+    </div>
+    <div class="need"><div><b>Nodig</b>Instagram-koppeling (bijvoorbeeld een Shopify-app voor een Instagram-feed) en per foto toestemming van de maker.</div><div><b>Waarom het werkt</b>Het bewijs is het eten zelf. Nieuwe klanten zien wat ze kunnen maken, niet alleen wat ze kopen.</div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="opt" id="v2">
+    <div class="opt-head"><span class="n">Voorstel 2</span><h2>Gebruikt door horeca en toko's</h2><p>Een strook met logo's van zakelijke klanten, plus een citaat van een kok. Daarnaast een ingang voor zakelijke bestellingen.</p></div>
+    <span class="where">Homepage, onder de USP-strip</span><span class="where">Over ons</span><span class="demo">Voorbeeldlogo's</span>
+    <div class="stage">
+      <p class="eyebrow">Gebruikt door professionals</p><h3 class="t">In de keukens van</h3>
+      <div class="logos"><div class="lg l1">[Restaurant]</div><div class="lg l2">[TOKO]</div><div class="lg l3">[Cateraar]</div><div class="lg l4">[DHABA]</div><div class="lg l5">[Hotel]</div><div class="lg l6">[Foodtruck]</div></div>
+      <div class="pro"><div><blockquote>"We koken elke dag 40 kilo rijst. Deze basmati blijft los, ook in de bain-marie."</blockquote><cite>[Naam], chef-kok bij [restaurant]</cite></div>
+        <div class="pro-card"><b>Voor horeca en toko's</b><p>Zakken van 10 en 20 kg, vaste prijzen en levering op afspraak.</p><a class="btn" href="#">Zakelijk bestellen</a></div></div>
+    </div>
+    <div class="need"><div><b>Nodig</b>Schriftelijke toestemming van 4 tot 6 zakelijke klanten om hun logo en een citaat te tonen.</div><div><b>Waarom het werkt</b>Als professionals ervoor kiezen, vertrouwen thuiskoks het ook. Het opent ook een zakelijke verkoopkant.</div></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="opt" id="v3">
+    <div class="opt-head"><span class="n">Voorstel 3</span><h2>Koks als ambassadeur</h2><p>Twee of drie herkenbare koks of foodcreators met hun eigen recept en een korte video. Op het product verschijnt "Aanbevolen door".</p></div>
+    <span class="where">Homepage, receptensectie</span><span class="where">Productpagina</span><span class="where">TikTok en Reels</span><span class="demo">Voorbeeld</span>
+    <div class="stage">
+      <p class="eyebrow">Koken met</p><h3 class="t">Onze koks</h3>
+      <div class="amb">
+        <article class="chef"><div class="ph"><img src="assets/recipes/biryani.jpg" alt=""><span class="play">▶ 0:45</span><span class="avatar">A</span></div><div class="bd"><b>[Naam kok]</b><div class="role">Thuiskok uit Den Haag · 120k volgers</div><p>"Mijn oma's biryani, met één geheim: de rijst nooit roeren."</p><span class="rec">Recept: Dum biryani ›</span></div></article>
+        <article class="chef"><div class="ph"><img src="assets/categories/linzen.jpg" alt=""><span class="play">▶ 0:30</span><span class="avatar">R</span></div><div class="bd"><b>[Naam kok]</b><div class="role">Chef · Surinaams-Hindostaanse keuken</div><p>"Dal is troosteten. Zo maak je hem romig zonder room."</p><span class="rec">Recept: Dal tadka ›</span></div></article>
+        <article class="chef"><div class="ph"><img src="assets/categories/meel.jpg" alt=""><span class="play">▶ 0:52</span><span class="avatar">S</span></div><div class="bd"><b>[Naam kok]</b><div class="role">Foodcreator · bakt elke dag roti</div><p>"Zachte chapati's in tien minuten, met de juiste atta."</p><span class="rec">Recept: Chapati ›</span></div></article>
+      </div>
+      <div class="badge-rec"><i>A</i>Aanbevolen door <b>[Naam kok]</b> · op de productkaart van Extra Long Basmati Rice</div>
+    </div>
+    <div class="need"><div><b>Nodig</b>Samenwerking met 2 of 3 koks of creators (betaald of met product), hun recept, foto en video, en duidelijk "in samenwerking met" bij gesponsorde content.</div><div><b>Waarom het werkt</b>Een gezicht en een stem bij het merk. De video's zijn ook direct bruikbaar voor social media.</div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="opt" id="v4">
+    <div class="opt-head"><span class="n">Voorstel 4</span><h2>Bewijs van herkomst</h2><p>De route van veld tot zak in vier stappen, met certificaten en een partijcode om je eigen zak na te zoeken. Feiten in plaats van meningen.</p></div>
+    <span class="where">Productpagina</span><span class="where">Over ons, onder de legende</span><span class="demo">Voorbeeld</span>
+    <div class="stage">
+      <p class="eyebrow">Van veld tot zak</p><h3 class="t">Waar jouw rijst vandaan komt</h3>
+      <div class="route">
+        <div class="step"><img src="assets/verhaal/veld.jpg" alt=""><span class="dot">1</span><b>Geoogst</b><span>[Regio], India · [maand]</span></div>
+        <div class="step"><img src="assets/verhaal/rivier.jpg" alt=""><span class="dot">2</span><b>Gerijpt</b><span>[aantal] maanden voor meer geur</span></div>
+        <div class="step"><img src="assets/verhaal/poort.jpg" alt=""><span class="dot">3</span><b>Gecontroleerd</b><span>Korrellengte en zuiverheid getest</span></div>
+        <div class="step"><img src="assets/products/rasoi-extra-long-basmati.jpg" alt="" style="object-fit:contain;background:#fff"><span class="dot">4</span><b>Verpakt</b><span>Partijcode op elke zak</span></div>
+      </div>
+      <div class="certs"><div class="cert"><i>✓</i><span>[Certificaat echte basmati]<small>[uitgever] · [jaar]</small></span></div><div class="cert"><i>✓</i><span>[Voedselveiligheid, bijv. HACCP/BRC]<small>[uitgever] · [jaar]</small></span></div><div class="cert"><i>✓</i><span>[Laboratoriumtest per partij]<small>[lab] · [datum]</small></span></div></div>
+      <div class="lot"><span>Zoek je zak op:</span><input aria-label="Partijcode" placeholder="Partijcode, bijv. RS-2611"><a class="btn" href="#">Bekijk herkomst</a></div>
+    </div>
+    <div class="need"><div><b>Nodig</b>Echte gegevens en certificaten van de leverancier: regio, rijpingstijd, testrapporten. Alleen tonen wat aantoonbaar is.</div><div><b>Waarom het werkt</b>Echte basmati wordt vaak vervalst. Wie het kan bewijzen, onderscheidt zich. Sluit aan op de legende, maar dan met feiten.</div></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="opt" id="v5">
+    <div class="opt-head"><span class="n">Voorstel 5</span><h2>Eerlijke tellers</h2><p>Echte cijfers uit Shopify: hoe vaak iets besteld of gekookt is, en mijlpalen van het merk. Automatisch bijgewerkt.</p></div>
+    <span class="where">Productkaarten</span><span class="where">Receptkaarten</span><span class="where">Homepage-band</span><span class="demo">Voorbeeldcijfers</span>
+    <div class="stage">
+      <div class="count-grid">
+        <div class="pcard"><img src="assets/products/rasoi-extra-long-basmati.jpg" alt=""><div><b>Extra Long Basmati Rice</b><span class="flag hot">● 312 keer besteld deze maand</span><div class="muted">4,5 kg · € 12,99</div></div></div>
+        <div class="pcard"><img src="assets/recipes/biryani.jpg" alt="" style="object-fit:cover"><div><b>Chicken biryani</b><span class="flag cook">✓ 230 keer gekookt</span><div class="muted">60 min · 4 personen</div></div></div>
+        <div class="mile"><div><b>5.000+</b><span>keukens in Nederland en België</span></div><div><b>18.000 kg</b><span>rijst verstuurd dit jaar</span></div><div><b>96%</b><span>bestelt opnieuw</span></div></div>
+        <p class="no"><b>Niet doen:</b> pop-ups als "Iemand in Utrecht kocht net…" of nep-aftellers als "Nog 2 op voorraad!" zonder dat het klopt. Dat is misleidend en verboden.</p>
+      </div>
+    </div>
+    <div class="need"><div><b>Nodig</b>Pas na de lancering, met echte verkoopcijfers uit Shopify. Een kleine koppeling of app zet de tellers automatisch bij.</div><div><b>Waarom het werkt</b>Drukte geeft vertrouwen: wat anderen vaak kopen, voelt als een veilige keuze.</div></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="opt" id="v6">
+    <div class="opt-head"><span class="n">Voorstel 6</span><h2>Smaakgarantie</h2><p>Een belofte die de twijfel bij de eerste bestelling weghaalt: niet lekker, geld terug. Als zegel bij het product en bij het afrekenen.</p></div>
+    <span class="where">Productpagina, bij de knop</span><span class="where">Mandlade en checkout</span><span class="where">Homepage-band</span><span class="demo">Voorbeeld</span>
+    <div class="stage">
+      <div class="gar"><div class="seal"><span><b>100%</b>smaak<br>garantie</span></div><div><h3>Niet lekker? Je geld terug.</h3><p>Vind je een Rasoi-product niet lekker, laat het ons binnen 30 dagen weten. Je krijgt je geld terug, ook als de zak open is.</p></div><a class="btn" href="#">Zo werkt het</a></div>
+      <div class="gar-mini"><div><i>✓</i>Smaakgarantie, 30 dagen</div><div><i>✓</i>Gratis bezorging vanaf € 35</div><div><i>✓</i>9,4 · Keurmerk webwinkel</div></div>
+    </div>
+    <div class="need"><div><b>Nodig</b>Een besluit van Rasoifoods over de voorwaarden (termijn, met of zonder terugsturen) en een regel in de algemene voorwaarden.</div><div><b>Waarom het werkt</b>Het risico ligt niet meer bij de klant. Samen met het keurmerk de sterkste duw voor de eerste bestelling.</div></div>
+  </section>
+
+  <section class="sum"><h2 style="font:700 24px Fraunces,serif">Volgorde</h2>
+    <table><thead><tr><th>Voorstel</th><th>Wanneer</th><th>Afhankelijk van</th></tr></thead><tbody>
+      <tr><td>6 Smaakgarantie</td><td>Bij de lancering</td><td>Besluit Rasoifoods</td></tr>
+      <tr><td>2 Horeca en toko's</td><td>Bij de lancering</td><td>Toestemming zakelijke klanten</td></tr>
+      <tr><td>4 Herkomst</td><td>Bij de lancering</td><td>Gegevens en certificaten leverancier</td></tr>
+      <tr><td>1 Gekookt door jullie</td><td>Eerste maanden</td><td>Eerste klantfoto's</td></tr>
+      <tr><td>3 Ambassadeurs</td><td>Eerste maanden</td><td>Samenwerking met koks</td></tr>
+      <tr><td>5 Eerlijke tellers</td><td>Na 2 tot 3 maanden</td><td>Echte verkoopcijfers</td></tr>
+    </tbody></table></section>
+</div>
+</body>
+</html>
