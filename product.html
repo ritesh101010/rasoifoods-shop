@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Product · Rasoi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#17130E">
+<style>
+  :root{--ivory:#FAF7F0;--sand:#F1EBDD;--ink:#1E1B16;--muted:#5E574B;--accent:#8A4B12;--line:#E2DACB;--saffron:#E3A33B;--night:#17130E;--ok:#2F6B3A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+  :focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .top{background:var(--night);color:#fff;position:sticky;top:0;z-index:20}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+  .logo{font:700 22px Fraunces,serif;text-decoration:none}
+  .top nav{display:flex;gap:22px;font-size:15px}.top nav a{text-decoration:none;opacity:.9}.top nav a:hover{opacity:1;text-decoration:underline}
+  .tr{display:flex;align-items:center;gap:14px}
+  .lang{display:inline-flex;border:1.5px solid #fff8;border-radius:99px;padding:2px}
+  .lang button{font:600 13px Inter;color:#fff;background:transparent;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;min-width:38px}
+  .lang button[aria-pressed=true]{background:var(--saffron);color:var(--ink)}
+  .cart{font-weight:600;text-decoration:underline;font-size:15px;white-space:nowrap}
+  @media (max-width:760px){.top nav{display:none}}
+  .crumbs{font-size:13px;color:var(--muted);padding:20px 0 12px}.crumbs a{color:var(--muted)}
+  .pd{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;padding-bottom:56px}
+  @media (max-width:860px){.pd{grid-template-columns:1fr;gap:24px}}
+  .main-img{background:#fff;border:1px solid var(--line);border-radius:16px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+  .main-img img{width:100%;height:100%;object-fit:contain}
+  .main-img.cover img{object-fit:cover}
+  .thumbs{display:flex;gap:10px;margin-top:12px}
+  .thumbs button{width:76px;height:76px;border-radius:10px;border:2px solid transparent;padding:0;overflow:hidden;background:#fff;cursor:pointer}
+  .thumbs button[aria-current=true]{border-color:var(--ink)}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+  h1{font:700 clamp(32px,4vw,46px)/1.1 Fraunces,serif;margin:6px 0 4px}
+  .size{color:var(--muted)}
+  .lead{font-size:18px;margin:16px 0 0}
+  .price{display:flex;align-items:baseline;gap:12px;margin:20px 0 4px;flex-wrap:wrap}
+  .price b{font:700 32px Fraunces,serif}
+  .price span{font-size:14px;color:var(--muted)}
+  .allergen{font-size:14px;color:var(--muted);margin-top:6px}
+  .buy{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+  .qty button{width:44px;height:48px;border:0;background:none;font:600 20px Inter;cursor:pointer;color:var(--ink)}
+  .qty output{min-width:28px;text-align:center;font-weight:600}
+  .add{flex:1;min-width:200px;font:600 16px Inter;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:14px 24px;cursor:pointer}
+  .trust{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:18px;font-size:14px}
+  .trust li{display:flex;gap:8px;align-items:center}
+  .trust i{width:20px;height:20px;border-radius:99px;background:var(--night);color:var(--saffron);display:grid;place-items:center;font-style:normal;font-size:11px;flex:none}
+  .demo{font-size:11px;font-weight:600;background:var(--saffron);color:var(--ink);border-radius:99px;padding:1px 8px}
+  .desc{margin-top:22px;color:#2E2A24}
+  .acc{margin-top:22px;border-top:1px solid var(--line)}
+  .acc details{border-bottom:1px solid var(--line)}
+  .acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font:700 18px Fraunces,serif}
+  .acc summary::after{content:"+";font:400 24px Inter;color:var(--accent)}
+  .acc details[open] summary::after{content:"−"}
+  .acc .in{padding:0 0 16px;font-size:15px}
+  .acc dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px}.acc dt{font-weight:600}
+  .nutri{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  .nutri td{padding:7px 4px;border-bottom:1px solid var(--line)}.nutri td:last-child{text-align:right}
+  .note{font-size:12px;color:var(--muted);margin-top:8px}
+  section.more{padding:56px 0;border-top:1px solid var(--line)}
+  .st{font:700 clamp(26px,3vw,34px)/1.15 Fraunces,serif;margin-bottom:20px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:760px){.cards{grid-template-columns:1fr 1fr}}@media (max-width:480px){.cards{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+  .card .ci{aspect-ratio:4/3;background:#fff}.card .ci img{width:100%;height:100%;object-fit:cover}.card .ci.pack img{object-fit:contain}
+  .card .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px}
+  .card b{font:700 18px Fraunces,serif}.card span{font-size:14px;color:var(--muted)}
+  .card .cp{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+  .mini{font:600 13px Inter;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .nf{padding:80px 0;text-align:center}
+  footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font-size:14px;color:var(--muted)}footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="mockup.html" data-link="mockup.html">RASOI</a>
+  <nav aria-label="Hoofdmenu"><a href="mockup.html#assortiment" data-link="mockup.html#assortiment" data-t="navShop"></a><a href="mockup.html#recepten" data-link="mockup.html#recepten" data-t="navRecipes"></a><a href="zakelijk.html" data-link="zakelijk.html" data-t="navBiz"></a></nav>
+  <div class="tr"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="cart" href="checkout.html" data-link="checkout.html" id="cart"></a></div></div></header>
+<main id="app" class="wrap"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer id="foot"></footer>
+
+<script src="assets/shop.js?v=3"></script>
+<script src="assets/products.js?v=3"></script>
+<script>
+  const Shop = window.RasoiShop, Cart = Shop.Cart, P = window.RasoiProducts;
+  const T = {
+    nl: { navShop:'Assortiment', navRecipes:'Recepten', navBiz:'Zakelijk', cart:'Mand', home:'Winkel', incl:'inclusief btw', perKg:p => `${p} per kg`,
+      allergens:'Allergenen', add:'In mijn mand', less:'Eén minder', more:'Eén meer', qty:'Aantal', inCart:(n,q) => `${q} × ${n} in je mand`,
+      t1:'Gratis bezorging vanaf € 35', t2:'Besteld voor 22:00, morgen in huis', t3:'9,4 uit 1.240 beoordelingen', demo:'Voorbeeld',
+      ingTitle:'Ingrediënten en allergenen', ing:'Ingrediënten', all:'Allergenen', nutTitle:'Voedingswaarde', per100:'per 100 g', nutLater:'De voedingswaarde staat op het etiket en volgt hier.',
+      prepTitle:'Bereiden en bewaren', prep:'Bereiden', store:'Bewaren', originTitle:'Herkomst en importeur', origin:'Herkomst', importer:'Importeur', importerVal:'Rasoifoods, [adres importeur]', net:'Netto-inhoud',
+      sample:'Voorbeeldgegevens voor het prototype. Vervang ze door de gegevens van het etiket.',
+      pairTitle:'Past hier goed bij', recTitle:'Kook ermee', recCta:'Bekijk recept ›', view:'Bekijk', notFound:'Dit product bestaat niet (meer).', back:'Terug naar de winkel',
+      foot:'<a href="voorwaarden.html">Voorwaarden</a> · <a href="privacy.html">Privacy</a> · <a href="retourneren.html">Retourneren</a> · <a href="contact.html">Contact</a> · © 2026 Rasoifoods' },
+    en: { navShop:'Shop', navRecipes:'Recipes', navBiz:'Business', cart:'Basket', home:'Shop', incl:'including VAT', perKg:p => `${p} per kg`,
+      allergens:'Allergens', add:'Add to basket', less:'One less', more:'One more', qty:'Quantity', inCart:(n,q) => `${q} × ${n} in your basket`,
+      t1:'Free delivery from € 35', t2:'Order before 22:00, delivered tomorrow', t3:'9.4 from 1,240 reviews', demo:'Sample',
+      ingTitle:'Ingredients and allergens', ing:'Ingredients', all:'Allergens', nutTitle:'Nutrition', per100:'per 100 g', nutLater:'Nutrition is on the label and will follow here.',
+      prepTitle:'Preparation and storage', prep:'Preparation', store:'Storage', originTitle:'Origin and importer', origin:'Origin', importer:'Importer', importerVal:'Rasoifoods, [importer address]', net:'Net weight',
+      sample:'Sample data for the prototype. Replace it with the data from the label.',
+      pairTitle:'Goes well with', recTitle:'Cook with it', recCta:'View recipe ›', view:'View', notFound:'This product does not exist (anymore).', back:'Back to the shop',
+      foot:'<a href="voorwaarden.html?lang=en">Terms</a> · <a href="privacy.html?lang=en">Privacy</a> · <a href="retourneren.html?lang=en">Returns</a> · <a href="contact.html?lang=en">Contact</a> · © 2026 Rasoifoods' }
+  };
+  const q = new URLSearchParams(location.search);
+  let lang = 'nl'; try { lang = q.get('lang') || localStorage.getItem('rasoi-lang') || 'nl'; } catch (e) {}
+  if (!T[lang]) lang = 'nl';
+  const id = q.get('p') || 'basmati-45';
+  const t = k => T[lang][k], m = c => Shop.money(c, lang), L = u => lang === 'en' ? u.replace(/(\.html)/, '$1?lang=en') : u;
+  const link = pid => lang === 'en' ? `product.html?p=${pid}&lang=en` : `product.html?p=${pid}`;
+  let qty = 1, img = 0;
+
+  // Prijs per kilo (verplicht bij voedingsmiddelen per gewicht)
+  function perKg(item) { const mm = item.size.match(/([\d,]+)\s*(kg|g)/); if (!mm) return ''; const kg = parseFloat(mm[1].replace(',', '.')) / (mm[2] === 'g' ? 1000 : 1); return t('perKg')(m(Math.round(item.price / kg))); }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+    document.querySelectorAll('[data-link]').forEach(a => a.href = L(a.dataset.link));
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    document.getElementById('cart').textContent = `${t('cart')} (${Cart.count()})`;
+    document.getElementById('foot').innerHTML = t('foot');
+    const app = document.getElementById('app'), c = Shop.CATALOG[id], d = P.D[id];
+    if (!c || !d) { document.title = 'Rasoi'; app.innerHTML = `<div class="nf"><h1>${t('notFound')}</h1><p><a href="${L('mockup.html')}">${t('back')}</a></p></div>`; return; }
+    const x = d[lang], name = Shop.nameOf(c, lang), size = Shop.sizeOf(c, lang), cat = P.CATS[d.cat][lang];
+    document.title = `${name} ${size} · Rasoi`;
+    const gal = d.gallery, cur = gal.at(img) || gal.at(0), isPack = cur.includes('/products/');
+    const pair = d.pair.filter(p => Shop.CATALOG[p]).map(p => { const pc = Shop.CATALOG[p]; return `<article class="card"><a class="ci ${pc.img.includes('/products/') ? 'pack' : ''}" href="${link(p)}"><img src="${pc.img}" alt="" loading="lazy"></a><div class="cb"><a href="${link(p)}" style="text-decoration:none"><b>${Shop.nameOf(pc, lang)}</b></a><span>${Shop.sizeOf(pc, lang)}</span><div class="cp"><b style="font:600 16px Inter">${m(pc.price)}</b><button class="mini" data-quick="${p}">${t('add')}</button></div></div></article>`; }).join('');
+    const recs = P.RECIPES.filter(r => r.pids.includes(id)).map(r => `<a class="card" href="${lang === 'en' ? 'mockup.html?lang=en' : 'mockup.html'}#recept-${r.id}"><span class="ci"><img src="${r.img}" alt="" loading="lazy"></span><span class="cb"><b>${r[lang].t}</b><span>${r[lang].m}</span><span style="color:var(--accent);font-weight:600;margin-top:6px">${t('recCta')}</span></span></a>`).join('');
+    app.innerHTML = `
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="${L('mockup.html')}">${t('home')}</a> › <a href="${L('mockup.html')}#assortiment">${cat}</a> › <span aria-current="page">${name}</span></nav>
+      <div class="pd">
+        <div><div class="main-img ${isPack ? '' : 'cover'}"><img src="${cur}" alt="${isPack ? `Rasoi ${name} ${size}` : name}"></div>
+          ${gal.length > 1 ? `<div class="thumbs">${gal.map((g, i) => `<button type="button" data-img="${i}" aria-current="${i === img}" aria-label="${i + 1}/${gal.length}"><img src="${g}" alt=""></button>`).join('')}</div>` : ''}</div>
+        <div>
+          <p class="eyebrow">${cat}</p><h1>${name}</h1><p class="size">${size}</p>
+          <p class="lead">${x.lead}</p>
+          <div class="price"><b>${m(c.price)}</b><span>${t('incl')} · ${perKg(c)}</span></div>
+          <p class="allergen">${t('allergens')}: ${x.short}</p>
+          <div class="buy"><div class="qty" role="group" aria-label="${t('qty')}"><button type="button" data-d="-1" aria-label="${t('less')}">−</button><output aria-live="polite">${qty}</output><button type="button" data-d="1" aria-label="${t('more')}">+</button></div><button class="add" type="button" data-add>${t('add')} · ${m(c.price * qty)}</button></div>
+          <ul class="trust"><li><i aria-hidden="true">✓</i>${t('t1')}</li><li><i aria-hidden="true">✓</i>${t('t2')}</li><li><i aria-hidden="true">✓</i>${t('t3')} <span class="demo">${t('demo')}</span></li></ul>
+          <p class="desc">${x.desc}</p>
+          <div class="acc">
+            <details open><summary>${t('ingTitle')}</summary><div class="in"><dl><dt>${t('ing')}</dt><dd>${x.ing}</dd><dt>${t('all')}</dt><dd>${x.allergen}</dd><dt>${t('net')}</dt><dd>${size}</dd></dl></div></details>
+            <details><summary>${t('nutTitle')}</summary><div class="in">${d.nut ? `<table class="nutri"><tr><td><b>${t('per100')}</b></td><td></td></tr>${d.nut.map((v, i) => `<tr><td>${P.NUT[lang].at(i)}</td><td>${lang === 'en' ? v.replace(/(\d),(\d)/g, '$1.$2') : v}</td></tr>`).join('')}</table>` : `<p>${t('nutLater')}</p>`}</div></details>
+            <details><summary>${t('prepTitle')}</summary><div class="in"><dl><dt>${t('prep')}</dt><dd>${x.prep}</dd><dt>${t('store')}</dt><dd>${x.store}</dd></dl></div></details>
+            <details><summary>${t('originTitle')}</summary><div class="in"><dl><dt>${t('origin')}</dt><dd>${x.origin}</dd><dt>${t('importer')}</dt><dd>${t('importerVal')}</dd></dl></div></details>
+          </div>
+          <p class="note">${t('sample')}</p>
+        </div>
+      </div>
+      ${pair ? `<section class="more"><h2 class="st">${t('pairTitle')}</h2><div class="cards">${pair}</div></section>` : ''}
+      ${recs ? `<section class="more"><h2 class="st">${t('recTitle')}</h2><div class="cards">${recs}</div></section>` : ''}`;
+    // Gestructureerde gegevens voor Google (Product)
+    let ld = document.getElementById('ld'); if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld'; document.head.appendChild(ld); }
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: `Rasoi ${name} ${size}`, brand: { '@type': 'Brand', name: 'Rasoi' }, image: gal.map(g => new URL(g, location.href).href), description: x.lead, offers: { '@type': 'Offer', priceCurrency: 'EUR', price: (c.price / 100).toFixed(2), availability: 'https://schema.org/InStock' } });
+  }
+
+  const toast = document.getElementById('toast');
+  const say = msg => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('on'), 2200); };
+  document.addEventListener('click', e => {
+    const l = e.target.closest('[data-lang]'); if (l) { lang = l.dataset.lang; try { localStorage.setItem('rasoi-lang', lang); } catch (err) {} render(); return; }
+    const dq = e.target.closest('[data-d]'); if (dq) { qty = Math.max(1, Math.min(20, qty + Number(dq.dataset.d))); render(); document.querySelector(`[data-d="${dq.dataset.d}"]`).focus(); return; }
+    const im = e.target.closest('[data-img]'); if (im) { img = Number(im.dataset.img); render(); return; }
+    if (e.target.closest('[data-add]')) { Cart.add(id, qty); say(t('inCart')(Shop.nameOf(Shop.CATALOG[id], lang), qty)); qty = 1; render(); return; }
+    const qk = e.target.closest('[data-quick]'); if (qk) { Cart.add(qk.dataset.quick, 1); say(t('inCart')(Shop.nameOf(Shop.CATALOG[qk.dataset.quick], lang), 1)); render(); }
+  });
+  render();
+</script>
+</body>
+</html>

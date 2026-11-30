@@ -234,6 +234,8 @@
   .rv-how a{color:var(--saffron)}
   .foot-seal{margin-top:6px}
   .site-foot a.rv-seal{color:var(--ink);text-decoration:none}
+  .pack-link{display:block}
+  .p-link{text-decoration:none;color:inherit}.p-link:hover{text-decoration:underline}
   .product .row{flex-wrap:wrap;gap:8px}
   .price,.add{white-space:nowrap}
   @media (max-width:560px){.product h3{font-size:17px}.add{padding:8px 12px}}
@@ -441,7 +443,7 @@
     apply();
   })();
 </script>
-<script src="assets/shop.js"></script>
+<script src="assets/shop.js?v=3"></script>
 <script>
   // Productzak als SVG (placeholder tot de echte verpakkingsfoto's er zijn)
   const pack = c => `<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M18 14h64l6 110H12z" fill="${c}"/><path d="M18 14h64v10H18z" fill="#0002"/><rect x="28" y="52" width="44" height="32" rx="4" fill="#FAF7F0"/><text x="50" y="72" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="#1E1B16">RASOI</text></svg>`;
@@ -544,7 +546,8 @@
     document.querySelectorAll('[data-products]').forEach(g => {
       const list = g.dataset.products === 'mix' ? mix : items.map(i => [...i, 'bag']);
       g.innerHTML = list.map(([n,s,p,c,tp,img]) => { const d = info[n] && info[n][lang];
-      return `<article class="product"><div class="pack${img?' photo':''}">${img ? `<img src="${img}" alt="${t('packAlt')} ${n} ${num(s)}" loading="lazy">` : `<span role="img" aria-label="${n} ${s}">${shapes[tp](c)}</span>`}</div><div class="info"><h3>${n}</h3><span class="meta">${num(s)}</span>${d ? `<span class="allergen">${t('allergens')}: ${d.allergenKort}</span><button class="info-link" data-info="${n}">${t('infoLink')}</button>` : ''}<div class="row"><span class="price">€ ${num(p)}</span><button class="add">${t('add')}</button></div></div></article>`; }).join('');
+      const href = PID[n] ? `product.html?p=${PID[n]}${lang === 'en' ? '&lang=en' : ''}` : '';
+      return `<article class="product">${href ? `<a class="pack-link" href="${href}" tabindex="-1" aria-hidden="true">` : ''}<div class="pack${img?' photo':''}">${img ? `<img src="${img}" alt="${t('packAlt')} ${n} ${num(s)}" loading="lazy">` : `<span role="img" aria-label="${n} ${s}">${shapes[tp](c)}</span>`}</div>${href ? '</a>' : ''}<div class="info"><h3>${href ? `<a class="p-link" href="${href}">${n}</a>` : n}</h3><span class="meta">${num(s)}</span>${d ? `<span class="allergen">${t('allergens')}: ${d.allergenKort}</span><button class="info-link" data-info="${n}">${t('infoLink')}</button>` : ''}<div class="row"><span class="price">€ ${num(p)}</span><button class="add">${t('add')}</button></div></div></article>`; }).join('');
     });
   }
 
@@ -685,6 +688,8 @@
     if (b && b.dataset.lang !== lang) { lang = b.dataset.lang; try { localStorage.setItem('rasoi-lang', lang); } catch(err) {} applyLang(); }
   });
   applyLang();
+  // Deeplink naar een recept, bijv. mockup.html#recept-biryani
+  if (location.hash.startsWith('#recept-')) { const b = document.querySelector(`[data-open="${location.hash.slice(8)}"]`); if (b) { document.getElementById('recepten').scrollIntoView(); b.click(); } }
   document.querySelectorAll('[data-pack]').forEach(p => {p.innerHTML = pack('#C8A46A'); p.setAttribute('role','img'); p.setAttribute('aria-label','Zak Basmati Classic');});
 
   // Vallende korrels in de video-placeholders

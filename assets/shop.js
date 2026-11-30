@@ -15,13 +15,13 @@
     'garam-masala': { name: 'Garam masala', size: '100 g', price: 279, img: 'assets/products/rasoi-garam-masala.jpg', variant: '' },
     'toor-dal':     { name: 'Toor dal', size: '1 kg', price: 349, img: 'assets/products/rasoi-toor-dal.jpg', variant: '' },
     'chapati-atta': { name: 'Chapati atta', size: '5 kg', price: 799, img: 'assets/products/rasoi-chapati-atta.jpg', variant: '' },
-    'biryani-masala': { name: 'Biryani masala', size: '100 g', price: 249, img: 'assets/categories/kruiden.jpg', variant: '' },
-    'kurkuma':      { name: 'Kurkuma', en: 'Turmeric', size: '100 g', price: 199, img: 'assets/categories/kruiden.jpg', variant: '' },
-    'saffraan':     { name: 'Saffraan', en: 'Saffron', size: '1 g', price: 499, img: 'assets/categories/kruiden.jpg', variant: '' },
-    'ghee':         { name: 'Ghee', size: '500 g', price: 699, img: 'assets/categories/meel.jpg', variant: '' },
-    'komijnzaad':   { name: 'Komijnzaad', en: 'Cumin seeds', size: '100 g', price: 179, img: 'assets/categories/kruiden.jpg', variant: '' },
-    'kardemom':     { name: 'Groene kardemom', en: 'Green cardamom', size: '50 g', price: 299, img: 'assets/categories/kruiden.jpg', variant: '' },
-    'pistache-amandel': { name: 'Pistache en amandel', en: 'Pistachio and almond', size: '150 g', price: 399, img: 'assets/categories/thee.jpg', variant: '' }
+    'biryani-masala': { name: 'Biryani masala', size: '100 g', price: 249, img: 'assets/products/rasoi-biryani-masala.jpg', variant: '' },
+    'kurkuma':      { name: 'Kurkuma', en: 'Turmeric', size: '100 g', price: 199, img: 'assets/products/rasoi-kurkuma.jpg', variant: '' },
+    'saffraan':     { name: 'Saffraan', en: 'Saffron', size: '1 g', price: 499, img: 'assets/products/rasoi-saffraan.jpg', variant: '' },
+    'ghee':         { name: 'Ghee', size: '500 g', price: 699, img: 'assets/products/rasoi-ghee.jpg', variant: '' },
+    'komijnzaad':   { name: 'Komijnzaad', en: 'Cumin seeds', size: '100 g', price: 179, img: 'assets/products/rasoi-komijnzaad.jpg', variant: '' },
+    'kardemom':     { name: 'Groene kardemom', en: 'Green cardamom', size: '50 g', price: 299, img: 'assets/products/rasoi-kardemom.jpg', variant: '' },
+    'pistache-amandel': { name: 'Pistache en amandel', en: 'Pistachio and almond', size: '150 g', price: 399, img: 'assets/products/rasoi-pistache-amandel.jpg', variant: '' }
   };
   const FREE_FROM = 3500, SHIPPING = 495, VAT = 0.09;
 
