@@ -174,6 +174,21 @@
   .dr-sum{display:flex;justify-content:space-between;font-size:17px}
   .dr-go{padding:14px;font-size:15px}
   .dr-empty{color:var(--muted)}
+  .pro-wrap{padding:56px 0 0}
+  .pro-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .pro-head .sec-title{margin-bottom:20px}
+  .pro-logos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  @media (max-width:860px){.pro-logos{grid-template-columns:repeat(3,1fr)}}
+  .lg{height:70px;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;place-items:center;color:#6E6558;text-align:center;line-height:1.1;font-size:13px}
+  .lg.l1{font:700 italic 19px Fraunces,serif}.lg.l2{font:700 17px Inter,sans-serif;letter-spacing:3px}.lg.l3{font:700 17px Fraunces,serif}
+  .lg.l4{font:600 13px Inter;letter-spacing:4px}.lg.l5{font:500 italic 19px Fraunces,serif}.lg.l6{font:700 15px Inter;letter-spacing:1px}
+  .pro-row{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;margin-top:24px}
+  @media (max-width:860px){.pro-row{grid-template-columns:1fr}}
+  .pro-quote{margin:0}.pro-quote blockquote{font:500 italic clamp(19px,2.2vw,23px)/1.4 Fraunces,serif}
+  .pro-quote figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+  .pro-card{background:var(--night);color:#fff;border-radius:16px;padding:22px}
+  .pro-card b{font:700 21px Fraunces,serif;display:block;margin-bottom:6px}
+  .pro-card p{font-size:15px;color:#fffc;margin-bottom:16px}
   .rv-wrap{padding:0 0 72px}
   .rv-band{background:var(--night);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center}
   @media (max-width:860px){.rv-band{grid-template-columns:1fr;padding:28px 20px}}
@@ -279,6 +294,13 @@
     </div>
   </header>
   <div class="wrap"><div class="usp"><div data-i18n-html="usp1"><b>Gratis bezorging</b>vanaf € 35</div><div data-i18n-html="usp2"><b>Morgen in huis</b>besteld voor 22:00</div><div data-i18n-html="usp3"><b>Alles voor één gerecht</b>rijst, kruiden en linzen in één bestelling</div></div></div>
+  <!-- Social proof 2: horeca en toko's. Vervang de placeholders door echte logo's met schriftelijke toestemming. -->
+  <section class="pro-wrap" aria-labelledby="pro-title"><div class="wrap">
+    <div class="pro-head"><div><p class="eyebrow" data-i18n="proEyebrow">Gebruikt door professionals</p><h2 class="sec-title" id="pro-title" data-i18n="proTitle">In de keukens van</h2></div><span class="rv-demo" data-i18n="proDemo">Voorbeeldlogo's</span></div>
+    <div class="pro-logos"><div class="lg l1">[Restaurant]</div><div class="lg l2">[TOKO]</div><div class="lg l3" data-i18n="proL3">[Cateraar]</div><div class="lg l4">[DHABA]</div><div class="lg l5">[Hotel]</div><div class="lg l6">[Foodtruck]</div></div>
+    <div class="pro-row"><figure class="pro-quote"><blockquote data-i18n="proQuote">"We koken elke dag 40 kilo rijst. Deze basmati blijft los, ook in de bain-marie."</blockquote><figcaption data-i18n="proWho">[Naam], chef-kok bij [restaurant]</figcaption></figure>
+      <div class="pro-card"><b data-i18n="proCardT">Voor horeca en toko's</b><p data-i18n="proCardP">Zakken van 10 en 20 kg, vaste prijzen en levering op afspraak.</p><a class="btn btn-sun" href="contact.html" data-i18n="proCta">Zakelijk bestellen</a></div></div>
+  </div></section>
   <section id="assortiment"><div class="wrap"><p class="eyebrow" data-i18n="catEyebrow">Ons assortiment</p><h2 class="sec-title" data-i18n="catTitle">Shop per categorie</h2><div class="cats" data-cats></div></div></section>
   <section style="padding-top:0"><div class="wrap"><p class="eyebrow" data-i18n="popEyebrow">Populair</p><h2 class="sec-title" data-i18n="popTitle">Vaste prik in elke keuken</h2><div class="grid4" data-products="mix"></div></div></section>
   <!-- Winkelreviews (voorstel B). Vervang de voorbeelddata door de widget van WebwinkelKeur, Kiyoh of Trustpilot. -->
@@ -407,6 +429,7 @@
       footAddr:'Rasoifoods<br>[Straat en huisnummer]<br>[Postcode en plaats]', footIds:'KvK [KvK-nummer]<br>Btw [btw-nummer]<br><a href="contact.html">[e-mailadres]</a>',
       footService:'Klantenservice', footContact:'Contact', footShipping:'Verzenden en bezorgen', footReturns:'Retourneren', footWithdraw:'Herroepingsformulier',
       footLegal:'Juridisch', footTerms:'Algemene voorwaarden', footPrivacy:'Privacyverklaring', footCookieSet:'Cookie-instellingen',
+      proEyebrow:'Gebruikt door professionals', proTitle:'In de keukens van', proDemo:"Voorbeeldlogo's", proL3:'[Cateraar]', proQuote:'"We koken elke dag 40 kilo rijst. Deze basmati blijft los, ook in de bain-marie."', proWho:'[Naam], chef-kok bij [restaurant]', proCardT:"Voor horeca en toko's", proCardP:'Zakken van 10 en 20 kg, vaste prijzen en levering op afspraak.', proCta:'Zakelijk bestellen',
       rvDemo:'Voorbeeldreviews', rvEyebrow:'Wat klanten zeggen', rvCount:'uit 1.240 beoordelingen', rvSeal:'Keurmerk webwinkel', rvQ1:'"Morgen in huis was echt morgen in huis."', rvQ2:'"Alles voor de biryani in één bestelling, recept erbij."', rvQ3:'"Eerlijke prijzen en de dal kookt heerlijk romig."', rvHow:'Reviews worden na elke bestelling verzameld door <b>[keurmerkpartij]</b>. Alleen kopers kunnen een review schrijven en we tonen alle beoordelingen, ook de kritische. <a href="#">Alle reviews</a>',
       drawerTitle:'Je mand', empty:'Je mand is nog leeg.', subtotal:'Subtotaal', checkout:'Afrekenen', keepShopping:'Verder winkelen', close:'Sluiten', freeLeft:a => `Nog ${a} tot gratis bezorging`, freeYes:'Je bezorging is gratis', remove:'Verwijder', less:'Eén minder', more:'Eén meer', shipNote:'Verzendkosten en btw zie je bij het afrekenen.',
       footPay:'Veilig betalen', footPayText:'iDEAL, creditcard, Apple Pay en Google Pay.', footVat:'Alle prijzen zijn inclusief btw.'
@@ -430,6 +453,7 @@
       footAddr:'Rasoifoods<br>[Street and number]<br>[Postcode and city]', footIds:'CoC [CoC number]<br>VAT [VAT number]<br><a href="contact.html">[email address]</a>',
       footService:'Customer service', footContact:'Contact', footShipping:'Shipping and delivery', footReturns:'Returns', footWithdraw:'Withdrawal form',
       footLegal:'Legal', footTerms:'Terms and conditions', footPrivacy:'Privacy statement', footCookieSet:'Cookie settings',
+      proEyebrow:'Used by professionals', proTitle:'In the kitchens of', proDemo:'Sample logos', proL3:'[Caterer]', proQuote:'"We cook 40 kilos of rice every day. This basmati stays separate, even in the bain-marie."', proWho:'[Name], head chef at [restaurant]', proCardT:'For restaurants and stores', proCardP:'Bags of 10 and 20 kg, fixed prices and delivery by appointment.', proCta:'Order for business',
       rvDemo:'Sample reviews', rvEyebrow:'What customers say', rvCount:'from 1,240 reviews', rvSeal:'Certified web shop', rvQ1:'"Delivered tomorrow really meant tomorrow."', rvQ2:'"Everything for the biryani in one order, recipe included."', rvQ3:'"Fair prices and the dal cooks beautifully creamy."', rvHow:'Reviews are collected after every order by <b>[review partner]</b>. Only buyers can write a review and we show every rating, including the critical ones. <a href="#">All reviews</a>',
       drawerTitle:'Your basket', empty:'Your basket is empty.', subtotal:'Subtotal', checkout:'Checkout', keepShopping:'Continue shopping', close:'Close', freeLeft:a => `${a} to go for free delivery`, freeYes:'Your delivery is free', remove:'Remove', less:'One less', more:'One more', shipNote:'Shipping and VAT are shown at checkout.',
       footPay:'Secure payment', footPayText:'iDEAL, credit card, Apple Pay and Google Pay.', footVat:'All prices include VAT.'
