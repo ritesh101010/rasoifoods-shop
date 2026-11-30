@@ -155,6 +155,25 @@
   .lang{display:inline-flex;border:1.5px solid #fff8;border-radius:99px;padding:2px}
   .lang button{font:600 13px Inter,sans-serif;color:#fff;background:transparent;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;min-width:38px}
   .lang button[aria-pressed=true]{background:var(--saffron);color:var(--ink)}
+  .drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(420px,100vw);border:0;padding:24px;background:var(--ivory);color:var(--ink);display:flex;flex-direction:column;gap:16px}
+  .drawer:not([open]){display:none}
+  .drawer::backdrop{background:#000a}
+  .dr-head{display:flex;justify-content:space-between;align-items:center}
+  .dr-head h2{font-size:26px}
+  .dr-free{font-size:14px;color:var(--muted)}
+  .bar{height:6px;background:var(--sand);border-radius:99px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+  .dr-list{list-style:none;display:flex;flex-direction:column;gap:14px;overflow:auto;flex:1}
+  .dr-list li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .dr-list img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#fff}
+  .dr-i{display:flex;flex-direction:column;gap:2px;font-size:14px}.dr-i span{color:var(--muted)}
+  .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .qty button{width:30px;height:30px;border-radius:99px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:600 16px Inter;color:var(--ink)}
+  .qty .dr-rm{width:auto;border:0;background:none;font:500 13px Inter;color:var(--muted);text-decoration:underline;margin-left:6px}
+  .dr-foot{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+  .dr-foot p{font-size:13px;color:var(--muted)}
+  .dr-sum{display:flex;justify-content:space-between;font-size:17px}
+  .dr-go{padding:14px;font-size:15px}
+  .dr-empty{color:var(--muted)}
   .product .row{flex-wrap:wrap;gap:8px}
   .price,.add{white-space:nowrap}
   @media (max-width:560px){.product h3{font-size:17px}.add{padding:8px 12px}}
@@ -248,6 +267,7 @@
     <div class="recipes" data-recipes></div></div></section>
   <dialog class="recipe-dlg" id="recipe-dlg" aria-labelledby="rd-title"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="drawer" id="drawer" aria-labelledby="dr-title"></dialog>
   <dialog class="recipe-dlg" id="product-dlg" aria-labelledby="pd-title"></dialog>
   <section class="cookie" id="cookie" data-i18n-aria="cookieAria" aria-label="Cookiemelding" hidden>
     <div><b data-i18n="cookieTitle">Cookies bij Rasoi</b><p data-i18n-html="cookieText">We gebruiken noodzakelijke cookies zodat de winkel werkt. Met jouw toestemming gebruiken we ook cookies voor statistiek en advertenties. <a href="cookies.html">Meer over cookies</a></p></div>
@@ -320,6 +340,7 @@
   <footer><div class="wrap">Rasoifoods · prototype</div></footer>
 </main>
 
+<script src="assets/shop.js"></script>
 <script>
   // Productzak als SVG (placeholder tot de echte verpakkingsfoto's er zijn)
   const pack = c => `<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M18 14h64l6 110H12z" fill="${c}"/><path d="M18 14h64v10H18z" fill="#0002"/><rect x="28" y="52" width="44" height="32" rx="4" fill="#FAF7F0"/><text x="50" y="72" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="#1E1B16">RASOI</text></svg>`;
@@ -357,6 +378,7 @@
       footAddr:'Rasoifoods<br>[Straat en huisnummer]<br>[Postcode en plaats]', footIds:'KvK [KvK-nummer]<br>Btw [btw-nummer]<br><a href="contact.html">[e-mailadres]</a>',
       footService:'Klantenservice', footContact:'Contact', footShipping:'Verzenden en bezorgen', footReturns:'Retourneren', footWithdraw:'Herroepingsformulier',
       footLegal:'Juridisch', footTerms:'Algemene voorwaarden', footPrivacy:'Privacyverklaring', footCookieSet:'Cookie-instellingen',
+      drawerTitle:'Je mand', empty:'Je mand is nog leeg.', subtotal:'Subtotaal', checkout:'Afrekenen', keepShopping:'Verder winkelen', close:'Sluiten', freeLeft:a => `Nog ${a} tot gratis bezorging`, freeYes:'Je bezorging is gratis', remove:'Verwijder', less:'Eén minder', more:'Eén meer', shipNote:'Verzendkosten en btw zie je bij het afrekenen.',
       footPay:'Veilig betalen', footPayText:'iDEAL, creditcard, Apple Pay en Google Pay.', footVat:'Alle prijzen zijn inclusief btw.'
     },
     en: {
@@ -378,6 +400,7 @@
       footAddr:'Rasoifoods<br>[Street and number]<br>[Postcode and city]', footIds:'CoC [CoC number]<br>VAT [VAT number]<br><a href="contact.html">[email address]</a>',
       footService:'Customer service', footContact:'Contact', footShipping:'Shipping and delivery', footReturns:'Returns', footWithdraw:'Withdrawal form',
       footLegal:'Legal', footTerms:'Terms and conditions', footPrivacy:'Privacy statement', footCookieSet:'Cookie settings',
+      drawerTitle:'Your basket', empty:'Your basket is empty.', subtotal:'Subtotal', checkout:'Checkout', keepShopping:'Continue shopping', close:'Close', freeLeft:a => `${a} to go for free delivery`, freeYes:'Your delivery is free', remove:'Remove', less:'One less', more:'One more', shipNote:'Shipping and VAT are shown at checkout.',
       footPay:'Secure payment', footPayText:'iDEAL, credit card, Apple Pay and Google Pay.', footVat:'All prices include VAT.'
     }
   };
@@ -419,36 +442,37 @@
   }
 
   // Mand: telt mee in de mockup, met een korte melding
-  let cartCount = 0;
+  const PID = {'Extra Long Basmati Rice':'basmati-45','Garam masala':'garam-masala','Toor dal':'toor-dal','Chapati atta':'chapati-atta'};
+  const Shop = window.RasoiShop, Cart = Shop.Cart;
   const toast = document.getElementById('toast');
-  const setCart = () => document.querySelectorAll('[data-cart], .cart').forEach(c => c.textContent = `${t('cart')} (${cartCount})`);
-  function addToCart(n, msg){
-    cartCount += n; setCart();
+  const setCart = () => document.querySelectorAll('[data-cart], .cart').forEach(c => c.textContent = `${t('cart')} (${Cart.count()})`);
+  function addToCart(ids, msg){
+    ids.forEach(id => Cart.add(id)); setCart();
     toast.textContent = msg; toast.classList.add('on');
     clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('on'), 2200);
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('.add');
-    if (b) { const name = b.closest('.product').querySelector('h3').textContent; addToCart(1, t('inCart')(name)); }
+    if (b) { const name = b.closest('.product').querySelector('h3').textContent; addToCart([PID[name]], t('inCart')(name)); }
   });
 
   // Recepten met rijst (true = uit het Rasoifoods-assortiment)
   const recipes = [
-    { id:'biryani', bg:'#7A4A1C', shop:5,
+    { id:'biryani', bg:'#7A4A1C', pids:['basmati-45','biryani-masala','kurkuma','saffraan','ghee'],
       nl:{ title:'Chicken biryani', meta:'60 min · 4 personen', intro:'Geurige laagjes rijst en kip, langzaam gegaard onder de deksel.',
         ing:[['400 g Extra Long Basmati Rice',true],['3 el biryani masala',true],['1 tl kurkuma',true],['Snufje saffraan',true],['3 el ghee',true],['600 g kippendijen',false],['250 g yoghurt',false],['2 uien',false],['Verse munt en koriander',false]],
         steps:['Marineer de kip 30 minuten met yoghurt, biryani masala, kurkuma en zout.','Bak de uien goudbruin in de ghee. Houd de helft apart.','Bak de kip 10 minuten met de rest van de uien.','Kook de gewassen rijst 6 minuten in gezouten water en giet af.','Schep de rijst over de kip. Verdeel de saffraan (geweekt in 3 el warme melk), de gebakken ui en de kruiden erover.','Deksel erop en 25 minuten op laag vuur laten garen.'] },
       en:{ title:'Chicken biryani', meta:'60 min · serves 4', intro:'Fragrant layers of rice and chicken, slowly steamed under the lid.',
         ing:[['400 g Extra Long Basmati Rice',true],['3 tbsp biryani masala',true],['1 tsp turmeric',true],['Pinch of saffron',true],['3 tbsp ghee',true],['600 g chicken thighs',false],['250 g yoghurt',false],['2 onions',false],['Fresh mint and coriander',false]],
         steps:['Marinate the chicken for 30 minutes with yoghurt, biryani masala, turmeric and salt.','Fry the onions golden brown in the ghee. Set half aside.','Fry the chicken for 10 minutes with the rest of the onions.','Boil the rinsed rice for 6 minutes in salted water and drain.','Spoon the rice over the chicken. Top with the saffron (soaked in 3 tbsp warm milk), the fried onions and the herbs.','Cover and cook on low heat for 25 minutes.'] } },
-    { id:'jeera', bg:'#4B5A2A',
+    { id:'jeera', bg:'#4B5A2A', pids:['basmati-45','komijnzaad','kardemom','ghee'],
       nl:{ title:'Jeera rijst', meta:'25 min · 4 personen · vegetarisch', intro:'Luchtige basmati met geroosterde komijn. Past bij elke curry.',
         ing:[['300 g Extra Long Basmati Rice',true],['1,5 tl komijnzaad',true],['4 groene kardemompeulen',true],['1 el ghee',true],['1 laurierblad',false],['500 ml water',false],['Verse koriander',false]],
         steps:['Was de rijst tot het water helder is en laat hem 20 minuten weken.','Verhit de ghee en laat komijn, laurier en kardemom 30 seconden sissen.','Bak de uitgelekte rijst 1 minuut mee.','Voeg water en zout toe, breng aan de kook en zet het vuur laag.','Deksel erop en 12 minuten garen. Laat 5 minuten rusten en strooi koriander erover.'] },
       en:{ title:'Jeera rice', meta:'25 min · serves 4 · vegetarian', intro:'Fluffy basmati with toasted cumin. Goes with any curry.',
         ing:[['300 g Extra Long Basmati Rice',true],['1.5 tsp cumin seeds',true],['4 green cardamom pods',true],['1 tbsp ghee',true],['1 bay leaf',false],['500 ml water',false],['Fresh coriander',false]],
         steps:['Rinse the rice until the water runs clear and soak for 20 minutes.','Heat the ghee and let the cumin, bay leaf and cardamom sizzle for 30 seconds.','Stir in the drained rice for 1 minute.','Add water and salt, bring to the boil and turn the heat down.','Cover and cook for 12 minutes. Rest for 5 minutes and sprinkle with coriander.'] } },
-    { id:'kheer', bg:'#C8A46A',
+    { id:'kheer', bg:'#C8A46A', pids:['basmati-45','kardemom','saffraan','pistache-amandel'],
       nl:{ title:'Kheer', meta:'45 min · 4 personen · dessert', intro:'Romige rijstpudding met kardemom, saffraan en pistache.',
         ing:[['75 g Extra Long Basmati Rice',true],['4 kardemompeulen',true],['Snufje saffraan',true],['2 el pistache en amandel',true],['1 liter volle melk',false],['80 g suiker',false],['1 el rozijnen',false]],
         steps:['Was de rijst en laat hem 15 minuten weken.','Breng de melk aan de kook en voeg de rijst toe.','Laat 30 tot 35 minuten zacht pruttelen. Roer regelmatig.','Voeg suiker, gekneusde kardemom en saffraan toe en kook 5 minuten door.','Strooi noten en rozijnen erover. Lekker warm of koud.'] },
@@ -474,7 +498,7 @@
         <div class="rd-foot"><span class="meta" style="color:var(--muted);font-size:14px">${t('fromRange')(shopCount(r))}</span><button class="btn-sm" data-bundle="${r.id}">${t('allInCart')}</button></div></div>`;
       dlg.showModal();
     }
-    if (b) { const r = recipes.find(x => x.id === b.dataset.bundle); addToCart(shopCount(r), t('bundleInCart')(shopCount(r), R(r).title.toLowerCase())); }
+    if (b) { const r = recipes.find(x => x.id === b.dataset.bundle); addToCart(r.pids, t('bundleInCart')(shopCount(r), R(r).title.toLowerCase())); }
     if (e.target.closest('.rd-close') || e.target === dlg) dlg.close();
   });
 
@@ -493,7 +517,7 @@
       pdlg.showModal();
     }
     const a = e.target.closest('[data-add-name]');
-    if (a) { addToCart(1, t('inCart')(a.dataset.addName)); pdlg.close(); }
+    if (a) { addToCart([PID[a.dataset.addName]], t('inCart')(a.dataset.addName)); pdlg.close(); }
     if (e.target.closest('.pd-close') || e.target === pdlg) pdlg.close();
   });
 
@@ -514,6 +538,25 @@
     document.querySelectorAll('[data-cats]').forEach(g => g.innerHTML = cats.map(([k,n,s,ne,se]) =>
       `<a class="cat" href="#"><span class="cat-ph${k==='rijst'?' pack-ph':''}"><img src="assets/categories/${k}.jpg" alt="" loading="lazy"></span><b>${lang==='en'?ne:n}</b><span>${lang==='en'?se:s}</span></a>`).join(''));
   }
+
+  // Mandlade
+  const drawer = document.getElementById('drawer');
+  function renderDrawer(){
+    const items = Cart.items(), m = c => Shop.money(c, lang), left = Cart.toFree(), pct = Math.min(100, Math.round(Cart.subtotal() / Shop.FREE_FROM * 100));
+    drawer.innerHTML = `<div class="dr-head"><h2 id="dr-title">${t('drawerTitle')}</h2><button class="rd-close dr-close" aria-label="${t('close')}">✕</button></div>
+      ${items.length ? `<div class="dr-free"><span>${left ? t('freeLeft')(m(left)) : t('freeYes')}</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div>
+      <ul class="dr-list">${items.map(i => `<li><img src="${i.img}" alt=""><div class="dr-i"><b>${Shop.nameOf(i, lang)}</b><span>${Shop.sizeOf(i, lang)} · ${m(i.price)}</span>
+        <div class="qty"><button data-q="${i.id}" data-d="-1" aria-label="${t('less')}: ${Shop.nameOf(i, lang)}">−</button><span aria-live="polite">${i.qty}</span><button data-q="${i.id}" data-d="1" aria-label="${t('more')}: ${Shop.nameOf(i, lang)}">+</button><button class="dr-rm" data-rm="${i.id}">${t('remove')}</button></div></div><b class="dr-p">${m(i.qty * i.price)}</b></li>`).join('')}</ul>
+      <div class="dr-foot"><div class="dr-sum"><span>${t('subtotal')}</span><b>${m(Cart.subtotal())}</b></div><p>${t('shipNote')}</p><button class="btn-sm dr-go" data-checkout>${t('checkout')}</button><button class="btn-sm line" data-dr-close>${t('keepShopping')}</button></div>`
+      : `<p class="dr-empty">${t('empty')}</p><button class="btn-sm" data-dr-close>${t('keepShopping')}</button>`}`;
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-cart], .cart')) { e.preventDefault(); renderDrawer(); drawer.showModal(); }
+    const q = e.target.closest('[data-q]'); if (q) { const it = Cart.items().find(i => i.id === q.dataset.q); Cart.set(q.dataset.q, it.qty + Number(q.dataset.d)); renderDrawer(); setCart(); }
+    const rm = e.target.closest('[data-rm]'); if (rm) { Cart.set(rm.dataset.rm, 0); renderDrawer(); setCart(); }
+    if (e.target.closest('[data-checkout]')) { Shop.checkout(); }
+    if (e.target.closest('.dr-close, [data-dr-close]') || e.target === drawer) drawer.close();
+  });
 
   // Taal toepassen: vaste teksten, links naar juridische pagina's en de dynamische delen
   function applyLang(){

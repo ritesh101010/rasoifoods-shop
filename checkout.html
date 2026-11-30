@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Afrekenen · Rasoi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#17130E">
+<style>
+  :root{--ivory:#FAF7F0;--sand:#F1EBDD;--ink:#1E1B16;--muted:#5E574B;--accent:#8A4B12;--line:#E2DACB;--saffron:#E3A33B;--night:#17130E;--err:#A3261B;--ok:#2F6B3A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:15px/1.5 Inter,system-ui,sans-serif;background:#fff;color:var(--ink)}
+  :focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+  a{color:var(--accent)}
+  .demo{background:var(--saffron);color:var(--ink);font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+  header{border-bottom:1px solid var(--line)}
+  header .in{max-width:1100px;margin:0 auto;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .logo{font:700 24px Fraunces,serif;color:var(--ink);text-decoration:none}
+  .lang{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;padding:2px}
+  .lang button{font:600 13px Inter;background:none;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;color:var(--ink);min-width:38px}
+  .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .layout{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 420px}
+  .main{padding:32px 40px 64px 16px;border-right:1px solid var(--line)}
+  .side{background:var(--ivory);padding:32px 16px 64px 32px}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}.main{padding:24px 16px 48px;border:0}.side{order:-1;padding:16px;border-bottom:1px solid var(--line)}}
+  h1{font:700 28px Fraunces,serif;margin-bottom:4px}
+  h2{font:700 19px Fraunces,serif;margin:28px 0 12px}
+  .crumbs{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+  .field label{font-size:13px;font-weight:500;color:var(--muted)}
+  .field input,.field select{font:15px Inter;padding:12px 14px;border:1px solid #CFC5B3;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+  .field input[aria-invalid=true]{border-color:var(--err)}
+  .err{font-size:13px;color:var(--err)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opts{border:1px solid #CFC5B3;border-radius:8px;overflow:hidden}
+  .opt{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid #CFC5B3;cursor:pointer}
+  .opt:last-child{border-bottom:0}
+  .opt:has(input:checked){background:var(--ivory);outline:2px solid var(--ink);outline-offset:-2px}
+  .opt input{accent-color:var(--ink);width:18px;height:18px}
+  .opt .grow{flex:1}.opt small{display:block;color:var(--muted);font-size:13px}
+  .pm{font:700 11px Inter;border:1px solid var(--line);border-radius:4px;padding:3px 6px;background:#fff}
+  .secure{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .pay{width:100%;font:600 16px Inter;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:16px;margin-top:20px;cursor:pointer}
+  .back{display:inline-block;margin-top:14px;font-size:14px}
+  .alert{background:#FBE9E7;color:var(--err);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:14px}
+  .sum-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+  .sum-list li{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;font-size:14px}
+  .thumb{position:relative}.thumb img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff}
+  .thumb span{position:absolute;top:-8px;right:-8px;background:var(--muted);color:#fff;font-size:12px;font-weight:600;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+  .sum-list small{color:var(--muted)}
+  .tot{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+  .tot div{display:flex;justify-content:space-between}
+  .tot .big{font-size:18px;font-weight:600;padding-top:6px}
+  .tot .vat{color:var(--muted);font-size:13px;justify-content:flex-end}
+  details.mob summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+  @media (min-width:901px){details.mob summary{display:none}}
+  .ideal{border:0;border-radius:16px;padding:0;max-width:420px;width:calc(100% - 32px);margin:auto}
+  .ideal::backdrop{background:#000a}
+  .ideal .hd{background:#CC0066;color:#fff;padding:16px 20px;font-weight:700}
+  .ideal .bd{padding:20px;display:flex;flex-direction:column;gap:12px}
+  .ideal .amt{font:700 28px Inter}
+  .ideal button{font:600 15px Inter;border-radius:8px;padding:12px;cursor:pointer;border:1.5px solid var(--ink)}
+  .ideal .okb{background:var(--ok);border-color:var(--ok);color:#fff}.ideal .nob{background:#fff;color:var(--ink)}
+  .ideal small{color:var(--muted)}
+  .done{max-width:640px;margin:0 auto;padding:48px 16px 72px}
+  .done .check{width:56px;height:56px;border-radius:99px;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:28px;margin-bottom:16px}
+  .done .box{border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:20px}
+  .done .btn{display:inline-block;margin-top:24px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;border-radius:99px;padding:13px 24px}
+  .empty{max-width:640px;margin:0 auto;padding:64px 16px}
+</style>
+</head>
+<body>
+<div class="demo" data-t="demo">Demo-checkout: er wordt niets afgeschreven. In de live winkel is dit de Shopify-checkout.</div>
+<header><div class="in"><a class="logo" href="mockup.html" data-shop-link>RASOI</a><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
+<div id="app"></div>
+
+<dialog class="ideal" id="ideal" aria-labelledby="ideal-title"></dialog>
+
+<script src="assets/shop.js"></script>
+<script>
+  const Shop = window.RasoiShop, Cart = Shop.Cart;
+  const T = {
+    nl: { title:'Afrekenen', demo:'Demo-checkout: er wordt niets afgeschreven. In de live winkel is dit de Shopify-checkout.', crumbs:'Mand › Gegevens › Betalen',
+      contact:'Contact', email:'E-mailadres', news:'Stuur me nieuws en aanbiedingen (mag altijd weer uit)',
+      delivery:'Bezorging', country:'Land', nl:'Nederland', be:'België', first:'Voornaam', last:'Achternaam', address:'Straat en huisnummer', zip:'Postcode', city:'Plaats', phone:'Telefoon (voor de bezorger)',
+      shipping:'Verzendmethode', postnl:'PostNL thuisbezorging', postnlNote:'Besteld voor 22:00, morgen in huis', free:'Gratis',
+      payment:'Betaling', secure:'Alle betalingen zijn beveiligd en versleuteld.', card:'Creditcard', ideal:'iDEAL', apple:'Apple Pay', bancontact:'Bancontact',
+      payNow:'Nu betalen', back:'‹ Terug naar de winkel', summary:'Besteloverzicht', show:'Toon besteloverzicht',
+      subtotal:'Subtotaal', ship:'Verzending', total:'Totaal', vatIncl:v => `Inclusief ${v} btw (9%)`,
+      req:'Vul dit veld in.', emailErr:'Vul een geldig e-mailadres in, zoals naam@voorbeeld.nl.', zipErr:'Vul een geldige postcode in, zoals 1234 AB.', fix:'Controleer de gemarkeerde velden.',
+      idealTitle:'iDEAL testbetaling', idealText:'Dit is de testomgeving. Kies hoe de betaling afloopt.', okBtn:'Betaling geslaagd', noBtn:'Betaling mislukt', idealNote:'In de live winkel kies je hier je bank en bevestig je in je bankapp.',
+      failed:'De betaling is niet gelukt. Er is niets afgeschreven. Probeer het opnieuw of kies een andere betaalmethode.',
+      thanks:n => `Bedankt, ${n}!`, orderNo:o => `Bestelling ${o} is bevestigd.`, mailed:e => `We hebben een bevestiging gestuurd naar ${e}.`, shipTo:'Bezorgadres', payWith:'Betaald met', again:'Verder winkelen',
+      empty:'Je mand is leeg.', toShop:'Naar de winkel' },
+    en: { title:'Checkout', demo:'Demo checkout: nothing is charged. In the live shop this is the Shopify checkout.', crumbs:'Basket › Details › Payment',
+      contact:'Contact', email:'Email address', news:'Send me news and offers (you can turn this off any time)',
+      delivery:'Delivery', country:'Country', nl:'Netherlands', be:'Belgium', first:'First name', last:'Last name', address:'Street and number', zip:'Postcode', city:'City', phone:'Phone (for the courier)',
+      shipping:'Shipping method', postnl:'PostNL home delivery', postnlNote:'Order before 22:00, delivered tomorrow', free:'Free',
+      payment:'Payment', secure:'All payments are secure and encrypted.', card:'Credit card', ideal:'iDEAL', apple:'Apple Pay', bancontact:'Bancontact',
+      payNow:'Pay now', back:'‹ Back to the shop', summary:'Order summary', show:'Show order summary',
+      subtotal:'Subtotal', ship:'Shipping', total:'Total', vatIncl:v => `Including ${v} VAT (9%)`,
+      req:'Please fill in this field.', emailErr:'Enter a valid email address, like name@example.com.', zipErr:'Enter a valid postcode, like 1234 AB.', fix:'Please check the highlighted fields.',
+      idealTitle:'iDEAL test payment', idealText:'This is the test environment. Choose how the payment ends.', okBtn:'Payment succeeded', noBtn:'Payment failed', idealNote:'In the live shop you pick your bank here and confirm in your banking app.',
+      failed:'The payment did not go through. Nothing was charged. Try again or choose another payment method.',
+      thanks:n => `Thank you, ${n}!`, orderNo:o => `Order ${o} is confirmed.`, mailed:e => `We sent a confirmation to ${e}.`, shipTo:'Delivery address', payWith:'Paid with', again:'Continue shopping',
+      empty:'Your basket is empty.', toShop:'Go to the shop' }
+  };
+  let lang = 'nl'; try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('rasoi-lang') || 'nl'; } catch(e) {}
+  if (!T[lang]) lang = 'nl';
+  const t = k => T[lang][k], m = c => Shop.money(c, lang);
+  const shopUrl = () => lang === 'en' ? 'mockup.html?lang=en' : 'mockup.html';
+  let form = { email:'', news:false, country:'NL', first:'', last:'', address:'', zip:'', city:'', phone:'', pay:'ideal' }, errors = {}, failed = false, done = null;
+
+  const summary = () => `<ul class="sum-list">${Cart.items().map(i => `<li><div class="thumb"><img src="${i.img}" alt=""><span>${i.qty}</span></div><div>${Shop.nameOf(i, lang)}<br><small>${Shop.sizeOf(i, lang)}</small></div><b>${m(i.qty * i.price)}</b></li>`).join('')}</ul>
+    <div class="tot"><div><span>${t('subtotal')}</span><span>${m(Cart.subtotal())}</span></div><div><span>${t('ship')}</span><span>${Cart.shipping() ? m(Cart.shipping()) : t('free')}</span></div>
+    <div class="big"><span>${t('total')}</span><span>EUR ${m(Cart.total())}</span></div><div class="vat">${t('vatIncl')(m(Cart.vat()))}</div></div>`;
+
+  const field = (id, label, type = 'text', ac = '', extra = '') => `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" autocomplete="${ac}" value="${form[id] || ''}" ${errors[id] ? `aria-invalid="true" aria-describedby="${id}-err"` : ''} ${extra}>${errors[id] ? `<span class="err" id="${id}-err">${errors[id]}</span>` : ''}</div>`;
+  const payOpt = (v, label, badge) => `<label class="opt"><input type="radio" name="pay" value="${v}" ${form.pay === v ? 'checked' : ''}><span class="grow">${label}</span><span class="pm">${badge}</span></label>`;
+
+  function render(){
+    document.documentElement.lang = lang; document.title = `${t('title')} · Rasoi`;
+    document.querySelector('[data-t=demo]').textContent = t('demo');
+    document.querySelector('[data-shop-link]').href = shopUrl();
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    const app = document.getElementById('app');
+    if (done) { app.innerHTML = `<div class="done"><div class="check" aria-hidden="true">✓</div><h1>${t('thanks')(done.first)}</h1><p>${t('orderNo')(done.no)}</p><p>${t('mailed')(done.email)}</p>
+      <div class="box"><h2 style="margin-top:0">${t('summary')}</h2>${done.summary}<h2>${t('shipTo')}</h2><p>${done.first} ${done.last}<br>${done.address}<br>${done.zip} ${done.city}<br>${t(done.country === 'BE' ? 'be' : 'nl')}</p><h2>${t('payWith')}</h2><p>${t(done.pay)}</p></div>
+      <a class="btn" href="${shopUrl()}">${t('again')}</a></div>`; return; }
+    if (!Cart.count()) { app.innerHTML = `<div class="empty"><h1>${t('empty')}</h1><p><a href="${shopUrl()}">${t('toShop')}</a></p></div>`; return; }
+    app.innerHTML = `<div class="layout"><main class="main"><p class="crumbs">${t('crumbs')}</p><h1>${t('title')}</h1>
+      ${failed ? `<div class="alert" role="alert">${t('failed')}</div>` : ''}${Object.keys(errors).length ? `<div class="alert" role="alert">${t('fix')}</div>` : ''}
+      <form id="co" novalidate>
+        <h2>${t('contact')}</h2>${field('email', t('email'), 'email', 'email')}
+        <label class="opt" style="border:0;padding:0 0 4px"><input type="checkbox" id="news" ${form.news ? 'checked' : ''}><span class="grow" style="font-size:14px">${t('news')}</span></label>
+        <h2>${t('delivery')}</h2>
+        <div class="field"><label for="country">${t('country')}</label><select id="country" autocomplete="country"><option value="NL" ${form.country === 'NL' ? 'selected' : ''}>${t('nl')}</option><option value="BE" ${form.country === 'BE' ? 'selected' : ''}>${t('be')}</option></select></div>
+        <div class="row2">${field('first', t('first'), 'text', 'given-name')}${field('last', t('last'), 'text', 'family-name')}</div>
+        ${field('address', t('address'), 'text', 'street-address')}
+        <div class="row2">${field('zip', t('zip'), 'text', 'postal-code')}${field('city', t('city'), 'text', 'address-level2')}</div>
+        ${field('phone', t('phone'), 'tel', 'tel')}
+        <h2>${t('shipping')}</h2>
+        <div class="opts"><label class="opt"><input type="radio" name="ship" checked><span class="grow">${t('postnl')}<small>${t('postnlNote')}</small></span><b>${Cart.shipping() ? m(Cart.shipping()) : t('free')}</b></label></div>
+        <h2>${t('payment')}</h2><p class="secure">${t('secure')}</p>
+        <div class="opts">${payOpt('ideal', t('ideal'), 'iDEAL')}${payOpt('card', t('card'), 'VISA · MC')}${payOpt('apple', t('apple'), 'Pay')}${payOpt('bancontact', t('bancontact'), 'BC')}</div>
+        <button class="pay" type="submit">${t('payNow')} · ${m(Cart.total())}</button>
+      </form><a class="back" href="${shopUrl()}">${t('back')}</a></main>
+      <aside class="side" aria-label="${t('summary')}"><details class="mob" open><summary><span>${t('show')}</span><span>${m(Cart.total())}</span></summary>${summary()}</details></aside></div>`;
+    if (matchMedia('(max-width:900px)').matches) document.querySelector('details.mob').open = false;
+    const first = document.querySelector('[aria-invalid=true]'); if (first) first.focus();
+  }
+
+  function collect(){
+    const f = document.getElementById('co'); if (!f) return;
+    ['email','first','last','address','zip','city','phone'].forEach(k => form[k] = f.querySelector('#' + k).value.trim());
+    form.country = f.querySelector('#country').value; form.news = f.querySelector('#news').checked;
+    form.pay = (f.querySelector('input[name=pay]:checked') || {}).value || 'ideal';
+  }
+  function validate(){
+    errors = {};
+    ['email','first','last','address','zip','city'].forEach(k => { if (!form[k]) errors[k] = t('req'); });
+    if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errors.email = t('emailErr');
+    if (form.zip && !(form.country === 'NL' ? /^\d{4}\s?[A-Za-z]{2}$/ : /^\d{4}$/).test(form.zip)) errors.zip = t('zipErr');
+    return !Object.keys(errors).length;
+  }
+
+  const dlg = document.getElementById('ideal');
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'co') return; e.preventDefault(); collect(); failed = false;
+    if (!validate()) { render(); return; }
+    render();
+    dlg.innerHTML = `<div class="hd" id="ideal-title">${t('idealTitle')} · ${t(form.pay)}</div><div class="bd"><span>Rasoifoods</span><span class="amt">${m(Cart.total())}</span><p>${t('idealText')}</p>
+      <button class="okb" data-pay="ok">${t('okBtn')}</button><button class="nob" data-pay="no">${t('noBtn')}</button><small>${t('idealNote')}</small></div>`;
+    dlg.showModal();
+  });
+  document.addEventListener('click', e => {
+    const p = e.target.closest('[data-pay]');
+    if (p) { dlg.close();
+      if (p.dataset.pay === 'ok') { done = { ...form, no: '#RS' + (1000 + Cart.count() * 7 + Cart.subtotal() % 97), summary: summary() }; Cart.clear(); }
+      else failed = true;
+      render(); scrollTo(0, 0); }
+    const l = e.target.closest('[data-lang]');
+    if (l) { collect(); lang = l.dataset.lang; try { localStorage.setItem('rasoi-lang', lang); } catch(err) {} if (done) done.summary = done.summary; render(); }
+  });
+  render();
+</script>
+</body>
+</html>
