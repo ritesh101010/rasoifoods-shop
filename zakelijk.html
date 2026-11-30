@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zakelijk · Rasoi</title>
+<meta name="description" content="Rasoi voor horeca, toko's en cateraars: grootverpakkingen, staffelprijzen en betalen op factuur.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#17130E">
+<style>
+  :root{--ivory:#FAF7F0;--sand:#F1EBDD;--ink:#1E1B16;--muted:#5E574B;--accent:#8A4B12;--line:#E2DACB;--saffron:#E3A33B;--night:#17130E;--err:#A3261B;--ok:#2F6B3A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+  :focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+  [data-l][hidden]{display:none}
+  html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}.narrow{max-width:720px}
+  .top{position:absolute;inset:0 0 auto;z-index:3}
+  .top .in{max-width:1100px;margin:0 auto;padding:18px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .top a{color:#fff;text-decoration:none}.logo{font:700 22px Fraunces,serif}
+  .hr{display:flex;align-items:center;gap:16px;font-size:15px}
+  .lang{display:inline-flex;border:1.5px solid #fff8;border-radius:99px;padding:2px}
+  .lang button{font:600 13px Inter;color:#fff;background:transparent;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;min-width:38px}
+  .lang button[aria-pressed=true]{background:var(--saffron);color:var(--ink)}
+  .hero{position:relative;min-height:min(76vh,640px);display:flex;align-items:flex-end;color:#fff;background:var(--night) url(assets/verhaal/keuken.jpg) center/cover}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17130Ef2 0%,#17130Ea0 45%,#17130E55 80%,#17130Eaa 100%)}
+  .hero .in{position:relative;max-width:1100px;width:100%;margin:0 auto;padding:0 16px 64px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--saffron)}
+  .hero h1{font:700 clamp(38px,6vw,68px)/1.05 Fraunces,serif;margin:10px 0 14px;max-width:760px;text-wrap:balance}
+  .hero p{font-size:19px;max-width:560px;opacity:.92;margin-bottom:26px}
+  .btn{display:inline-block;font:600 15px Inter;text-decoration:none;border-radius:99px;padding:14px 26px;background:var(--ink);color:#fff;border:0;cursor:pointer}
+  .btn.sun{background:var(--saffron);color:var(--ink)}
+  .sec{padding:72px 0}.sec.alt{background:var(--sand)}
+  .st{font:700 clamp(28px,3.6vw,40px)/1.1 Fraunces,serif;margin-bottom:24px}
+  .bens{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){.bens{grid-template-columns:1fr 1fr}}@media (max-width:540px){.bens{grid-template-columns:1fr}}
+  .ben{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+  .ben i{width:30px;height:30px;border-radius:99px;background:var(--night);color:var(--saffron);display:grid;place-items:center;font-style:normal;margin-bottom:10px}
+  .ben b{font:700 19px Fraunces,serif;display:block;margin-bottom:4px}.ben p{font-size:15px;color:var(--muted)}
+  .tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  th{font-size:13px;font-weight:600;color:var(--muted);background:var(--ivory)}
+  tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  .demo{display:inline-block;font-size:11px;font-weight:600;background:var(--saffron);color:var(--ink);border-radius:99px;padding:2px 9px;margin-right:8px;vertical-align:middle}
+  .demo:empty{display:none}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){.steps{grid-template-columns:1fr}}
+  .steps li{border-top:2px solid var(--accent);padding-top:14px}
+  .sn{font:700 34px Fraunces,serif;color:var(--accent);display:block}
+  .steps b{font:700 20px Fraunces,serif;display:block}.steps p{color:var(--muted);font-size:15px}
+  .lh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .logos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  @media (max-width:860px){.logos{grid-template-columns:repeat(3,1fr)}}
+  .lg{height:70px;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;place-items:center;color:#6E6558;text-align:center;line-height:1.1;font-size:13px}
+  .lg.l1{font:700 italic 19px Fraunces,serif}.lg.l2{font:700 17px Inter,sans-serif;letter-spacing:3px}.lg.l3{font:700 17px Fraunces,serif}
+  .lg.l4{font:600 13px Inter;letter-spacing:4px}.lg.l5{font:500 italic 19px Fraunces,serif}.lg.l6{font:700 15px Inter;letter-spacing:1px}
+  .quote{margin:28px 0 0}.quote blockquote{font:500 italic clamp(20px,2.4vw,26px)/1.4 Fraunces,serif;max-width:760px}
+  .quote figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+  .form-sec{background:#fff}
+  .lead{color:var(--muted);margin:-12px 0 20px}
+  .field{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+  .field label{font-size:14px;font-weight:500}
+  .field input,.field select,.field textarea{font:15px Inter;padding:12px 14px;border:1px solid #CFC5B3;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+  .field [aria-invalid=true]{border-color:var(--err)}
+  .err{font-size:13px;color:var(--err)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:540px){.row2{grid-template-columns:1fr}}
+  .check{display:flex;gap:10px;align-items:center;margin:4px 0 20px;font-size:15px}
+  .check input{width:18px;height:18px;accent-color:var(--ink)}
+  .alert{background:#FBE9E7;color:var(--err);border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+  .alert[hidden],.done[hidden],.err[hidden]{display:none}
+  .done{background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .ok{font-weight:600;color:var(--ok)}
+  footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font-size:14px;color:var(--muted)}footer a{color:var(--accent)}
+  @media (max-width:640px){.hr .back{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a class="logo" href="mockup.html" data-shop>RASOI</a><div class="hr"><div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="back" href="mockup.html" data-shop><span data-l="nl">Naar de winkel</span><span data-l="en" hidden>To the shop</span></a></div></div></div>
+<main data-l="nl" >
+  <header class="hero"><div class="in"><p class="eyebrow">Zakelijk</p><h1>Voor keukens die elke dag koken</h1><p>Restaurants, toko's en cateraars bestellen Rasoi in grote zakken, tegen vaste prijzen en op factuur.</p><a class="btn sun" href="#aanvraag">Vraag een zakelijk account aan</a></div></header>
+  <section class="sec"><div class="wrap"><h2 class="st">Waarom zakelijk bij Rasoi</h2><div class="bens"><div class="ben"><i aria-hidden="true">✓</i><b>Grootverpakking</b><p>Rijst in zakken van 10 en 20 kg, kruiden per kilo, dal en atta in 25 kg.</p></div><div class="ben"><i aria-hidden="true">✓</i><b>Staffelprijzen</b><p>Hoe meer je bestelt, hoe lager de prijs per kilo. Vaste prijzen per kwartaal.</p></div><div class="ben"><i aria-hidden="true">✓</i><b>Op factuur</b><p>Betalen binnen 14 dagen na levering. Geen creditcard nodig.</p></div><div class="ben"><i aria-hidden="true">✓</i><b>Vaste levering</b><p>Elke week op dezelfde dag, of op afspraak. Pallets mogelijk.</p></div><div class="ben"><i aria-hidden="true">✓</i><b>Eén contactpersoon</b><p>Een vast aanspreekpunt voor bestellingen, vragen en proeven.</p></div><div class="ben"><i aria-hidden="true">✓</i><b>Gratis proefpakket</b><p>Proef eerst. We sturen een pakket met onze rijst en kruiden.</p></div></div></div></section>
+  <section class="sec alt"><div class="wrap"><h2 class="st">Grootverpakkingen</h2><div class="tbl"><table><thead><tr><th>Product</th><th>Verpakking</th><th>1 tot 9 zakken</th><th>10 tot 24</th><th>25 of meer</th></tr></thead><tbody><tr><td>Extra Long Basmati Rice</td><td>10 kg</td><td>€ 24,50</td><td>€ 23,30</td><td>€ 22,05</td></tr><tr><td>Extra Long Basmati Rice</td><td>20 kg</td><td>€ 46,00</td><td>€ 43,70</td><td>€ 41,40</td></tr><tr><td>Toor dal</td><td>25 kg</td><td>€ 59,00</td><td>€ 56,05</td><td>€ 53,10</td></tr><tr><td>Chapati atta</td><td>25 kg</td><td>€ 32,50</td><td>€ 30,90</td><td>€ 29,25</td></tr><tr><td>Garam masala</td><td>1 kg</td><td>€ 18,90</td><td>€ 17,95</td><td>€ 17,00</td></tr></tbody></table></div><p class="note"><span class="demo">Voorbeeld</span>Voorbeeldprijzen, exclusief 9% btw. De echte prijzen volgen na de aanvraag.</p></div></section>
+  <section class="sec"><div class="wrap"><h2 class="st">Zo werkt het</h2><ol class="steps"><li><span class="sn">1</span><b>Aanvraag</b><p>Vul het formulier in. We bellen binnen 1 werkdag terug.</p></li><li><span class="sn">2</span><b>Proeven</b><p>Je ontvangt een gratis proefpakket en een offerte op maat.</p></li><li><span class="sn">3</span><b>Bestellen</b><p>Je krijgt een zakelijk account met jouw prijzen en bestelt online of via je contactpersoon.</p></li></ol></div></section>
+  <section class="sec alt"><div class="wrap"><div class="lh"><h2 class="st">In de keukens van</h2><span class="demo">Voorbeeldlogo's</span></div>
+    <div class="logos"><div class="lg l1">[Restaurant]</div><div class="lg l2">[TOKO]</div><div class="lg l3">[Cateraar]</div><div class="lg l4">[DHABA]</div><div class="lg l5">[Hotel]</div><div class="lg l6">[Foodtruck]</div></div>
+    <figure class="quote"><blockquote>"We koken elke dag 40 kilo rijst. Deze basmati blijft los, ook in de bain-marie."</blockquote><figcaption>[Naam], chef-kok bij [restaurant]</figcaption></figure></div></section>
+  <section class="sec form-sec" id="aanvraag"><div class="wrap narrow"><h2 class="st">Vraag een zakelijk account aan</h2><p class="lead">Binnen 1 werkdag nemen we contact op.</p>
+    <div class="alert" role="alert" hidden>Controleer de gemarkeerde velden.</div>
+    <form class="bform" novalidate data-req="Vul dit veld in." data-email="Vul een geldig e-mailadres in.">
+      <div class="row2"><div class="field"><label for="company">Bedrijfsnaam *</label><input id="company" name="company" type="text" autocomplete="organization" required><span class="err" hidden></span></div><div class="field"><label for="kvk">KvK-nummer *</label><input id="kvk" name="kvk" type="text" autocomplete="off" required><span class="err" hidden></span></div></div>
+      <div class="field"><label for="type">Soort bedrijf *</label><select id="type" name="type" required><option value=""></option><option>Restaurant</option><option>Toko of supermarkt</option><option>Catering</option><option>Hotel</option><option>Anders</option></select><span class="err" hidden></span></div>
+      <div class="row2"><div class="field"><label for="name">Contactpersoon *</label><input id="name" name="name" type="text" autocomplete="name" required><span class="err" hidden></span></div><div class="field"><label for="phone">Telefoon *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required><span class="err" hidden></span></div></div>
+      <div class="field"><label for="email">E-mailadres *</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" hidden></span></div>
+      <div class="field"><label for="vol">Verwachte rijst per week *</label><select id="vol" name="vol" required><option value=""></option><option>Tot 25 kg</option><option>25 tot 100 kg</option><option>100 tot 250 kg</option><option>Meer dan 250 kg</option></select><span class="err" hidden></span></div>
+      <div class="field"><label for="msg">Wat wil je bestellen? (optioneel)</label><textarea id="msg" name="msg" rows="4"></textarea></div>
+      <label class="check"><input type="checkbox" name="sample" checked> Stuur me een gratis proefpakket</label>
+      <button class="btn" type="submit">Aanvraag versturen</button>
+    </form>
+    <div class="done" role="status" hidden><p class="ok">✓ Bedankt! Je aanvraag is ontvangen. We bellen je binnen 1 werkdag.</p><p class="note">Demo: in dit prototype wordt de aanvraag niet echt verstuurd.</p></div>
+  </div></section>
+</main>
+<main data-l="en" lang="en" hidden>
+  <header class="hero"><div class="in"><p class="eyebrow">Business</p><h1>For kitchens that cook every day</h1><p>Restaurants, stores and caterers order Rasoi in large bags, at fixed prices and on invoice.</p><a class="btn sun" href="#aanvraag-en">Apply for a business account</a></div></header>
+  <section class="sec"><div class="wrap"><h2 class="st">Why order business with Rasoi</h2><div class="bens"><div class="ben"><i aria-hidden="true">✓</i><b>Bulk packs</b><p>Rice in 10 and 20 kg bags, spices by the kilo, dal and atta in 25 kg.</p></div><div class="ben"><i aria-hidden="true">✓</i><b>Volume pricing</b><p>The more you order, the lower the price per kilo. Fixed prices per quarter.</p></div><div class="ben"><i aria-hidden="true">✓</i><b>On invoice</b><p>Pay within 14 days of delivery. No credit card needed.</p></div><div class="ben"><i aria-hidden="true">✓</i><b>Regular delivery</b><p>Every week on the same day, or by appointment. Pallets possible.</p></div><div class="ben"><i aria-hidden="true">✓</i><b>One contact person</b><p>A dedicated contact for orders, questions and tastings.</p></div><div class="ben"><i aria-hidden="true">✓</i><b>Free sample pack</b><p>Taste first. We send a pack with our rice and spices.</p></div></div></div></section>
+  <section class="sec alt"><div class="wrap"><h2 class="st">Bulk packs</h2><div class="tbl"><table><thead><tr><th>Product</th><th>Pack</th><th>1 to 9 bags</th><th>10 to 24</th><th>25 or more</th></tr></thead><tbody><tr><td>Extra Long Basmati Rice</td><td>10 kg</td><td>€ 24.50</td><td>€ 23.30</td><td>€ 22.05</td></tr><tr><td>Extra Long Basmati Rice</td><td>20 kg</td><td>€ 46.00</td><td>€ 43.70</td><td>€ 41.40</td></tr><tr><td>Toor dal</td><td>25 kg</td><td>€ 59.00</td><td>€ 56.05</td><td>€ 53.10</td></tr><tr><td>Chapati atta</td><td>25 kg</td><td>€ 32.50</td><td>€ 30.90</td><td>€ 29.25</td></tr><tr><td>Garam masala</td><td>1 kg</td><td>€ 18.90</td><td>€ 17.95</td><td>€ 17.00</td></tr></tbody></table></div><p class="note"><span class="demo">Sample </span>Sample prices, excluding 9% VAT. Real prices follow after your application.</p></div></section>
+  <section class="sec"><div class="wrap"><h2 class="st">How it works</h2><ol class="steps"><li><span class="sn">1</span><b>Apply</b><p>Fill in the form. We call you back within 1 working day.</p></li><li><span class="sn">2</span><b>Taste</b><p>You receive a free sample pack and a tailored quote.</p></li><li><span class="sn">3</span><b>Order</b><p>You get a business account with your prices and order online or through your contact person.</p></li></ol></div></section>
+  <section class="sec alt"><div class="wrap"><div class="lh"><h2 class="st">In the kitchens of</h2><span class="demo">Sample logos</span></div>
+    <div class="logos"><div class="lg l1">[Restaurant]</div><div class="lg l2">[TOKO]</div><div class="lg l3">[Caterer]</div><div class="lg l4">[DHABA]</div><div class="lg l5">[Hotel]</div><div class="lg l6">[Foodtruck]</div></div>
+    <figure class="quote"><blockquote>"We cook 40 kilos of rice every day. This basmati stays separate, even in the bain-marie."</blockquote><figcaption>[Name], head chef at [restaurant]</figcaption></figure></div></section>
+  <section class="sec form-sec" id="aanvraag-en"><div class="wrap narrow"><h2 class="st">Apply for a business account</h2><p class="lead">We will contact you within 1 working day.</p>
+    <div class="alert" role="alert" hidden>Please check the highlighted fields.</div>
+    <form class="bform" novalidate data-req="Please fill in this field." data-email="Enter a valid email address.">
+      <div class="row2"><div class="field"><label for="company-en">Company name *</label><input id="company-en" name="company" type="text" autocomplete="organization" required><span class="err" hidden></span></div><div class="field"><label for="kvk-en">Chamber of Commerce (KvK) number *</label><input id="kvk-en" name="kvk" type="text" autocomplete="off" required><span class="err" hidden></span></div></div>
+      <div class="field"><label for="type-en">Type of business *</label><select id="type-en" name="type" required><option value=""></option><option>Restaurant</option><option>Store or supermarket</option><option>Catering</option><option>Hotel</option><option>Other</option></select><span class="err" hidden></span></div>
+      <div class="row2"><div class="field"><label for="name-en">Contact person *</label><input id="name-en" name="name" type="text" autocomplete="name" required><span class="err" hidden></span></div><div class="field"><label for="phone-en">Phone *</label><input id="phone-en" name="phone" type="tel" autocomplete="tel" required><span class="err" hidden></span></div></div>
+      <div class="field"><label for="email-en">Email address *</label><input id="email-en" name="email" type="email" autocomplete="email" required><span class="err" hidden></span></div>
+      <div class="field"><label for="vol-en">Expected rice per week *</label><select id="vol-en" name="vol" required><option value=""></option><option>Up to 25 kg</option><option>25 to 100 kg</option><option>100 to 250 kg</option><option>More than 250 kg</option></select><span class="err" hidden></span></div>
+      <div class="field"><label for="msg-en">What would you like to order? (optional)</label><textarea id="msg-en" name="msg" rows="4"></textarea></div>
+      <label class="check"><input type="checkbox" name="sample" checked> Send me a free sample pack</label>
+      <button class="btn" type="submit">Send application</button>
+    </form>
+    <div class="done" role="status" hidden><p class="ok">✓ Thank you! We received your application. We will call you within 1 working day.</p><p class="note">Demo: in this prototype the application is not actually sent.</p></div>
+  </div></section>
+</main>
+<footer><span data-l="nl"><a href="contact.html">Contact</a> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="privacy.html">Privacy</a> · © 2026 Rasoifoods</span><span data-l="en" hidden><a href="contact.html?lang=en">Contact</a> · <a href="voorwaarden.html?lang=en">Terms</a> · <a href="privacy.html?lang=en">Privacy</a> · © 2026 Rasoifoods</span></footer>
+<script>
+  const titles = { nl: 'Zakelijk', en: 'Business' };
+  let lang = 'nl'; try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('rasoi-lang') || 'nl'; } catch (e) {}
+  if (!titles[lang]) lang = 'nl';
+  function apply() {
+    document.documentElement.lang = lang; document.title = titles[lang] + ' · Rasoi';
+    document.querySelectorAll('[data-l]').forEach(el => el.hidden = el.dataset.l !== lang);
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    document.querySelectorAll('[data-shop]').forEach(a => a.href = lang === 'en' ? 'mockup.html?lang=en' : 'mockup.html');
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) { lang = b.dataset.lang; try { localStorage.setItem('rasoi-lang', lang); } catch (err) {} apply(); } });
+  // Aanvraagformulier: controle in de pagina; in Shopify gaat dit naar een formulier-app of B2B-aanvraag
+  document.querySelectorAll('.bform').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    const sec = f.closest('section'), alert = sec.querySelector('.alert'); let first = null;
+    f.querySelectorAll('[required]').forEach(el => {
+      const err = el.parentElement.querySelector('.err'); let msg = '';
+      if (!el.value.trim()) msg = f.dataset.req;
+      else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) msg = f.dataset.email;
+      el.toggleAttribute('aria-invalid', !!msg); if (msg) el.setAttribute('aria-invalid', 'true');
+      err.textContent = msg; err.hidden = !msg; if (msg) { err.id = el.id + '-err'; el.setAttribute('aria-describedby', err.id); if (!first) first = el; } else el.removeAttribute('aria-describedby');
+    });
+    alert.hidden = !first;
+    if (first) { first.focus(); return; }
+    f.hidden = true; sec.querySelector('.done').hidden = false; sec.querySelector('.done').focus?.();
+  }));
+  apply();
+</script>
+</body>
+</html>
