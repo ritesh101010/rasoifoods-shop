@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Merk eerst · voorstellen · Rasoi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<style>
+  :root{--ivory:#FAF7F0;--sand:#F1EBDD;--ink:#1E1B16;--muted:#5E574B;--accent:#8A4B12;--line:#E2DACB;--saffron:#E3A33B;--night:#17130E;--green:#123F2B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.55 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .intro{padding:48px 0 8px}
+  h1{font:700 clamp(30px,4vw,46px)/1.1 Fraunces,serif}
+  .lead{color:var(--muted);max-width:680px;margin-top:10px}
+  .goal{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .goal span{font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:36px 0 64px;align-items:start}
+  @media (max-width:980px){.opts{grid-template-columns:1fr}}
+  .opt{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .opt.rec{outline:3px solid var(--saffron);outline-offset:-3px}
+  .oh{padding:18px 20px 14px}
+  .n{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+  .rbadge{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;background:var(--saffron);color:var(--ink);border-radius:99px;padding:2px 9px;letter-spacing:0;text-transform:none;vertical-align:middle}
+  .oh h2{font:700 24px/1.15 Fraunces,serif;margin:6px 0 6px}
+  .oh p{font-size:14px;color:var(--muted)}
+  /* Telefoonframe met mini-homepage */
+  .phone{margin:0 20px;border:8px solid var(--ink);border-radius:28px;overflow:hidden;background:var(--ivory);height:620px;overflow-y:auto;scrollbar-width:thin}
+  .s{position:relative}
+  .s .lbl{position:absolute;right:6px;top:6px;z-index:3;font:600 9.5px Inter;background:#ffffffe6;color:var(--ink);border-radius:99px;padding:2px 7px}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font:600 10px Inter;color:#fff;position:absolute;inset:0 0 auto;z-index:2}
+  .nav b{font:700 14px Fraunces,serif}
+  .nav .shop{border:1px solid #fff9;border-radius:99px;padding:2px 8px;font-weight:500}
+  .hero{height:300px;background:var(--night) center/cover;color:#fff;display:flex;align-items:flex-end;padding:14px}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17130Ef0,#17130E33 70%)}
+  .hero .t{position:relative}
+  .hero h3{font:700 24px/1.05 Fraunces,serif}
+  .hero p{font-size:11px;opacity:.9;margin-top:4px}
+  .pill{display:inline-block;font:600 10px Inter;border-radius:99px;padding:5px 10px;background:var(--saffron);color:var(--ink);margin-top:8px}
+  .pill.l{background:transparent;border:1px solid currentColor;color:inherit}
+  .chap{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 12px;align-items:center}
+  .chap img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+  .chap .k{font:600 8.5px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+  .chap h4{font:700 14px/1.15 Fraunces,serif;margin:2px 0 3px}
+  .chap p{font-size:9.5px;color:var(--muted);line-height:1.4}
+  .quote{background:var(--green);color:#fff;padding:22px 14px;text-align:center;font:500 italic 14px/1.35 Fraunces,serif}
+  .quote small{display:block;margin-top:6px;font:600 8.5px Inter;letter-spacing:1px;color:var(--saffron);font-style:normal;text-transform:uppercase}
+  .route{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:12px}
+  .route div{text-align:center;font:600 8.5px Inter}
+  .route img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;margin-bottom:3px}
+  .h5{font:700 15px Fraunces,serif;padding:12px 12px 6px}
+  .rec3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 12px}
+  .rec3 div{font:700 9.5px Fraunces,serif}.rec3 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;margin-bottom:2px}
+  .shopband{background:var(--sand);padding:14px 12px;text-align:center}
+  .shopband h5{font:700 15px Fraunces,serif;margin-bottom:8px}
+  .p4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}.p4 img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:6px}
+  .ft{background:var(--green);color:#fffc;font-size:9px;padding:14px 12px}
+  /* Magazine */
+  .feat{height:250px}
+  .tabs{display:flex;gap:4px;padding:10px 12px;overflow:hidden}.tabs span{font:600 9px Inter;border:1px solid var(--line);border-radius:99px;padding:3px 8px;white-space:nowrap;background:#fff}.tabs span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .mag{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+  .art{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .art img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .art div{padding:6px}.art .k{font:600 7.5px Inter;letter-spacing:1px;color:var(--accent);text-transform:uppercase}.art b{display:block;font:700 10.5px/1.2 Fraunces,serif}
+  .art .used{display:flex;gap:3px;align-items:center;margin-top:4px;font:500 7.5px Inter;color:var(--muted)}.art .used img{width:16px;height:16px;object-fit:contain;background:#fff;border-radius:3px;aspect-ratio:auto}
+  .chefs{display:flex;gap:8px;padding:0 12px 12px}.chefs div{flex:1;text-align:center;font:600 9px Inter}.chefs i{display:grid;place-items:center;width:42px;height:42px;border-radius:99px;background:var(--saffron);margin:0 auto 4px;font:700 15px Fraunces;font-style:normal}
+  .news{background:var(--night);color:#fff;padding:14px 12px;text-align:center}.news b{font:700 14px Fraunces,serif;display:block}.news span{display:block;margin:8px auto 0;background:#fff;color:var(--muted);border-radius:99px;padding:5px;font-size:9px;max-width:180px}
+  /* Campagne */
+  .full{height:420px}
+  .full .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:99px;background:#fff3;border:2px solid #fff;display:grid;place-items:center;color:#fff;font-size:18px;z-index:2}
+  .pillar{height:170px;color:#fff;display:flex;align-items:flex-end;padding:12px;background:center/cover}
+  .pillar::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17130Ee6,#17130E22)}
+  .pillar .t{position:relative}.pillar .k{font:600 8.5px Inter;letter-spacing:1.5px;color:var(--saffron)}.pillar h4{font:700 20px/1.05 Fraunces,serif}
+  .ugc{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:12px}.ugc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+  .cta{text-align:center;padding:16px 12px 20px}.cta b{font:700 15px Fraunces,serif;display:block;margin-bottom:6px}
+  .od{padding:16px 20px 20px}
+  .od h3{font-size:13px;font-weight:600;margin:12px 0 4px}
+  .od ul{padding-left:18px;font-size:14px;color:#2E2A24;display:flex;flex-direction:column;gap:3px}
+  .kpi{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.kpi span{font-size:12px;background:var(--sand);color:var(--accent);border-radius:99px;padding:2px 9px;font-weight:600}
+  .advice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:72px}
+  .advice h2{font:700 24px Fraunces,serif;margin-bottom:8px}
+  .advice p{max-width:760px;color:#2E2A24;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="intro"><h1>Merk eerst: drie homepages</h1>
+    <p class="lead">Doel: bezoekers komen binnen bij Rasoi en het verhaal; de webshop is één klik verder. Scroll in elke telefoon om de hele homepage te zien.</p>
+    <div class="goal"><span>Doel: brand awareness</span><span>Webshop: secundair</span><span>Bestaande winkelpagina's blijven</span></div></section>
+
+  <div class="opts">
+    <!-- ===== 1 ===== -->
+    <article class="opt rec">
+      <div class="oh"><span class="n">Voorstel 1</span><span class="rbadge">Advies</span><h2>Het verhaal als homepage</h2><p>Je scrolt door de legende van Rasoi. De winkel komt pas aan het eind, zacht en logisch.</p></div>
+      <div class="phone" tabindex="0" aria-label="Voorbeeld voorstel 1">
+        <div class="s hero" style="background-image:url(assets/verhaal/veld.jpg)"><div class="nav"><b>RASOI</b><span>Verhaal · Recepten · <span class="shop">Winkel</span></span></div><span class="lbl">Film</span>
+          <div class="t"><h3>Rasoi betekent keuken.</h3><p>Dit is het verhaal van vijf rivieren.</p><span class="pill">Lees het verhaal ↓</span></div></div>
+        <div class="s chap"><span class="lbl">Hoofdstuk 1 tot 5</span><img src="assets/verhaal/rivier.jpg" alt=""><div><span class="k">Hoofdstuk twee</span><h4>De winter van de lege zakken</h4><p>Daler vindt één rijstkorrel in het slib van de Chenab.</p></div></div>
+        <div class="s chap"><div><span class="k">Hoofdstuk drie</span><h4>Het zwaard wordt een ploeg</h4><p>De geurige halm krijgt een naam: basmati.</p></div><img src="assets/verhaal/groente.jpg" alt=""></div>
+        <div class="s quote"><span class="lbl">Citaat</span>Wie zijn eigen eten verbouwt, hoeft nooit te wachten op wat een ander geeft.<small>Daler</small></div>
+        <div class="s chap"><img src="assets/verhaal/poort.jpg" alt=""><div><span class="k">Hoofdstuk vier</span><h4>De eerste rasoi</h4><p>Een keuken van leem en koper. Het vuur gaat nooit meer uit.</p></div></div>
+        <div class="s"><span class="lbl">Echte herkomst</span><div class="h5">Van veld tot pan</div><div class="route"><div><img src="assets/verhaal/veld.jpg" alt="">Geoogst</div><div><img src="assets/verhaal/rivier.jpg" alt="">Gerijpt</div><div><img src="assets/verhaal/poort.jpg" alt="">Getest</div><div><img src="assets/products/rasoi-extra-long-basmati.jpg" alt="" style="object-fit:contain;background:#fff">Verpakt</div></div></div>
+        <div class="s"><span class="lbl">Recepten</span><div class="h5">Kook het verhaal na</div><div class="rec3"><div><img src="assets/recipes/biryani.jpg" alt="">Biryani</div><div><img src="assets/recipes/jeera.jpg" alt="">Jeera rijst</div><div><img src="assets/recipes/kheer.jpg" alt="">Kheer</div></div></div>
+        <div class="s shopband"><span class="lbl">Zachte overstap</span><h5>Breng Rasoi naar jouw keuken</h5><div class="p4"><img src="assets/products/rasoi-extra-long-basmati.jpg" alt=""><img src="assets/products/rasoi-garam-masala.jpg" alt=""><img src="assets/products/rasoi-toor-dal.jpg" alt=""><img src="assets/products/rasoi-ghee.jpg" alt=""></div><span class="pill" style="background:var(--ink);color:#fff">Naar de winkel</span></div>
+        <div class="s ft">RASOI · Verhaal · Recepten · Winkel · Zakelijk</div>
+      </div>
+      <div class="od"><h3>Wat verandert</h3><ul><li>De legende wordt de homepage</li><li>De winkel krijgt een eigen pagina "Winkel"</li><li>Menu: Verhaal, Recepten, Winkel</li></ul>
+        <h3>Sterk</h3><ul><li>Gebruikt wat er al ligt: film, legende, foto's</li><li>Een verhaal blijft hangen en wordt gedeeld</li></ul>
+        <h3>Meten</h3><div class="kpi"><span>Scrolldiepte</span><span>Tijd op pagina</span><span>Klik naar winkel</span></div></div>
+    </article>
+
+    <!-- ===== 2 ===== -->
+    <article class="opt">
+      <div class="oh"><span class="n">Voorstel 2</span><h2>Rasoi als keukenmagazine</h2><p>Een merkplatform met steeds nieuwe verhalen, recepten en koks. Producten verschijnen in de artikelen.</p></div>
+      <div class="phone" tabindex="0" aria-label="Voorbeeld voorstel 2">
+        <div class="s hero feat" style="background-image:url(assets/recipes/biryani.jpg)"><div class="nav"><b>RASOI</b><span>Magazine · <span class="shop">Winkel</span></span></div><span class="lbl">Uitgelicht</span>
+          <div class="t"><span class="pill l" style="margin:0 0 6px">Deze week</span><h3 style="font-size:21px">De biryani van oma, laag voor laag</h3><p>Een recept en een verhaal uit Den Haag.</p></div></div>
+        <div class="s tabs"><span class="on">Alles</span><span>Ons verhaal</span><span>Recepten</span><span>Koks</span><span>Herkomst</span></div>
+        <div class="s mag"><span class="lbl">Rubrieken</span>
+          <div class="art"><img src="assets/verhaal/poort.jpg" alt=""><div><span class="k">Ons verhaal</span><b>De legende van de vijf rivieren</b></div></div>
+          <div class="art"><img src="assets/recipes/jeera.jpg" alt=""><div><span class="k">Recept</span><b>Jeera rijst in 25 minuten</b><span class="used"><img src="assets/products/rasoi-komijnzaad.jpg" alt="">Gebruikt: komijn</span></div></div>
+          <div class="art"><img src="assets/verhaal/veld.jpg" alt=""><div><span class="k">Herkomst</span><b>Waarom basmati rijpt</b></div></div>
+          <div class="art"><img src="assets/categories/linzen.jpg" alt=""><div><span class="k">Recept</span><b>Dal tadka die troost</b><span class="used"><img src="assets/products/rasoi-toor-dal.jpg" alt="">Gebruikt: toor dal</span></div></div>
+        </div>
+        <div class="s"><span class="lbl">Koks van Rasoi</span><div class="h5">Koken met</div><div class="chefs"><div><i>A</i>[Kok]</div><div><i>R</i>[Kok]</div><div><i>S</i>[Kok]</div></div></div>
+        <div class="s"><span class="lbl">Uit jullie keuken</span><div class="h5">#rasoikeuken</div><div class="ugc"><img src="assets/recipes/kheer.jpg" alt=""><img src="assets/categories/meel.jpg" alt=""><img src="assets/categories/thee.jpg" alt=""></div></div>
+        <div class="s news"><span class="lbl">Nieuwsbrief</span><b>Elke vrijdag een recept</b><span>je@email.nl</span></div>
+        <div class="s ft">RASOI · Magazine · Winkel · Zakelijk</div>
+      </div>
+      <div class="od"><h3>Wat verandert</h3><ul><li>Homepage wordt een magazine met rubrieken</li><li>Producten in recepten: "Gebruikt in dit recept"</li><li>Nieuwsbrief als hoofdactie</li></ul>
+        <h3>Let op</h3><ul><li>Vraagt nieuwe inhoud, bijvoorbeeld één recept per week</li></ul>
+        <h3>Meten</h3><div class="kpi"><span>Terugkerende bezoekers</span><span>Nieuwsbrief</span><span>Google-verkeer</span></div></div>
+    </article>
+
+    <!-- ===== 3 ===== -->
+    <article class="opt">
+      <div class="oh"><span class="n">Voorstel 3</span><h2>Merkfilm als campagnepagina</h2><p>Een overweldigende eerste indruk voor bezoekers uit TikTok en Instagram. Weinig tekst, veel beeld.</p></div>
+      <div class="phone" tabindex="0" aria-label="Voorbeeld voorstel 3">
+        <div class="s hero full" style="background-image:url(assets/hero-film-poster.jpg)"><div class="nav"><b>RASOI</b><span class="shop">Winkel</span></div><span class="lbl">Film schermvullend</span><span class="play" aria-hidden="true">▶</span>
+          <div class="t"><h3 style="font-size:28px">Van veld tot fornuis.</h3><p>Bekijk de film met geluid</p></div></div>
+        <div class="s pillar" style="background-image:url(assets/verhaal/veld.jpg)"><span class="lbl">Pijler 1</span><div class="t"><span class="k">HERKOMST</span><h4>Gerijpt aan de voet van de Himalaya</h4></div></div>
+        <div class="s pillar" style="background-image:url(assets/verhaal/keuken.jpg)"><span class="lbl">Pijler 2</span><div class="t"><span class="k">DE KEUKEN</span><h4>Waar alles samenkomt</h4></div></div>
+        <div class="s pillar" style="background-image:url(assets/recipes/biryani.jpg)"><span class="lbl">Pijler 3</span><div class="t"><span class="k">SAMEN ETEN</span><h4>Een volle tafel</h4></div></div>
+        <div class="s"><span class="lbl">Community</span><div class="h5" style="text-align:center">Deel jouw gerecht · #rasoikeuken</div><div class="ugc"><img src="assets/recipes/jeera.jpg" alt=""><img src="assets/recipes/kheer.jpg" alt=""><img src="assets/categories/linzen.jpg" alt=""><img src="assets/categories/meel.jpg" alt=""><img src="assets/categories/kruiden.jpg" alt=""><img src="assets/categories/thee.jpg" alt=""></div></div>
+        <div class="s cta"><span class="lbl">Eén actie</span><b>Proef het zelf</b><span class="pill" style="background:var(--ink);color:#fff">Ontdek de winkel</span></div>
+      </div>
+      <div class="od"><h3>Wat verandert</h3><ul><li>Film schermvullend, met geluid als keuze</li><li>Drie merkpijlers in groot beeld</li><li>Eén knop naar de winkel</li></ul>
+        <h3>Let op</h3><ul><li>Weinig om terug te komen; vooral voor een lancering of campagne</li></ul>
+        <h3>Meten</h3><div class="kpi"><span>Kijkduur film</span><span>Gedeelde gerechten</span><span>Aanmeldingen</span></div></div>
+    </article>
+  </div>
+
+  <section class="advice"><h2>Advies</h2>
+    <p><b>Kies voorstel 1 als homepage.</b> Het maakt van de film, de legende en de foto's één merkverhaal, en de winkel blijft één klik weg.</p>
+    <p>Voeg later de rubrieken uit voorstel 2 toe (koks, recepten van klanten) zodra er nieuwe inhoud komt. Gebruik voorstel 3 als tijdelijke campagnepagina bij de lancering, naast de homepage.</p>
+    <p style="color:var(--muted);font-size:14px">In de voorbeelden is diepgroen gebruikt voor de donkere vlakken, zoals in de verpakking. Koks en klantfoto's zijn placeholders.</p></section>
+</div>
+</body>
+</html>
