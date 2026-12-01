@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eén verhaal · voorstellen · Rasoi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<style>
+  :root{--ivory:#FAF7F0;--sand:#F1EBDD;--ink:#1E1B16;--muted:#5E574B;--accent:#8A4B12;--line:#E2DACB;--saffron:#E3A33B;--night:#17130E;--green:#123F2B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.55 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .intro{padding:48px 0 8px}
+  h1{font:700 clamp(30px,4vw,46px)/1.1 Fraunces,serif}
+  .lead{color:var(--muted);max-width:700px;margin-top:10px}
+  .flags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .flags span{font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:36px 0 56px;align-items:start}
+  @media (max-width:980px){.opts{grid-template-columns:1fr}}
+  .opt{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .opt.rec{outline:3px solid var(--saffron);outline-offset:-3px}
+  .oh{padding:18px 20px 14px}
+  .n{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+  .rbadge{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;background:var(--saffron);color:var(--ink);border-radius:99px;padding:2px 9px;letter-spacing:0;text-transform:none;vertical-align:middle}
+  .oh h2{font:700 24px/1.15 Fraunces,serif;margin:6px 0 6px}
+  .oh p{font-size:14px;color:var(--muted)}
+  .phone{margin:0 20px;border:8px solid var(--ink);border-radius:28px;background:var(--ivory);height:640px;overflow-y:auto;scrollbar-width:thin}
+  .s{position:relative}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font:600 10px Inter;color:#fff;position:absolute;inset:0 0 auto;z-index:2}
+  .nav b{font:700 14px Fraunces,serif}.nav .shop{border:1px solid #fff9;border-radius:99px;padding:2px 8px;font-weight:500}
+  .nav.dark{color:var(--ink)}.nav.dark .shop{border-color:var(--ink)}
+  .pill{display:inline-block;font:600 10px Inter;border-radius:99px;padding:6px 12px;background:var(--saffron);color:var(--ink)}
+  .pill.ink{background:var(--ink);color:#fff}
+  .story{font:500 13px/1.6 Fraunces,serif;color:#2E2A24}
+  .story b{font-weight:700;color:var(--accent)}
+  .origin{font:600 8px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+  .p4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}.p4 img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:6px}
+  .ft{background:var(--green);color:#fffc;font-size:9px;padding:14px 12px}
+  .k{font:600 8.5px Inter;letter-spacing:1.5px;text-transform:uppercase;color:var(--saffron)}
+
+  /* 1 Eén tafel */
+  .t-hero{height:340px;background:var(--night) center/cover;color:#fff;display:flex;align-items:flex-end;padding:16px}
+  .t-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17130Ef2,#17130E40 65%,#17130E80)}
+  .t-hero .t{position:relative}.t-hero h3{font:700 27px/1.02 Fraunces,serif}
+  .t-story{padding:22px 16px;text-align:center}
+  .t-story .story{font-size:13.5px}
+  .t-strip{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px 14px}
+  .t-strip figure{margin:0}.t-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+  .t-strip figcaption{margin-top:3px;font:700 10px Fraunces,serif}
+  .t-shop{background:var(--sand);padding:16px 12px;text-align:center}.t-shop h4{font:700 16px/1.15 Fraunces,serif}
+
+  /* 2 Draad van rijst */
+  .d-hero{height:300px;background:var(--night) center/cover;color:#fff;display:flex;align-items:flex-end;padding:16px}
+  .d-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17130Ef0,#17130E30 70%)}
+  .d-hero .t{position:relative}.d-hero h3{font:700 24px/1.05 Fraunces,serif}
+  .thread{position:relative;padding:20px 14px 18px 40px}
+  .thread::before{content:"";position:absolute;left:22px;top:20px;bottom:18px;width:2px;background:var(--saffron)}
+  .thread .story{font-size:13px}
+  .stop{position:relative;display:flex;gap:10px;align-items:center;margin:12px 0}
+  .stop::before{content:"";position:absolute;left:-23px;width:12px;height:12px;border-radius:99px;background:var(--saffron);border:3px solid var(--ivory)}
+  .stop img{width:62px;height:62px;border-radius:99px;object-fit:cover;flex:none}
+  .stop span{font:700 11px/1.2 Fraunces,serif}.stop small{display:block;font:500 9px Inter;color:var(--muted)}
+  .d-shop{background:var(--green);color:#fff;padding:16px 12px;text-align:center}.d-shop h4{font:700 16px Fraunces,serif}
+
+  /* 3 Manifest */
+  .m-hero{background:var(--green);color:#fff;padding:54px 16px 22px}
+  .m-hero .days{font:700 28px/1.08 Fraunces,serif}
+  .m-hero .days i{font-style:normal;color:var(--saffron)}
+  .m-hero p{font:500 italic 15px/1.35 Fraunces,serif;margin-top:14px}
+  .mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:78px;gap:3px;padding:3px}
+  .mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+  .mosaic .w{grid-column:span 2;grid-row:span 2}
+  .m-story{padding:18px 16px}
+  .m-shop{padding:0 12px 18px;text-align:center}.m-shop h4{font:700 16px Fraunces,serif}
+
+  .od{padding:16px 20px 20px}
+  .od h3{font-size:13px;font-weight:600;margin:12px 0 4px}
+  .od ul{padding-left:18px;font-size:14px;color:#2E2A24;display:flex;flex-direction:column;gap:3px}
+  .full{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:22px}
+  .full h2{font:700 22px Fraunces,serif;margin-bottom:10px}
+  .full .story{font-size:18px;max-width:720px}
+  .full .who{font-size:13px;color:var(--muted);margin-top:8px}
+  .advice{background:var(--green);color:#fff;border-radius:16px;padding:24px;margin-bottom:72px}
+  .advice h2{font:700 24px Fraunces,serif;margin-bottom:8px}.advice p{max-width:780px;margin-bottom:8px;color:#fffe}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="intro"><h1>Eén verhaal: alle keukens samen</h1>
+    <p class="lead">Simpeler dan voorstel 1: geen hoofdstukken, maar één verhaal. De Indiase, Surinaamse, Indonesische en andere Aziatische keukens die in Nederland samenkomen. Scroll in elke telefoon door de homepage.</p>
+    <div class="flags"><span>Indiaas</span><span>Surinaams</span><span>Indonesisch</span><span>Aziatisch</span><span>Samen in Nederland</span></div></section>
+
+  <div class="opts">
+    <!-- 1 -->
+    <article class="opt rec">
+      <div class="oh"><span class="n">Voorstel 1</span><span class="rbadge">Advies</span><h2>Eén tafel</h2><p>Eén beeld zegt alles: een lange tafel waar alle keukens samenkomen. Daaronder één korte alinea.</p></div>
+      <div class="phone" tabindex="0" aria-label="Voorbeeld voorstel 1">
+        <div class="s t-hero" style="background-image:url(assets/samen/tafel.jpg)"><div class="nav"><b>RASOI</b><span class="shop">Winkel</span></div>
+          <div class="t"><span class="k">Rasoi betekent keuken</span><h3>Alle keukens.<br>Eén tafel.</h3></div></div>
+        <div class="s t-story"><p class="story">In Nederland was de keuken nooit van één land. Hindostaanse families brachten via Suriname hun <b>roti en masala</b> mee. Indische en Indonesische families hun <b>sambal en rendang</b>. Daarna kwamen de <b>wok en de rijstkoker</b> uit de rest van Azië. Aan Nederlandse tafels kwam het samen. Rasoi brengt alles wat je daarvoor nodig hebt naar jouw keuken.</p></div>
+        <div class="s t-strip">
+          <figure><img src="assets/recipes/biryani.jpg" alt=""><figcaption><span class="origin">Indiaas</span><br>Biryani</figcaption></figure>
+          <figure><img src="assets/samen/roti.jpg" alt=""><figcaption><span class="origin">Surinaams</span><br>Roti</figcaption></figure>
+          <figure><img src="assets/samen/rijsttafel.jpg" alt=""><figcaption><span class="origin">Indonesisch</span><br>Rijsttafel</figcaption></figure>
+          <figure><img src="assets/samen/wok.jpg" alt=""><figcaption><span class="origin">Aziatisch</span><br>Wok en dumplings</figcaption></figure>
+        </div>
+        <div class="s t-shop"><h4>Kook zoals thuis.<br>Welk thuis ook.</h4><div class="p4"><img src="assets/products/rasoi-extra-long-basmati.jpg" alt=""><img src="assets/products/rasoi-garam-masala.jpg" alt=""><img src="assets/products/rasoi-toor-dal.jpg" alt=""><img src="assets/products/rasoi-ghee.jpg" alt=""></div><span class="pill ink">Naar de winkel</span></div>
+        <div class="s ft">RASOI · Verhaal · Recepten · Winkel</div>
+      </div>
+      <div class="od"><h3>Gevoel</h3><ul><li>Warm, gastvrij, herkenbaar: zo eet Nederland</li></ul><h3>Waarom</h3><ul><li>Het simpelst: één beeld, één alinea, één knop</li><li>Iedereen herkent zijn eigen keuken aan tafel</li></ul></div>
+    </article>
+
+    <!-- 2 -->
+    <article class="opt">
+      <div class="oh"><span class="n">Voorstel 2</span><h2>De draad van rijst</h2><p>Rijst verbindt al deze keukens. Eén doorlopende tekst langs een gouden lijn, met kleine beelden onderweg.</p></div>
+      <div class="phone" tabindex="0" aria-label="Voorbeeld voorstel 2">
+        <div class="s d-hero" style="background-image:url(assets/verhaal/veld.jpg)"><div class="nav"><b>RASOI</b><span class="shop">Winkel</span></div>
+          <div class="t"><span class="k">Rasoi betekent keuken</span><h3>Waar rijst op tafel staat, is thuis.</h3></div></div>
+        <div class="s thread"><p class="story">Van de basmati uit Punjab tot de nasi van Java, de rijst naast de roti in Paramaribo en de kom jasmijnrijst in Hongkong: overal begint de maaltijd met rijst.</p>
+          <div class="stop"><img src="assets/recipes/biryani.jpg" alt=""><span>Basmati<small>India</small></span></div>
+          <div class="stop"><img src="assets/samen/rijsttafel.jpg" alt=""><span>Nasi<small>Indonesië</small></span></div>
+          <p class="story">Mensen namen die maaltijd mee naar Nederland, met hun kruiden, hun sambal en hun verhalen.</p>
+          <div class="stop"><img src="assets/samen/roti.jpg" alt=""><span>Roti met rijst<small>Suriname</small></span></div>
+          <div class="stop"><img src="assets/samen/wok.jpg" alt=""><span>Jasmijnrijst<small>Oost-Azië</small></span></div>
+          <p class="story">Zo werd rijst de draad tussen al die keukens. Rasoi volgt die draad: <b>van het veld tot jouw pan</b>.</p></div>
+        <div class="s d-shop"><h4>Begin bij de rijst</h4><div class="p4"><img src="assets/products/rasoi-extra-long-basmati.jpg" alt=""><img src="assets/products/rasoi-kurkuma.jpg" alt=""><img src="assets/products/rasoi-komijnzaad.jpg" alt=""><img src="assets/products/rasoi-ghee.jpg" alt=""></div><span class="pill">Naar de winkel</span></div>
+        <div class="s ft">RASOI · Verhaal · Recepten · Winkel</div>
+      </div>
+      <div class="od"><h3>Gevoel</h3><ul><li>Reis, herkomst, poëtisch</li></ul><h3>Waarom</h3><ul><li>Sluit aan op het product: Rasoi begint bij rijst</li><li>De lijn leidt het oog vanzelf naar de winkel</li></ul></div>
+    </article>
+
+    <!-- 3 -->
+    <article class="opt">
+      <div class="oh"><span class="n">Voorstel 3</span><h2>Zo kookt Nederland</h2><p>Een kort manifest in grote letters. Herkenbaar, met een knipoog, en direct deelbaar op social media.</p></div>
+      <div class="phone" tabindex="0" aria-label="Voorbeeld voorstel 3">
+        <div class="s m-hero"><div class="nav"><b>RASOI</b><span class="shop">Winkel</span></div>
+          <div class="days">Maandag <i>dal</i>.<br>Woensdag <i>rendang</i>.<br>Vrijdag <i>roti</i>.<br>Zondag <i>dumplings</i>.</div>
+          <p>Zo kookt Nederland.</p></div>
+        <div class="s mosaic"><img class="w" src="assets/samen/tafel.jpg" alt=""><img src="assets/samen/roti.jpg" alt=""><img src="assets/samen/rijsttafel.jpg" alt=""><img src="assets/samen/wok.jpg" alt=""><img src="assets/recipes/biryani.jpg" alt=""><img src="assets/samen/keuken-nl.jpg" alt=""></div>
+        <div class="s m-story"><p class="story">Onze keukens kwamen uit <b>India, Suriname, Indonesië</b> en de rest van Azië, en vonden elkaar hier. Niet in één land, maar aan één tafel. Rasoi betekent keuken. Dat is wat we maken: de rijst, kruiden en linzen voor alles wat jij thuis kookt.</p></div>
+        <div class="s m-shop"><h4>Wat kook jij vandaag?</h4><div class="p4"><img src="assets/products/rasoi-extra-long-basmati.jpg" alt=""><img src="assets/products/rasoi-biryani-masala.jpg" alt=""><img src="assets/products/rasoi-chapati-atta.jpg" alt=""><img src="assets/products/rasoi-saffraan.jpg" alt=""></div><span class="pill ink">Naar de winkel</span></div>
+        <div class="s ft">RASOI · Verhaal · Recepten · Winkel</div>
+      </div>
+      <div class="od"><h3>Gevoel</h3><ul><li>Eigentijds, stoer, met humor</li></ul><h3>Waarom</h3><ul><li>De dagen-zin werkt ook als campagne en op TikTok</li><li>Minder emotie, meer herkenning</li></ul></div>
+    </article>
+  </div>
+
+  <section class="full"><h2>Het verhaal van voorstel 1, voluit</h2>
+    <p class="story">Rasoi betekent keuken. In Nederland was de keuken nooit van één land. Hindostaanse families brachten via Suriname hun roti en masala mee. Indische en Indonesische families hun sambal en rendang. Daarna kwamen de wok en de rijstkoker uit de rest van Azië. Aan Nederlandse tafels kwam het samen. Rasoi brengt alles wat je daarvoor nodig hebt naar jouw keuken.</p>
+    <p class="who">Tekst van ongeveer 70 woorden: in één keer te lezen, zonder hoofdstukken.</p></section>
+
+  <section class="advice"><h2>Advies</h2>
+    <p><b>Kies voorstel 1, Eén tafel.</b> Het is het eenvoudigst en het meest herkenbaar: één beeld van een volle tafel en één alinea. Iedereen ziet zijn eigen keuken terug, en het past bij "Rasoi betekent keuken".</p>
+    <p>De dagen-zin uit voorstel 3 ("Maandag dal. Woensdag rendang.") is sterk voor social media en campagnes, ook naast voorstel 1.</p>
+    <p style="font-size:14px;color:#fffc">De nieuwe beelden (tafel, roti, rijsttafel, wok, Nederlandse keuken) zijn met AI gemaakt in de Rasoi-stijl. De legende van de vijf rivieren kan als extra verhaal op Over ons blijven, of vervallen.</p></section>
+</div>
+</body>
+</html>
